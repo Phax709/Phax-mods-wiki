@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="page-depth" content="2">
-  <title>Acatar: A Minecraft Adventure Mod | Phax709 Studios</title>
+  <title data-i18n="page_title.acatar">Acatar: A Minecraft Adventure Mod | Phax709 Studios</title>
   <meta name="description" content="Discover Acatar, a Minecraft mod that expands your adventure with new dimensions, creatures, resources, and gameplay mechanics.">
   <link rel="canonical" href="https://phax709.github.io/Phax-mods-wiki/pages/mods/acatar.html">
   <meta property="og:type" content="website">
@@ -25,11 +25,12 @@
   <meta name="twitter:image:alt" content="Logo Phax Mods de Phax709 Studios">
   <link rel="icon" href="../images/ui/Phax-mods-petit.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/wiki-card-v2.css">
 </head>
 <body>
 
   <header class="header">
-    <button class="menu-btn" id="menuBtn" aria-label="Menu">
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" data-i18n-label="common.menu">
       <span></span><span></span><span></span>
     </button>
     <a href="../../index.html" class="header-logo"><img src="../images/ui/Phax mods detail.png" alt="Logo" class="header-logo-img"> Phax709 Studios</a>
@@ -38,7 +39,7 @@
       <div class="search-results" id="searchResults"></div>
     </div>
     <div class="lang-selector">
-      <button class="lang-btn" id="langToggle" type="button" aria-label="Language" aria-expanded="false">🇺🇸 EN ▾</button>
+      <button class="lang-btn" id="langToggle" type="button" aria-label="Language" data-i18n-label="common.language" aria-expanded="false">🇺🇸 EN ▾</button>
       <div class="lang-dropdown" id="langDropdown"></div>
     </div>
     <div class="theme-selector">
@@ -93,7 +94,7 @@
   <!-- Modal -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal-box">
-      <button class="modal-close" id="modalClose">&times;</button>
+      <button class="modal-close" id="modalClose" data-i18n-label="common.close">&times;</button>
       <h2 id="modalTitle"></h2>
       <span class="modal-date" id="modalDate"></span>
       <div class="modal-body" id="modalBody"></div>
