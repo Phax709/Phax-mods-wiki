@@ -19,6 +19,30 @@
 //           ajouter image: '...' permet de la remplacer pour cette news.
 
 const newsConfig = [
+    {
+    id: 'acatar-1-1-1-release',
+    date: '2026-12-06',
+    showUntil: '2026-12-13',
+    icon: '🎉',
+    badge: 'update',
+    mod: 'acatar',
+    title: {
+      fr: 'Acatar 1.1.1 est disponible pour Minecraft 26.1.2 !',
+      en: 'Acatar 1.1.1 is now available for Minecraft 26.1.2!'
+    },
+    content: {
+      fr: `<p>La mise à jour <strong>1.1.1 d'Acatar</strong> est maintenant disponible pour Minecraft <strong>26.1.2</strong>.</p>
+           <p>Je n'ai pas pu publier cette mise à jour plus tôt, car j'étais malade et je n'ai donc pas pu travailler dessus.</p>
+           <p>Cette mise à jour apporte plusieurs ajustements, ajoute du contenu qui avait été oublié lors de la mise à jour précédente et corrige un problème concernant l'<strong>Ondegel</strong>.</p>
+           <p>Sauf si un autre problème majeur est découvert, ce sera la dernière mise à jour pour Minecraft 26.1.2, afin de laisser la place à la version <strong>26.3</strong>.</p>
+           <p>Merci pour votre patience et votre soutien !</p>`,
+      en: `<p><strong>Acatar 1.1.1</strong> is now available for Minecraft <strong>26.1.2</strong>.</p>
+           <p>I couldn't release this update sooner because I was ill and therefore couldn't work on it.</p>
+           <p>This update includes several adjustments, adds content that was missed in the previous update, and fixes an issue with the <strong>Wavegel</strong>.</p>
+           <p>Unless another major issue is discovered, this will be the final update for Minecraft 26.1.2, making way for version <strong>26.3</strong>.</p>
+           <p>Thank you for your patience and support!</p>`
+    }
+  },
   {
     id: 'acatar-wilds-of-the-midler-released',
     date: '2026-11-27',

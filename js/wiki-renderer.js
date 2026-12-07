@@ -17,6 +17,57 @@
     return escapeHtml(value);
   }
 
+  function renderTableText(value) {
+    const text = String(value || '');
+    const linkPattern = /\[\[([^\]|]+)\|([^\]]+)\]\]/g;
+    let markup = '';
+    let previousIndex = 0;
+    let match;
+
+    while ((match = linkPattern.exec(text))) {
+      markup += escapeHtml(text.slice(previousIndex, match.index)).replace(/\r?\n/g, '<br>');
+      markup += '<a href="#" class="wiki-link" data-wiki-id="' +
+        escapeAttribute(match[1].trim()) + '">' + escapeHtml(match[2].trim()) + '</a>';
+      previousIndex = linkPattern.lastIndex;
+    }
+
+    return markup + escapeHtml(text.slice(previousIndex)).replace(/\r?\n/g, '<br>');
+  }
+
+  function getLocalizedText(object, key, lang) {
+    if (!object) return '';
+    const value = object[key];
+    if (typeof value === 'string' || typeof value === 'number') return String(value);
+    if (value && typeof value === 'object') {
+      const language = String(lang || 'en').toLowerCase().replace('_', '-');
+      return value[language] || value[language.split('-')[0]] || value.en || value.fr || '';
+    }
+    const legacyLanguage = lang === 'fr' ? 'fr' : 'en';
+    const legacyKey = key === 'description' ? 'desc' : key;
+    return object[legacyKey + '_' + legacyLanguage] || object[legacyKey + '_en'] || object[legacyKey + '_fr'] || '';
+  }
+
+  function formatLocalizedDate(value, lang) {
+    const rawValue = String(value || '');
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(rawValue);
+    if (!match) return rawValue;
+
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
+      return rawValue;
+    }
+
+    return new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-US', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      timeZone: 'UTC'
+    }).format(date);
+  }
+
   function renderWikiLinks(content) {
     return String(content || '').replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '<a class="wiki-link" data-wiki-id="$1">$2</a>');
   }
@@ -304,6 +355,7 @@
 
   let activeWikiLanguageHandler = null;
   let activeWikiHashHandler = null;
+  let activeWikiV2Dialog = null;
 
   async function initWiki(modId) {
     const container = document.getElementById('wikiContainer');
@@ -457,8 +509,8 @@
 
       if (searchQuery.length >= 2) {
         filtered = filtered.filter(item => {
-          const name = (lang === 'fr' ? item.name_fr : item.name_en).toLowerCase();
-          const desc = (lang === 'fr' ? item.desc_fr : item.desc_en).toLowerCase();
+          const name = getLocalizedText(item, 'name', lang).toLowerCase();
+          const desc = getLocalizedText(item, 'description', lang).toLowerCase();
           return name.includes(searchQuery) || desc.includes(searchQuery);
         });
       }
@@ -479,7 +531,7 @@
         imgContainer.className = 'wiki-card-images';
         if (item.images && item.images.length > 0) {
           item.images.forEach(src => {
-            const imageNode = createImageNode(src, imgBasePath, lang === 'fr' ? item.name_fr : item.name_en, lang);
+            const imageNode = createImageNode(src, imgBasePath, getLocalizedText(item, 'name', lang), lang);
             if (imageNode) {
               imgContainer.appendChild(imageNode);
             }
@@ -493,12 +545,12 @@
 
         const name = document.createElement('h4');
         name.className = 'wiki-card-name';
-        name.textContent = lang === 'fr' ? item.name_fr : item.name_en;
+        name.textContent = getLocalizedText(item, 'name', lang);
         info.appendChild(name);
 
         const desc = document.createElement('p');
         desc.className = 'wiki-card-desc';
-        desc.textContent = lang === 'fr' ? item.desc_fr : item.desc_en;
+        desc.textContent = getLocalizedText(item, 'description', lang);
         info.appendChild(desc);
 
         card.appendChild(info);
@@ -507,17 +559,319 @@
     }
 
     // 6. Wiki modal
+    function openWikiV2Modal(item, lang, imgBase) {
+      if (activeWikiV2Dialog) {
+        const previousDialog = activeWikiV2Dialog;
+        activeWikiV2Dialog = null;
+        if (previousDialog.open) previousDialog.close();
+        previousDialog.remove();
+      }
+      const legacyModalOverlay = document.getElementById('modalOverlay');
+      if (legacyModalOverlay && legacyModalOverlay.classList.contains('visible') && typeof closeModal === 'function') {
+        closeModal();
+        history.replaceState(null, '', window.location.pathname + window.location.search +
+          '#wiki=' + encodeURIComponent(item.id));
+      }
+
+      const strings = lang === 'fr' ? {
+        updated: 'Dernière mise à jour :',
+        copyLink: '🔗 Copier le lien',
+        linkCopied: '✅ Lien copié',
+        linkCopyFailed: 'Impossible de copier le lien.',
+        toc: 'Sommaire',
+        essential: 'Informations essentielles',
+        technical: 'Détails techniques',
+        mod: 'Mod',
+        category: 'Catégorie',
+        version: 'Version du mod',
+        created: 'Créée le',
+        lastUpdated: 'Mise à jour le',
+        unavailable: 'Non renseignée',
+        uses: 'Utilisations',
+        item: 'Objet',
+        ingredients: 'Ingrédients',
+        recipeImage: 'Recette de craft',
+        notes: 'Notes',
+        ingredientsUnavailable: 'Voir les ingrédients dans la grille de craft.',
+        noNotes: '—',
+        ores: 'Minerais',
+        close: 'Fermer'
+      } : {
+        updated: 'Last updated:',
+        copyLink: '🔗 Copy link',
+        linkCopied: '✅ Link copied',
+        linkCopyFailed: 'Unable to copy the link.',
+        toc: 'Contents',
+        essential: 'Essential information',
+        technical: 'Technical details',
+        mod: 'Mod',
+        category: 'Category',
+        version: 'Mod version',
+        created: 'Created',
+        lastUpdated: 'Last updated',
+        unavailable: 'Not provided',
+        uses: 'Uses',
+        item: 'Item',
+        ingredients: 'Ingredients',
+        recipeImage: 'Crafting recipe',
+        notes: 'Notes',
+        ingredientsUnavailable: 'See the crafting grid in the image.',
+        noNotes: '—',
+        ores: 'Ores',
+        close: 'Close'
+      };
+      const name = getLocalizedText(item, 'name', lang);
+      const description = getLocalizedText(item, 'description', lang);
+      const details = item.details || {};
+      const sections = Array.isArray(details.sections) ? details.sections : [];
+      const usagesData = details.usages && !Array.isArray(details.usages) ? details.usages : {};
+      const usages = Array.isArray(usagesData.entries) ? usagesData.entries : [];
+      const hasUsages = Boolean(usagesData.table) || usages.length > 0;
+      const usagesTitle = getLocalizedText(usagesData, 'title', lang) || strings.uses;
+      const essential = Array.isArray(item.essential)
+        ? item.essential.filter(row => row && row.label && row.value)
+        : [];
+      const category = categories.find(entry => entry.id === item._category);
+      const categoryLabel = getLocalizedText(category, 'label', lang) || item._category || strings.ores;
+      const modLabel = modId.charAt(0).toUpperCase() + modId.slice(1);
+      const placeholderDate = lang === 'fr' ? 'JJ/MM/AAAA' : 'MM/DD/YYYY';
+      const lastUpdated = formatLocalizedDate(getLocalizedText(item, 'lastUpdated', lang), lang) || placeholderDate;
+
+      function prepareContent(html) {
+        return renderWikiLinks(String(html || ''))
+          .replace(/<a class="wiki-link"/g, '<a href="#" class="wiki-link"')
+          .replace(/<table\b/gi, '<div class="preview-table-scroll"><table')
+          .replace(/<\/table>/gi, '</table></div>');
+      }
+
+      function renderDataTable(table) {
+        if (!table || !Array.isArray(table.columns) || !table.columns.length ||
+            !Array.isArray(table.rows) || !table.rows.length) return '';
+
+        const caption = getLocalizedText(table, 'title', lang);
+        const headers = table.columns.map(column =>
+          '<th scope="col">' + escapeHtml(getLocalizedText(column, 'label', lang) || column.key || '') + '</th>'
+        ).join('');
+        const tableRows = table.rows.map(row => {
+          const cells = table.columns.map(column => {
+            const value = row[column.key];
+            if (column.type === 'image') {
+              const images = Array.isArray(value) ? value : value ? [value] : [];
+              const alt = getLocalizedText(row, 'item', lang) || caption || name;
+              const imageMarkup = images.map(image => {
+                const source = getImageSource(image, imgBase);
+                return source ? '<img class="preview-recipe-image" src="' + escapeAttribute(source) +
+                  '" alt="' + escapeAttribute(alt) + '" loading="lazy">' : '';
+              }).join('');
+              return '<td class="preview-data-cell-image">' + imageMarkup + '</td>';
+            }
+
+            const cellText = typeof value === 'number'
+              ? new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', {
+                useGrouping: false,
+                maximumFractionDigits: 20
+              }).format(value)
+              : getLocalizedText(row, column.key, lang);
+            const emptyText = column.key === 'ingredients' ? strings.ingredientsUnavailable : strings.noNotes;
+            const tagName = column.rowHeader ? 'th' : 'td';
+            const scope = column.rowHeader ? ' scope="row"' : '';
+            const text = cellText ? renderTableText(cellText) : escapeHtml(emptyText);
+            return '<' + tagName + scope + '>' + text + '</' + tagName + '>';
+          }).join('');
+          return '<tr>' + cells + '</tr>';
+        }).join('');
+
+        const label = getLocalizedText(table, 'label', lang);
+        const labelMarkup = label
+          ? '<p class="preview-data-table-label"><span aria-hidden="true">•</span><strong>' +
+            escapeHtml(label) + '</strong></p>'
+          : '';
+        return labelMarkup + '<div class="preview-table-scroll"><table class="preview-data-table">' +
+          (caption ? '<caption>' + escapeHtml(caption) + '</caption>' : '') +
+          '<thead><tr>' + headers + '</tr></thead><tbody>' + tableRows + '</tbody></table></div>';
+      }
+
+      function renderSection(section, index) {
+        const sectionTitle = getLocalizedText(section, 'title', lang);
+        const sectionContent = prepareContent(getLocalizedText(section, 'content', lang));
+        const tableMarkup = renderDataTable(section.table);
+        const tableBeforeContent = section.table && section.table.position === 'beforeContent';
+        let markup = '<section class="preview-section" id="wiki-section-' + index + '"><h3>' +
+          escapeHtml(sectionTitle) + '</h3>';
+        if (tableBeforeContent) markup += tableMarkup;
+        if (sectionContent) {
+          markup += '<div class="preview-rich-content">' + sectionContent + '</div>';
+        }
+        if (!tableBeforeContent) markup += tableMarkup;
+        return markup + '</section>';
+      }
+
+      function imageMarkup(image, alt) {
+        const source = getImageSource(image, imgBase);
+        if (!source) return '';
+        const caption = getImageCaption(image, lang);
+        return '<figure><img src="' + escapeAttribute(source) + '" alt="' +
+          escapeAttribute(getImageAlt(image, alt)) + '" loading="lazy">' +
+          (caption ? '<figcaption>' + escapeHtml(caption) + '</figcaption>' : '') + '</figure>';
+      }
+
+      const dialog = document.createElement('dialog');
+      dialog.className = 'wiki-preview-dialog';
+      dialog.setAttribute('aria-labelledby', 'previewTitle');
+      dialog.innerHTML =
+        '<header class="preview-modal-header">' +
+          '<div><span class="preview-kicker">' + escapeHtml(modLabel + ' · ' + categoryLabel) + '</span>' +
+            '<h2 id="previewTitle">' + escapeHtml(name) + '</h2>' +
+            '<span class="preview-updated">' + strings.updated + ' ' + escapeHtml(lastUpdated) + '</span></div>' +
+          '<div class="preview-header-actions">' +
+            '<button class="preview-copy-link" type="button">' + strings.copyLink + '</button>' +
+            '<button class="preview-close" type="button" aria-label="' + strings.close + '">&times;</button>' +
+          '</div>' +
+        '</header>' +
+        '<div class="preview-modal-scroll" aria-live="polite"></div>';
+      document.body.appendChild(dialog);
+      activeWikiV2Dialog = dialog;
+
+      const content = dialog.querySelector('.preview-modal-scroll');
+      const tocEntries = sections.map((section, index) => {
+        const sectionTitle = getLocalizedText(section, 'title', lang);
+        return sectionTitle
+          ? '<li><a href="#wiki-section-' + index + '">' + escapeHtml(sectionTitle) + '</a></li>'
+          : '';
+      }).filter(Boolean);
+      if (hasUsages) {
+        tocEntries.push('<li><a href="#wiki-uses">' + escapeHtml(usagesTitle) + '</a></li>');
+      }
+
+      let markup = '';
+      if (tocEntries.length) {
+        markup += '<nav class="preview-toc" aria-labelledby="preview-toc-title"><h3 id="preview-toc-title">' +
+          strings.toc + '</h3><ul>' + tocEntries.join('') + '</ul></nav>';
+      }
+      markup += '<div class="preview-overview"><div class="preview-overview-main">';
+      markup += '<aside class="preview-essential"><h3>' + strings.essential + '</h3>' +
+        '<div class="preview-essential-images" aria-label="' + escapeAttribute(name) + ' images">';
+      (item.images || []).forEach(image => {
+        const source = getImageSource(image, imgBase);
+        if (source) {
+          markup += '<img src="' + escapeAttribute(source) + '" alt="' +
+            escapeAttribute(getImageAlt(image, name)) + '" loading="lazy">';
+        }
+      });
+      markup += '</div><dl>';
+      essential.forEach(row => {
+        const label = getLocalizedText(row, 'label', lang);
+        const value = getLocalizedText(row, 'value', lang);
+        if (label && value) {
+          markup += '<div><dt>' + escapeHtml(label) + '</dt><dd>' + escapeHtml(value) + '</dd></div>';
+        }
+      });
+      markup += '</dl></aside>';
+      if (description) markup += '<p class="preview-description">' + escapeHtml(description) + '</p>';
+      sections.forEach((section, index) => {
+        markup += renderSection(section, index);
+      });
+      markup += '</div></div><div class="preview-details">';
+
+      if (hasUsages) {
+        markup += '<section class="preview-section" id="wiki-uses"><h3>' + escapeHtml(usagesTitle) + '</h3>';
+        markup += renderDataTable(usagesData.table);
+        usages.forEach(usage => {
+          markup += '<div class="preview-rich-content">' +
+            prepareContent(getLocalizedText(usage, 'content', lang)) + '</div>';
+        });
+        markup += '</section>';
+      }
+
+      if (Array.isArray(details.images) && details.images.length) {
+        markup += '<section class="preview-section"><div class="preview-section-images">' +
+          details.images.map(image => imageMarkup(image, name)).join('') + '</div></section>';
+      }
+
+      const technicalVersion = getLocalizedText(item, 'version', lang) || strings.unavailable;
+      const created = formatLocalizedDate(getLocalizedText(item, 'created', lang), lang) || placeholderDate;
+      markup += '<aside class="preview-technical"><h3>' + strings.technical + '</h3><dl>' +
+        '<dt>' + strings.mod + '</dt><dd>' + escapeHtml(modLabel) + '</dd>' +
+        '<dt>' + strings.category + '</dt><dd>' + escapeHtml(categoryLabel) + '</dd>' +
+        '<dt>' + strings.version + '</dt><dd>' + escapeHtml(technicalVersion) + '</dd>' +
+        '<dt>' + strings.created + '</dt><dd>' + escapeHtml(created) + '</dd>' +
+        '<dt>' + strings.lastUpdated + '</dt><dd>' + escapeHtml(lastUpdated) + '</dd>' +
+        '</dl></aside></div>';
+      content.innerHTML = markup;
+
+      dialog.querySelector('.preview-close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', () => {
+        if (activeWikiV2Dialog === dialog) {
+          activeWikiV2Dialog = null;
+          if (window.location.hash.startsWith('#wiki=')) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+        }
+        dialog.remove();
+      });
+      dialog.querySelector('.preview-copy-link').addEventListener('click', async event => {
+        const button = event.currentTarget;
+        const link = window.location.origin + window.location.pathname + '#wiki=' + encodeURIComponent(item.id);
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(link);
+            } catch (error) {
+              console.warn('Clipboard API unavailable; using the compatibility copy method.', error);
+              copyWikiLinkWithFallback(link);
+            }
+          } else {
+            copyWikiLinkWithFallback(link);
+          }
+          button.textContent = strings.linkCopied;
+        } catch (error) {
+          console.error('Unable to copy the wiki link.', error);
+          button.textContent = strings.linkCopyFailed;
+        }
+        window.setTimeout(() => {
+          if (button.isConnected) button.textContent = strings.copyLink;
+        }, 2000);
+      });
+      content.addEventListener('click', event => {
+        const link = event.target.closest('[data-wiki-id]');
+        if (!link) return;
+        event.preventDefault();
+        const target = allItems.find(candidate => candidate.id === link.dataset.wikiId);
+        if (!target) return;
+        activeWikiV2Dialog = null;
+        dialog.close();
+        dialog.remove();
+        openWikiModal(target, lang, imgBase);
+      });
+      dialog.showModal();
+    }
+
+    function copyWikiLinkWithFallback(value) {
+      const temporaryInput = document.createElement('textarea');
+      temporaryInput.value = value;
+      temporaryInput.setAttribute('readonly', '');
+      temporaryInput.style.position = 'fixed';
+      temporaryInput.style.opacity = '0';
+      document.body.appendChild(temporaryInput);
+      let copied;
+      try {
+        temporaryInput.select();
+        copied = document.execCommand('copy');
+      } finally {
+        temporaryInput.remove();
+      }
+      if (!copied) throw new Error('The browser did not copy the wiki link.');
+    }
+
     function openWikiModal(item, lang, imgBase) {
-      const name = lang === 'fr' ? item.name_fr : item.name_en;
+      if (item.presentation === 'v2') {
+        openWikiV2Modal(item, lang, imgBase);
+        return;
+      }
+      const name = getLocalizedText(item, 'name', lang);
+      let html = '<div class="wiki-modal-topbar"><button class="wiki-modal-copy" data-item-id="' +
+        escapeAttribute(item.id) + '">🔗 ' + i18n.get('wiki.copy_link') + '</button></div>';
 
-      let html = '';
-
-      // Top bar: Copy link (right-aligned)
-      html += '<div class="wiki-modal-topbar">';
-      html += '<button class="wiki-modal-copy" data-item-id="' + item.id + '">🔗 ' + i18n.get('wiki.copy_link') + '</button>';
-      html += '</div>';
-
-      // Card images (large)
       if (item.images && item.images.length > 0) {
         html += '<div class="wiki-modal-images">';
         item.images.forEach(src => {
@@ -526,105 +880,74 @@
         html += '</div>';
       }
 
-      // Description
-      const desc = lang === 'fr' ? item.desc_fr : item.desc_en;
-      html += '<p class="wiki-modal-desc">' + desc + '</p>';
+      html += '<p class="wiki-modal-desc">' + getLocalizedText(item, 'description', lang) + '</p>';
 
-      // Detail sections
       if (item.details && item.details.sections) {
         item.details.sections.forEach(section => {
-          const sTitle = lang === 'fr' ? section.title_fr : section.title_en;
-          const sContent = renderWikiLinks(lang === 'fr' ? section.content_fr : section.content_en);
-          html += '<div class="wiki-modal-section">';
-          html += '<h3>' + sTitle + '</h3>';
-
-          // Recipe sections use a compact grid so each image stays with its details.
+          const sectionTitle = getLocalizedText(section, 'title', lang);
+          const sectionContent = renderWikiLinks(getLocalizedText(section, 'content', lang));
+          html += '<div class="wiki-modal-section"><h3>' + sectionTitle + '</h3>';
           if (section.images && section.images.length > 0) {
-            html += '<div class="wiki-modal-section-topimg">';
-            html += '<div class="wiki-modal-section-content">' + sContent + '</div>';
-            html += '<div class="wiki-modal-section-img wiki-modal-recipe-grid">';
-            section.images.forEach(img => {
-              html += buildModalImageHtml(img, imgBase, sTitle, lang);
+            html += '<div class="wiki-modal-section-topimg"><div class="wiki-modal-section-content">' +
+              sectionContent + '</div><div class="wiki-modal-section-img wiki-modal-recipe-grid">';
+            section.images.forEach(image => {
+              html += buildModalImageHtml(image, imgBase, sectionTitle, lang);
             });
-            html += '</div>';
-            html += '</div>';
+            html += '</div></div>';
           } else {
-            html += '<div>' + sContent + '</div>';
+            html += '<div>' + sectionContent + '</div>';
           }
-
           html += '</div>';
         });
       }
 
-      // Detail usages (multiple lines with images)
       if (item.details && item.details.usages) {
-        html += '<div class="wiki-modal-section">';
-        html += '<h3>' + i18n.get('wiki.ingot_uses') + '</h3>';
-
+        html += '<div class="wiki-modal-section"><h3>' + i18n.get('wiki.ingot_uses') + '</h3>';
         item.details.usages.forEach(usage => {
-          const content = renderWikiLinks(lang === 'fr' ? usage.content_fr : usage.content_en);
-
-          html += '<div class="wiki-modal-usage">';
-          html += '<div>' + content + '</div>';
-
+          const content = renderWikiLinks(getLocalizedText(usage, 'content', lang));
+          html += '<div class="wiki-modal-usage"><div>' + content + '</div>';
           if (usage.images && usage.images.length > 0) {
             html += '<div class="wiki-modal-section-img">';
-            usage.images.forEach(img => {
-              html += buildModalImageHtml(img, imgBase, content, lang);
+            usage.images.forEach(image => {
+              html += buildModalImageHtml(image, imgBase, content, lang);
             });
             html += '</div>';
           }
-
           html += '</div>';
         });
-
         html += '</div>';
       }
 
-      // Detail images
       if (item.details && item.details.images && item.details.images.length > 0) {
         html += '<div class="wiki-modal-detail-images">';
-        item.details.images.forEach(src => {
-          html += buildModalImageHtml(src, imgBase, name, lang);
+        item.details.images.forEach(image => {
+          html += buildModalImageHtml(image, imgBase, name, lang);
         });
         html += '</div>';
       }
 
-      // Use existing openModal function
-      if (typeof openModal === 'function') {
-        openModal(name, '', html);
-      }
+      if (typeof openModal === 'function') openModal(name, '', html);
+      requestAnimationFrame(() => bindImageSwitchers(document.querySelector('.modal-body') || document));
+      window.setTimeout(() => bindImageSwitchers(document.querySelector('.modal-body') || document), 120);
 
-      requestAnimationFrame(function () {
-        bindImageSwitchers(document.querySelector('.modal-body') || document);
-      });
-      setTimeout(function () {
-        bindImageSwitchers(document.querySelector('.modal-body') || document);
-      }, 120);
-
-      // Bind copy link button
-      var copyBtn = document.querySelector('.wiki-modal-copy');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', function () {
-          var url = window.location.origin + window.location.pathname + '#wiki=' + encodeURIComponent(item.id);
-          navigator.clipboard.writeText(url).then(function () {
-            copyBtn.textContent = '✅ ' + i18n.get('wiki.copied');
-            setTimeout(function () {
-              copyBtn.textContent = '🔗 ' + i18n.get('wiki.copy_link');
+      const copyButton = document.querySelector('.modal-body .wiki-modal-copy');
+      if (copyButton) {
+        copyButton.addEventListener('click', () => {
+          const url = window.location.origin + window.location.pathname + '#wiki=' + encodeURIComponent(item.id);
+          navigator.clipboard.writeText(url).then(() => {
+            copyButton.textContent = '✅ ' + i18n.get('wiki.copied');
+            window.setTimeout(() => {
+              copyButton.textContent = '🔗 ' + i18n.get('wiki.copy_link');
             }, 2000);
           });
         });
       }
 
-      // Bind wiki-link clicks (cross-linking between items)
-      document.querySelectorAll('.modal-body .wiki-link').forEach(function (link) {
-        link.addEventListener('click', function (e) {
-          e.preventDefault();
-          var targetId = link.dataset.wikiId;
-          var target = allItems.find(function (it) { return it.id === targetId; });
-          if (target) {
-            openWikiModal(target, lang, imgBase);
-          }
+      document.querySelectorAll('.modal-body .wiki-link').forEach(link => {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          const target = allItems.find(candidate => candidate.id === link.dataset.wikiId);
+          if (target) openWikiModal(target, lang, imgBase);
         });
       });
     }

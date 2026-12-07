@@ -43,6 +43,199 @@
 const patchnotesConfig = {
   acatar: [
     {
+      "version": "1.1.1",
+      "date": "2026-12-06",
+      "loader": "NeoForge",
+      "mcVersion": "26.1.2",
+      "type": "release",
+      "changes": {
+        "fr": [
+          {
+            "type": "add",
+            "heading": "Ajout :",
+            "items": [
+              "Ajout de six succès liés à la mise à jour, dont un dans l'onglet Vanilla de Minecraft.",
+              "Ajout d'un nouveau disque de musique et de l'éclat du Primordial."
+            ]
+          },
+          {
+            "type": "fix",
+            "heading": "Modifications & Corrections :",
+            "items": [
+              "Correction des animations de la couche extérieure de l'Ondegel adulte et bébé, ainsi que du corps du bébé Ondegel qui n'avait pas de texture.",
+              "Correction de la génération des salles annexes de l'arène du Primordial.",
+              "Déplacement de plusieurs succès dans l'arbre d'Acatar, notamment ceux du sable orange et des boss.",
+              "Le succès lié au boss Colossum utilise désormais son œuf d'apparition comme icône au lieu de son spawner.",
+              "Les raretés des armures en dioptasium, nyxite et multicolor sont désormais respectivement atypique, rare et épique.",
+              "Révision des sons des armures : paladium (cuivre), amazonite (fer), dioptasium (diamant) et nyxite (netherite).",
+              "Durabilité des armures ajustée : paladium 25 à 20, red 50 à 39, amazonite 100 à 47, dioptasium 150 à 56, nyxite 15 à 66 et multicolor 187 à 74."
+            ]
+          }
+        ],
+        "en": [
+          {
+            "type": "add",
+            "heading": "Added:",
+            "items": [
+              "Added six achievements related to the update, including one in Minecraft's Vanilla tab.",
+              "Added a new music disc and the Primordial Shard."
+            ]
+          },
+          {
+            "type": "fix",
+            "heading": "Changes & Fixes:",
+            "items": [
+              "Fixed the outer-layer walking animations for adult and baby Wavegel, as well as the missing texture on the Baby Wavegel's body.",
+              "Fixed the generation of the ancillary rooms in the Primordial arena.",
+              "Moved several achievements into Acatar's advancement tree, including those for Orange Sand and the bosses.",
+              "The Colossum boss achievement now uses its spawn egg as its icon instead of its spawner.",
+              "The Dioptasium, Nyxite, and Multicolor armor rarities are now Uncommon, Rare, and Epic, respectively.",
+              "Updated armor sounds: Paladium (copper), Amazonite (iron), Dioptasium (diamond), and Nyxite (netherite).",
+              "Adjusted armor durability: Paladium 25 to 20, Red 50 to 39, Amazonite 100 to 47, Dioptasium 150 to 56, Nyxite 15 to 66, and Multicolor 187 to 74."
+            ]
+          }
+        ],
+        "it": [
+          {
+            "type": "add",
+            "heading": "Aggiunto:",
+            "items": [
+              "Aggiunti sei obiettivi legati all'aggiornamento, incluso uno nella scheda Vanilla di Minecraft.",
+              "Aggiunti un nuovo disco musicale e il Frammento Primordiale."
+            ]
+          },
+          {
+            "type": "fix",
+            "heading": "Modifiche e correzioni:",
+            "items": [
+              "Corrette le animazioni di camminata dello strato esterno di Wavegel adulto e cucciolo, nonché l'assenza di texture sul corpo del cucciolo.",
+              "Corretta la generazione delle stanze secondarie nell'arena del Primordial.",
+              "Spostati diversi obiettivi nell'albero degli obiettivi di Acatar, compresi quelli relativi alla Sabbia arancione e ai boss.",
+              "L'obiettivo del boss Colossum ora usa l'uovo di generazione come icona invece del suo generatore.",
+              "Le rarità delle armature in Dioptasium, Nyxite e Multicolor sono ora rispettivamente non comune, rara ed epica.",
+              "Aggiornati i suoni delle armature: Paladium (rame), Amazonite (ferro), Dioptasium (diamante) e Nyxite (netherite).",
+              "Durabilità delle armature modificata: Paladium da 25 a 20, Red da 50 a 39, Amazonite da 100 a 47, Dioptasium da 150 a 56, Nyxite da 15 a 66 e Multicolor da 187 a 74."
+            ]
+          }
+        ],
+        "es": [
+          {
+            "type": "add",
+            "heading": "Añadido:",
+            "items": [
+              "Añadidos seis logros relacionados con la actualización, incluido uno en la pestaña Vanilla de Minecraft.",
+              "Añadidos un nuevo disco de música y el Fragmento primordial."
+            ]
+          },
+          {
+            "type": "fix",
+            "heading": "Cambios y correcciones:",
+            "items": [
+              "Corregidas las animaciones de movimiento de la capa exterior del Wavegel adulto y bebé, así como la falta de textura en el cuerpo del bebé.",
+              "Corregida la generación de las salas anexas de la arena del Primordial.",
+              "Varios logros se trasladaron al árbol de logros de Acatar, incluidos los relacionados con la Arena naranja y los jefes.",
+              "El logro del jefe Colossum ahora usa su huevo generador como icono en lugar de su generador.",
+              "Las rarezas de las armaduras de Dioptasium, Nyxite y Multicolor ahora son, respectivamente, poco común, rara y épica.",
+              "Actualizados los sonidos de las armaduras: Paladium (cobre), Amazonite (hierro), Dioptasium (diamante) y Nyxite (netherita).",
+              "Durabilidad de las armaduras ajustada: Paladium de 25 a 20, Red de 50 a 39, Amazonite de 100 a 47, Dioptasium de 150 a 56, Nyxite de 15 a 66 y Multicolor de 187 a 74."
+            ]
+          }
+        ],
+        "de": [
+          {
+            "type": "add",
+            "heading": "Hinzugefügt:",
+            "items": [
+              "Sechs Errungenschaften für das Update hinzugefügt, darunter eine im Vanilla-Tab von Minecraft.",
+              "Eine neue Musik-CD und den Urzeit-Splitter hinzugefügt."
+            ]
+          },
+          {
+            "type": "fix",
+            "heading": "Änderungen & Fehlerbehebungen:",
+            "items": [
+              "Die Laufanimationen der äußeren Schicht des erwachsenen und des Baby-Wavegels korrigiert sowie die fehlende Textur am Körper des Baby-Wavegels behoben.",
+              "Die Generierung der Nebenräume in der Primordial-Arena korrigiert.",
+              "Mehrere Errungenschaften in Acatars Fortschrittsbaum verschoben, darunter die für Orangenen Sand und die Bosse.",
+              "Die Errungenschaft für den Boss Colossum verwendet nun dessen Spawn-Ei statt seines Spawners als Symbol.",
+              "Die Seltenheitsstufen der Dioptasium-, Nyxite- und Multicolor-Rüstungen sind nun entsprechend ungewöhnlich, selten und episch.",
+              "Die Rüstungsgeräusche angepasst: Paladium (Kupfer), Amazonite (Eisen), Dioptasium (Diamant) und Nyxite (Netherit).",
+              "Haltbarkeit der Rüstungen angepasst: Paladium von 25 auf 20, Red von 50 auf 39, Amazonite von 100 auf 47, Dioptasium von 150 auf 56, Nyxite von 15 auf 66 und Multicolor von 187 auf 74."
+            ]
+          }
+        ],
+        "ja": [
+          {
+            "type": "add",
+            "heading": "追加:",
+            "items": [
+              "アップデートに関連する進捗を6つ追加しました。そのうち1つはMinecraftのバニラタブに追加されています。",
+              "新しい音楽ディスクとPrimordialの欠片を追加しました。"
+            ]
+          },
+          {
+            "type": "fix",
+            "heading": "変更と修正:",
+            "items": [
+              "成体と子どものWavegelの外側レイヤーの歩行アニメーションを修正し、子どもの体のテクスチャが欠けていた問題も修正しました。",
+              "Primordialのアリーナにある補助部屋が生成されない問題を修正しました。",
+              "オレンジ色の砂やボスに関連するものを含む複数の進捗を、Acatarの進捗ツリーに移動しました。",
+              "Colossumの進捗アイコンをスポナーからスポーンエッグに変更しました。",
+              "Dioptasium、Nyxite、Multicolorの防具のレア度を、それぞれアンコモン、レア、エピックに変更しました。",
+              "防具のサウンドを変更しました: Paladium (銅)、Amazonite (鉄)、Dioptasium (ダイヤモンド)、Nyxite (ネザライト)。",
+              "防具の耐久値を調整しました: Paladium 25から20、Red 50から39、Amazonite 100から47、Dioptasium 150から56、Nyxite 15から66、Multicolor 187から74。"
+            ]
+          }
+        ],
+        "ko": [
+          {
+            "type": "add",
+            "heading": "추가:",
+            "items": [
+              "업데이트 관련 도전 과제 6개를 추가했으며, 그중 하나는 Minecraft 바닐라 탭에 추가됩니다.",
+              "새 음악 디스크와 프라이모디얼 파편을 추가했습니다."
+            ]
+          },
+          {
+            "type": "fix",
+            "heading": "변경 및 수정:",
+            "items": [
+              "성체 및 아기 Wavegel의 외부 레이어 걷기 애니메이션을 수정하고, 아기 Wavegel 몸체의 텍스처가 없던 문제도 수정했습니다.",
+              "프라이모디얼 투기장의 보조 방이 생성되지 않던 문제를 수정했습니다.",
+              "주황색 모래와 보스 관련 도전 과제를 포함한 여러 도전 과제를 Acatar 진행도 트리로 이동했습니다.",
+              "Colossum 보스 도전 과제의 아이콘을 생성기 대신 소환 알로 변경했습니다.",
+              "Dioptasium, Nyxite, Multicolor 방어구의 희귀도를 각각 고급, 희귀, 영웅으로 변경했습니다.",
+              "방어구 소리를 변경했습니다: Paladium (구리), Amazonite (철), Dioptasium (다이아몬드), Nyxite (네더라이트).",
+              "방어구 내구도를 조정했습니다: Paladium 25에서 20, Red 50에서 39, Amazonite 100에서 47, Dioptasium 150에서 56, Nyxite 15에서 66, Multicolor 187에서 74."
+            ]
+          }
+        ],
+        "pt-br": [
+          {
+            "type": "add",
+            "heading": "Adicionado:",
+            "items": [
+              "Adicionadas seis conquistas relacionadas à atualização, incluindo uma na aba Vanilla do Minecraft.",
+              "Adicionados um novo disco de música e o Fragmento Primordial."
+            ]
+          },
+          {
+            "type": "fix",
+            "heading": "Alterações e correções:",
+            "items": [
+              "Corrigidas as animações de caminhada da camada externa do Wavegel adulto e bebê, além da textura ausente no corpo do bebê.",
+              "Corrigida a geração das salas auxiliares da arena do Primordial.",
+              "Várias conquistas foram movidas para a árvore de progressos do Acatar, incluindo as relacionadas à Areia Laranja e aos chefes.",
+              "A conquista do chefe Colossum agora usa o ovo gerador como ícone em vez do spawner.",
+              "As raridades das armaduras de Dioptasium, Nyxite e Multicolor agora são, respectivamente, incomum, rara e épica.",
+              "Sons das armaduras atualizados: Paladium (cobre), Amazonite (ferro), Dioptasium (diamante) e Nyxite (netherita).",
+              "Durabilidade das armaduras ajustada: Paladium de 25 para 20, Red de 50 para 39, Amazonite de 100 para 47, Dioptasium de 150 para 56, Nyxite de 15 para 66 e Multicolor de 187 para 74."
+            ]
+          }
+        ]
+      }
+    },
+    {
       "version": "1.1.0",
       "title": {
         "fr": "Terre Sauvage du Midler",
