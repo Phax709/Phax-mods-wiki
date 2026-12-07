@@ -429,74 +429,206 @@
       ]
     }
   },
-  {
+{
     "id": "minerai-nyxite",
-    "name_fr": "Minerai de nyxite",
-    "name_en": "Nyxite Ore",
-    "desc_fr": "Avant dernière ressource qui ne semble pas etre dans l'overworld et le nether.",
-    "desc_en": "Penultimate resource that does not seem to be in the overworld and the nether.",
-    "images": ["NyxiteOre.png", "NyxiteIngot.png"],
+    "presentation": "v2",
+    "name": { "fr": "Minerai de nyxite", "en": "Nyxite Ore" },
+    "description": { "fr": "Avant dernière ressource qui ne semble pas etre dans l'overworld et le nether.", "en": "Penultimate resource that does not seem to be in the overworld and the nether." },
+    "images": [
+      "NyxiteOre.png",
+      "NyxiteIngot.png"
+    ],
+    "version": "1.21.1 - v1.1.0",
+    "lastUpdated": "2026-12-07",
+    "essential": [
+      {
+        "label": { "fr": "Dimension", "en": "Dimension" },
+        "value": { "fr": "End uniquement", "en": "End only" }
+      },
+      {
+        "label": { "fr": "Hauteur de génération", "en": "Generation height" },
+        "value": { "fr": "Y -63 à 63", "en": "Y -63 to 63" }
+      },
+      {
+        "label": { "fr": "Dureté", "en": "Hardness" },
+        "value": { "fr": "5", "en": "5" }
+      },
+      {
+        "label": { "fr": "Résistance", "en": "Resistance" },
+        "value": { "fr": "5", "en": "5" }
+      },
+      {
+        "label": { "fr": "Groupes par chunk", "en": "Groups per chunk" },
+        "value": { "fr": "Environ 10", "en": "About 10" }
+      },
+      {
+        "label": { "fr": "Minerais par groupe", "en": "Ores per group" },
+        "value": { "fr": "Environ 5", "en": "About 5" }
+      }
+    ],
     "details": {
       "sections": [
         {
-          "title_fr": "Caractéristiques du minerai de nyxite",
-          "title_en": "Nyxite Ore Characteristics",
-          "content_fr": "<ul><li>Dureté : 5</li><li>Résistance : 5</li><li>Niveau d'extraction : 3 = pioche en diamant</li></ul>",
-          "content_en": "<ul><li>Hardness: 5</li><li>Resistance: 5</li><li>Mining level: 3 = diamond pickaxe</li></ul>"
+          "title": { "fr": "Caractéristiques du minerai de nyxite", "en": "Nyxite Ore Characteristics" },
+          "content": { "fr": "<ul><li>Dureté : 5</li><li>Résistance : 5</li><li>Niveau d'extraction : 3 = pioche en diamant</li></ul>", "en": "<ul><li>Hardness: 5</li><li>Resistance: 5</li><li>Mining level: 3 = diamond pickaxe</li></ul>" }
         },
         {
-          "title_fr": "Génération",
-          "title_en": "Generation",
-          "content_fr": "<ul><li>Dimension : End uniquement</li><li>Forme : Uniforme</li><li>Hauteur : Min -63 ; Max 63</li><li>Groupes par chunk : ~10</li><li>Minerais par groupe : ~5</li><li>Biome restreint : Oui, Biome de l'End</li></ul>",
-          "content_en": "<ul><li>Dimension: End only</li><li>Shape: Uniform</li><li>Height: Min -63; Max 63</li><li>Groups per chunk: ~10</li><li>Ores per group: ~5</li><li>Biome restricted: Yes, End Biome</li></ul>"
+          "title": { "fr": "Génération", "en": "Generation" },
+          "content": { "fr": "<ul><li>Dimension : End uniquement</li><li>Forme : Uniforme</li><li>Hauteur : Min -63 ; Max 63</li><li>Groupes par chunk : ~10</li><li>Minerais par groupe : ~5</li><li>Biome restreint : Oui, Biome de l'End</li></ul>", "en": "<ul><li>Dimension: End only</li><li>Shape: Uniform</li><li>Height: Min -63; Max 63</li><li>Groups per chunk: ~10</li><li>Ores per group: ~5</li><li>Biome restricted: Yes, End Biome</li></ul>" }
         },
         {
-          "title_fr": "Minage",
-          "title_en": "Mining",
-          "content_fr": "<ul><li>Outil minimum : Pioche en netherite (niveau 4)</li><li>Silk Touch : aucun effet (drop identique)</li><li>Fortune : aucun effet</li></ul>",
-          "content_en": "<ul><li>Minimum tool: Netherite pickaxe (level 4)</li><li>Silk Touch: no effect (same drop)</li><li>Fortune: no effect</li></ul>"
+          "title": { "fr": "Minage", "en": "Mining" },
+          "content": { "fr": "<ul><li>Outil minimum : Pioche en netherite (niveau 4)</li><li>Silk Touch : aucun effet (drop identique)</li><li>Fortune : aucun effet</li></ul>", "en": "<ul><li>Minimum tool: Netherite pickaxe (level 4)</li><li>Silk Touch: no effect (same drop)</li><li>Fortune: no effect</li></ul>" }
         },
         {
-          "title_fr": "Fonderie",
-          "title_en": "Smelting",
-          "content_fr": "<ul><li>Type de recette : Fonderie uniquement (smelting)</li><li>XP : 0,7</li><li>Temps de cuisson : 100 ticks (≈5 s)</li></ul>",
-          "content_en": "<ul><li>Recipe type: Smelting only</li><li>XP: 0.7</li><li>Cooking time: 100 ticks (≈5 s)</li></ul>"
+          "title": { "fr": "Fonderie", "en": "Smelting" },
+          "content": { "fr": "<ul><li>Type de recette : Fonderie uniquement (smelting)</li><li>XP : 0,7</li><li>Temps de cuisson : 100 ticks (≈5 s)</li></ul>", "en": "<ul><li>Recipe type: Smelting only</li><li>XP: 0.7</li><li>Cooking time: 100 ticks (≈5 s)</li></ul>" }
         },
         {
-          "title_fr": "Obtention alternative",
-          "title_en": "Alternative Obtaining",
-          "content_fr": "<ul><li>Craft inversé : 1 bloc de nyxite → 9 lingots de nyxite</li></ul>",
-          "content_en": "<ul><li>Uncrafting: 1 nyxite block → 9 nyxite ingots</li></ul>"
+          "title": { "fr": "Obtention alternative", "en": "Alternative Obtaining" },
+          "content": { "fr": "<ul><li>Craft inversé : 1 bloc de nyxite → 9 lingots de nyxite</li></ul>", "en": "<ul><li>Uncrafting: 1 nyxite block → 9 nyxite ingots</li></ul>" }
         },
         {
-          "title_fr": "Armure Et Outils",
-          "title_en": "Armor and Tools",
-          "content_fr": "<ul><li><strong>Outils :</strong><br><table class=\"mod-info-table\"><thead><tr><th>Paramètre</th><th>Épée</th><th>Hache</th><th>Pioche</th><th>Pelle</th><th>Houe</th><th>Marteau</th></tr></thead><tbody><tr><th>Niveau d'extraction</th><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td></tr><tr><th>Efficacité</th><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr><tr><th>Enchantabilité</th><td>17</td><td>17</td><td>17</td><td>17</td><td>17</td><td>17</td></tr><tr><th>Dégâts d'attaque</th><td>25</td><td>16</td><td>6</td><td>7,5</td><td>1</td><td>1</td></tr><tr><th>Vitesse d'attaque</th><td>4,5</td><td>1</td><td>1,2</td><td>1</td><td>5</td><td>1</td></tr><tr><th>Durabilité</th><td>2750</td><td>2750</td><td>2750</td><td>2750</td><td>2750</td><td>1700</td></tr></tbody></table></li><li><strong>Armure :</strong><br><ul class=\"no-bullet\"><li><em>Absorbtion maximale des dégats / durabiilité : 15</em></li><li><em>Valeurs d'armure (casque, plastron, jambières, bottes): 2; 6; 5; 2</em></li><li><em>Enchantabilité : 9</em></li><li><em>Dureté : 0</em></li><li><em>Resistance au recul : 0</em></li></ul></li></ul>",
-          "content_en": "<ul><li><strong>Tools :</strong><br><table class=\"mod-info-table\"><thead><tr><th>Parameter</th><th>Sword</th><th>Axe</th><th>Pickaxe</th><th>Shovel</th><th>Hoe</th><th>Hammer</th></tr></thead><tbody><tr><th>Mining Level</th><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td></tr><tr><th>Efficiency</th><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr><tr><th>Enchantability</th><td>17</td><td>17</td><td>17</td><td>17</td><td>17</td><td>17</td></tr><tr><th>Attack Damage</th><td>25</td><td>16</td><td>6</td><td>7,5</td><td>1</td><td>1</td></tr><tr><th>Attack Speed</th><td>4,5</td><td>1</td><td>1,2</td><td>1</td><td>5</td><td>1</td></tr><tr><th>Durability</th><td>2750</td><td>2750</td><td>2750</td><td>2750</td><td>2750</td><td>1700</td></tr></tbody></table></li><li><strong>Armor :</strong><br><ul class=\"no-bullet\"><li><em>Maximum Damage Absorption / Durability: 15</em></li><li><em>Armor Values (Helmet, Chestplate, Leggings, Boots): 2; 6; 5; 2</em></li><li><em>Enchantability: 17</em></li><li><em>Toughness: 0</em></li><li><em>Knockback Resistance: 0</em></li></ul></li></ul>"
+          "table": {
+            "columns": [
+              {
+                "key": "parameter",
+                "label": { "fr": "Paramètre", "en": "Parameter" },
+                "rowHeader": true
+              },
+              {
+                "key": "sword",
+                "label": { "fr": "Épée", "en": "Sword" },
+                "rowHeader": false
+              },
+              {
+                "key": "axe",
+                "label": { "fr": "Hache", "en": "Axe" },
+                "rowHeader": false
+              },
+              {
+                "key": "pickaxe",
+                "label": { "fr": "Pioche", "en": "Pickaxe" },
+                "rowHeader": false
+              },
+              {
+                "key": "shovel",
+                "label": { "fr": "Pelle", "en": "Shovel" },
+                "rowHeader": false
+              },
+              {
+                "key": "hoe",
+                "label": { "fr": "Houe", "en": "Hoe" },
+                "rowHeader": false
+              },
+              {
+                "key": "hammer",
+                "label": { "fr": "Marteau", "en": "Hammer" },
+                "rowHeader": false
+              }
+            ],
+            "rows": [
+              {
+                "parameter": { "fr": "Niveau d'extraction", "en": "Mining Level" },"sword": 4,"axe": 4,"pickaxe": 4,"shovel": 4,"hoe": 4,"hammer": 4
+              },
+              {
+                "parameter": { "fr": "Efficacité", "en": "Efficiency" },"sword": 5,"axe": 5,"pickaxe": 5,"shovel": 5,"hoe": 5,"hammer": 5
+              },
+              {
+                "parameter": { "fr": "Enchantabilité", "en": "Enchantability" },"sword": 17,"axe": 17,"pickaxe": 17,"shovel": 17,"hoe": 17,"hammer": 17
+              },
+              {
+                "parameter": { "fr": "Dégâts d'attaque", "en": "Attack Damage" },"sword": 25,"axe": 16,"pickaxe": 6,"shovel": 7.5,"hoe": 1,"hammer": 1
+              },
+              {
+                "parameter": { "fr": "Vitesse d'attaque", "en": "Attack Speed" },"sword": 4.5,"axe": 1,"pickaxe": 1.2,"shovel": 1,"hoe": 5,"hammer": 1
+              },
+              {
+                "parameter": { "fr": "Durabilité", "en": "Durability" },"sword": 2750,"axe": 2750,"pickaxe": 2750,"shovel": 2750,"hoe": 2750,"hammer": 1700
+              }
+            ],
+            "label": { "fr": "Outils :", "en": "Tools:" },
+            "position": "beforeContent"
+          },
+          "title": { "fr": "Armure Et Outils", "en": "Armor and Tools" },
+          "content": { "fr": "<ul><li><strong>Armure :</strong><br><ul class=\"no-bullet\"><li><em>Obtention : améliorer une armure en netherite dans une table de forge avec 1 lingot de nyxite et 1 éclat primordial utilisé comme modèle de forge.</em></li><li><em>Absorbtion maximale des dégats / durabiilité : 66</em></li><li><em>Valeurs d'armure (casque, plastron, jambières, bottes): 2; 6; 5; 2</em></li><li><em>Enchantabilité : 9</em></li><li><em>Dureté : 0</em></li><li><em>Resistance au recul : 0</em></li></ul></li></ul>", "en": "<ul><li><strong>Armor :</strong><br><ul class=\"no-bullet\"><li><em>Obtaining it: upgrade Netherite armor in a smithing table with 1 Nyxite Ingot and 1 Primordial Shard used as the smithing template.</em></li><li><em>Maximum Damage Absorption / Durability: 66</em></li><li><em>Armor Values (Helmet, Chestplate, Leggings, Boots): 2; 6; 5; 2</em></li><li><em>Enchantability: 17</em></li><li><em>Toughness: 0</em></li><li><em>Knockback Resistance: 0</em></li></ul></li></ul>" }
         },
         {
-          "title_fr":"Pomme en nyxite",
-          "title_en":"Nyxite Apple",
-          "content_fr":"<ul><li><strong>Nutrition :</strong> 4 points (2 gigots)</li><li><strong>Saturation :</strong> 10 points</li><li><strong>Temps de consommation :</strong> 1,6 seconde</li><li><strong>Effets appliqués :</strong> Lévitation I pendant 2 minutes (120 secondes).</li><li><strong>Craft d'une pomme en nyxite</strong></li></ul>",
-          "content_en":"<ul><li><strong>Nutrition:</strong> 4 points (2 drumsticks)</li><li><strong>Saturation:</strong> 10 points</li><li><strong>Consumption time:</strong> 1.6 seconds</li><li><strong>Applied effects:</strong> Levitation I for 2 minutes (120 seconds).</li><li><strong>Crafting a nyxite apple</strong></li></ul>",
-          "images":["nyxite_apple_recipe.png"]
+          "title": { "fr": "Pomme en nyxite", "en": "Nyxite Apple" },
+          "content": { "fr": "<ul><li><strong>Nutrition :</strong> 4 points (2 gigots)</li><li><strong>Saturation :</strong> 10 points</li><li><strong>Temps de consommation :</strong> 1,6 seconde</li></ul>", "en": "<ul><li><strong>Nutrition:</strong> 4 points (2 drumsticks)</li><li><strong>Saturation:</strong> 10 points</li><li><strong>Consumption time:</strong> 1.6 seconds</li></ul>" },
+          "table": {
+            "columns": [
+              {
+                "key": "item",
+                "label": { "fr": "Objet", "en": "Item" },
+                "rowHeader": true
+              },
+              {
+                "key": "ingredients",
+                "label": { "fr": "Ingrédients", "en": "Ingredients" }
+              },
+              {
+                "key": "image",
+                "label": { "fr": "Recette de craft", "en": "Crafting recipe" },
+                "type": "image"
+              },
+              {
+                "key": "notes",
+                "label": { "fr": "Notes", "en": "Notes" }
+              }
+            ],
+            "rows": [
+              {
+                "item": { "fr": "Pomme en nyxite", "en": "Nyxite Apple" },
+                "ingredients": { "fr": "1 pomme et 8 lingots de nyxite", "en": "1 apple and 8 nyxite ingots" },
+                "notes": { "fr": "La pomme en nyxite procure l'effet de lévitation I pendant 2 minutes (120 secondes).", "en": "The nyxite apple provides the Levitation I effect for 2 minutes (120 seconds)." },
+                "image": "nyxite_apple_recipe.png"
+              }
+            ]
+          }
         }
       ],
-      "usages": [
+      "usages": {
+        "title": { "fr": "Utilisations", "en": "Uses" },
+        "table": {
+          "columns": [
+            {
+              "key": "item",
+              "label": { "fr": "Objet", "en": "Item" },
+              "rowHeader": true
+            },
+            {
+              "key": "ingredients",
+              "label": { "fr": "Ingrédients", "en": "Ingredients" }
+            },
+            {
+              "key": "image",
+              "label": { "fr": "Recette de craft", "en": "Crafting recipe" },
+              "type": "image"
+            },
+            {
+              "key": "notes",
+              "label": { "fr": "Notes", "en": "Notes" }
+            }
+          ],
+          "rows": [
+            {
+              "item": { "fr": "Craft d'un marteau en nyxite", "en": "Crafting a nyxite hammer" },
+              "image": "nyxite_hammer_recipe.png",
+              "notes": { "fr": "Permet de miner en 3*3.", "en": "Allows mining in a 3x3 area." },
+              "ingredients": { "fr": "1 hache en nyxite et 2 [[item-stickofaurasteel| bâtons d'auriacier]]", "en": "1 nyxite axe and 2 [[item-stickofaurasteel| sticks of aurasteel]]" }
+            }
+          ]
+        },
+        "entries": [
           {
-            "content_fr":"<ul><li>Craft d'un marteau en nyxite</li></ul>",
-            "content_en":"<ul><li>Crafting a nyxite hammer</li></ul>",
-            "images": ["nyxite_hammer_recipe.png"]
+            "content": { "fr": "<ul><li>Le minerai de nyxite peut être utilisé pour crafter le [[minerai-scarlet| lingot de scarlet]]</li></ul>", "en": "<ul><li>The nyxite ore can be used to craft the [[minerai-scarlet| scarlet ingot]]</li></ul>" }
           },
           {
-            "content_fr":"<ul><li>Le minerai de nyxite peut être utilisé pour crafter le [[minerai-scarlet| lingot de scarlet]]</li></ul>",
-            "content_en":"<ul><li>The nyxite ore can be used to craft the [[minerai-scarlet| scarlet ingot]]</li></ul>"
-          },
-          {
-            "content_fr":"<ul><li>Le lingot de nyxite peut aussi servir au craft du [[minerai-multicolore| lingot multicolore]] ou du [[item-stickofaurasteel|bâton d'auriacier]]</li></ul>",
-            "content_en":"<ul><li>The nyxite ingot can also be used to craft the [[minerai-multicolore| multicolor ingot]] or [[item-stickofaurasteel|stick of aurasteel]]</li></ul>"
+            "content": { "fr": "<ul><li>Le lingot de nyxite peut aussi servir au craft du [[minerai-multicolore| lingot multicolore]] ou du [[item-stickofaurasteel|bâton d'auriacier]]</li></ul>", "en": "<ul><li>The nyxite ingot can also be used to craft the [[minerai-multicolore| multicolor ingot]] or [[item-stickofaurasteel|stick of aurasteel]]</li></ul>" }
           }
-      ]
+        ]
+      }
     }
   },
   {
