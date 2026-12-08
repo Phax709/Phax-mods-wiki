@@ -393,16 +393,30 @@
       overflow-wrap: anywhere;
     }
 
+    .preview-rich-content > .preview-content-paragraph {
+      margin: 0.35rem 0;
+    }
+
+    .preview-rich-content > .preview-content-paragraph:last-child {
+      margin-bottom: 0;
+    }
+
     .preview-rich-content ul,
     .preview-rich-content ol {
       padding-left: 1.4rem;
+    }
+
+    .preview-rich-content ul.no-bullet {
+      padding-left: 0;
+      list-style: none;
     }
 
     .preview-rich-content li + li {
       margin-top: 0.25rem;
     }
 
-    .preview-rich-content a {
+    .preview-rich-content a,
+    .preview-essential a {
       color: var(--accent);
       font-weight: 600;
       text-decoration: underline;
