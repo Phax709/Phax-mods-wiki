@@ -470,23 +470,23 @@
       "sections": [
         {
           "title": { "fr": "Caractéristiques du minerai de nyxite", "en": "Nyxite Ore Characteristics" },
-          "content": { "fr": "<ul><li>Dureté : 5</li><li>Résistance : 5</li><li>Niveau d'extraction : 3 = pioche en diamant</li></ul>", "en": "<ul><li>Hardness: 5</li><li>Resistance: 5</li><li>Mining level: 3 = diamond pickaxe</li></ul>" }
+          "content": {"fr":[{"type":"list","items":["Dureté : 5","Résistance : 5","Niveau d'extraction : 3 = pioche en diamant"]}],"en":[{"type":"list","items":["Hardness: 5","Resistance: 5","Mining level: 3 = diamond pickaxe"]}]}
         },
         {
           "title": { "fr": "Génération", "en": "Generation" },
-          "content": { "fr": "<ul><li>Dimension : End uniquement</li><li>Forme : Uniforme</li><li>Hauteur : Min -63 ; Max 63</li><li>Groupes par chunk : ~10</li><li>Minerais par groupe : ~5</li><li>Biome restreint : Oui, Biome de l'End</li></ul>", "en": "<ul><li>Dimension: End only</li><li>Shape: Uniform</li><li>Height: Min -63; Max 63</li><li>Groups per chunk: ~10</li><li>Ores per group: ~5</li><li>Biome restricted: Yes, End Biome</li></ul>" }
+          "content": {"fr":[{"type":"list","items":["Dimension : End uniquement","Forme : Uniforme","Hauteur : Min -63 ; Max 63","Groupes par chunk : ~10","Minerais par groupe : ~5","Biome restreint : Oui, Biome de l'End"]}],"en":[{"type":"list","items":["Dimension: End only","Shape: Uniform","Height: Min -63; Max 63","Groups per chunk: ~10","Ores per group: ~5","Biome restricted: Yes, End Biome"]}]}
         },
         {
           "title": { "fr": "Minage", "en": "Mining" },
-          "content": { "fr": "<ul><li>Outil minimum : Pioche en netherite (niveau 4)</li><li>Silk Touch : aucun effet (drop identique)</li><li>Fortune : aucun effet</li></ul>", "en": "<ul><li>Minimum tool: Netherite pickaxe (level 4)</li><li>Silk Touch: no effect (same drop)</li><li>Fortune: no effect</li></ul>" }
+          "content": {"fr":[{"type":"list","items":["Outil minimum : Pioche en netherite (niveau 4)","Silk Touch : aucun effet (drop identique)","Fortune : aucun effet"]}],"en":[{"type":"list","items":["Minimum tool: Netherite pickaxe (level 4)","Silk Touch: no effect (same drop)","Fortune: no effect"]}]}
         },
         {
           "title": { "fr": "Fonderie", "en": "Smelting" },
-          "content": { "fr": "<ul><li>Type de recette : Fonderie uniquement (smelting)</li><li>XP : 0,7</li><li>Temps de cuisson : 100 ticks (≈5 s)</li></ul>", "en": "<ul><li>Recipe type: Smelting only</li><li>XP: 0.7</li><li>Cooking time: 100 ticks (≈5 s)</li></ul>" }
+          "content": {"fr":[{"type":"list","items":["Type de recette : Fonderie uniquement (smelting)","XP : 0,7","Temps de cuisson : 100 ticks (≈5 s)"]}],"en":[{"type":"list","items":["Recipe type: Smelting only","XP: 0.7","Cooking time: 100 ticks (≈5 s)"]}]}
         },
         {
           "title": { "fr": "Obtention alternative", "en": "Alternative Obtaining" },
-          "content": { "fr": "<ul><li>Craft inversé : 1 bloc de nyxite → 9 lingots de nyxite</li></ul>", "en": "<ul><li>Uncrafting: 1 nyxite block → 9 nyxite ingots</li></ul>" }
+          "content": {"fr":[{"type":"list","items":["Craft inversé : 1 bloc de nyxite → 9 lingots de nyxite"]}],"en":[{"type":"list","items":["Uncrafting: 1 nyxite block → 9 nyxite ingots"]}]}
         },
         {
           "table": {
@@ -551,11 +551,11 @@
             "position": "beforeContent"
           },
           "title": { "fr": "Armure Et Outils", "en": "Armor and Tools" },
-          "content": { "fr": "<ul><li><strong>Armure :</strong><br><ul class=\"no-bullet\"><li><em>Obtention : améliorer une armure en netherite dans une table de forge avec 1 lingot de nyxite et 1 éclat primordial utilisé comme modèle de forge.</em></li><li><em>Absorbtion maximale des dégats / durabiilité : 66</em></li><li><em>Valeurs d'armure (casque, plastron, jambières, bottes): 2; 6; 5; 2</em></li><li><em>Enchantabilité : 9</em></li><li><em>Dureté : 0</em></li><li><em>Resistance au recul : 0</em></li></ul></li></ul>", "en": "<ul><li><strong>Armor :</strong><br><ul class=\"no-bullet\"><li><em>Obtaining it: upgrade Netherite armor in a smithing table with 1 Nyxite Ingot and 1 Primordial Shard used as the smithing template.</em></li><li><em>Maximum Damage Absorption / Durability: 66</em></li><li><em>Armor Values (Helmet, Chestplate, Leggings, Boots): 2; 6; 5; 2</em></li><li><em>Enchantability: 17</em></li><li><em>Toughness: 0</em></li><li><em>Knockback Resistance: 0</em></li></ul></li></ul>" }
+          "content": {"fr":[{"type":"list","items":[[{"text":"Armure :","bold":true}]]},{"type":"list","style":"none","items":[[{"text":"Obtention : améliorer une armure en netherite dans une table de forge avec 1 lingot de nyxite et 1 éclat primordial utilisé comme modèle de forge.","italic":true}],[{"text":"Absorbtion maximale des dégats / durabiilité : 66"}],[{"text":"Valeurs d'armure (casque, plastron, jambières, bottes): 2; 6; 5; 2"}],[{"text":"Enchantabilité : 9"}],[{"text":"Dureté : 0"}],[{"text":"Resistance au recul : 0"}]]}],"en":[{"type":"list","items":[[{"text":"Armor :","bold":true}]]},{"type":"list","style":"none","items":[[{"text":"Obtaining it: upgrade Netherite armor in a smithing table with 1 Nyxite Ingot and 1 Primordial Shard used as the smithing template.","italic":true}],[{"text":"Maximum Damage Absorption / Durability: 66"}],[{"text":"Armor Values (Helmet, Chestplate, Leggings, Boots): 2; 6; 5; 2"}],[{"text":"Enchantability: 17"}],[{"text":"Toughness: 0"}],[{"text":"Knockback Resistance: 0"}]]}]}
         },
         {
           "title": { "fr": "Pomme en nyxite", "en": "Nyxite Apple" },
-          "content": { "fr": "<ul><li><strong>Nutrition :</strong> 4 points (2 gigots)</li><li><strong>Saturation :</strong> 10 points</li><li><strong>Temps de consommation :</strong> 1,6 seconde</li></ul>", "en": "<ul><li><strong>Nutrition:</strong> 4 points (2 drumsticks)</li><li><strong>Saturation:</strong> 10 points</li><li><strong>Consumption time:</strong> 1.6 seconds</li></ul>" },
+          "content": {"fr":[{"type":"list","items":[[{"text":"Nutrition :","bold":true}," 4 points (2 gigots)"],[{"text":"Saturation :","bold":true}," 10 points"],[{"text":"Temps de consommation :","bold":true}," 1,6 seconde"]]}],"en":[{"type":"list","items":[[{"text":"Nutrition:","bold":true}," 4 points (2 drumsticks)"],[{"text":"Saturation:","bold":true}," 10 points"],[{"text":"Consumption time:","bold":true}," 1.6 seconds"]]}]},
           "table": {
             "columns": [
               {
@@ -622,10 +622,10 @@
         },
         "entries": [
           {
-            "content": { "fr": "<ul><li>Le minerai de nyxite peut être utilisé pour crafter le [[minerai-scarlet| lingot de scarlet]]</li></ul>", "en": "<ul><li>The nyxite ore can be used to craft the [[minerai-scarlet| scarlet ingot]]</li></ul>" }
+            "content": {"fr":[{"type":"list","items":["Le minerai de nyxite peut être utilisé pour crafter le [[minerai-scarlet|lingot de scarlet]]"]}],"en":[{"type":"list","items":["The nyxite ore can be used to craft the [[minerai-scarlet|scarlet ingot]]"]}]}
           },
           {
-            "content": { "fr": "<ul><li>Le lingot de nyxite peut aussi servir au craft du [[minerai-multicolore| lingot multicolore]] ou du [[item-stickofaurasteel|bâton d'auriacier]]</li></ul>", "en": "<ul><li>The nyxite ingot can also be used to craft the [[minerai-multicolore| multicolor ingot]] or [[item-stickofaurasteel|stick of aurasteel]]</li></ul>" }
+            "content": {"fr":[{"type":"list","items":["Le lingot de nyxite peut aussi servir au craft du [[minerai-multicolore|lingot multicolore]] ou du [[item-stickofaurasteel|bâton d'auriacier]]"]}],"en":[{"type":"list","items":["The nyxite ingot can also be used to craft the [[minerai-multicolore|multicolor ingot]] or [[item-stickofaurasteel|stick of aurasteel]]"]}]}
           }
         ]
       }

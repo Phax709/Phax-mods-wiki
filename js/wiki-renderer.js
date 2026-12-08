@@ -560,15 +560,10 @@
 
     // 6. Wiki modal
     function openWikiV2Modal(item, lang, imgBase) {
-      if (activeWikiV2Dialog) {
-        const previousDialog = activeWikiV2Dialog;
-        activeWikiV2Dialog = null;
-        if (previousDialog.open) previousDialog.close();
-        previousDialog.remove();
-      }
       const legacyModalOverlay = document.getElementById('modalOverlay');
-      if (legacyModalOverlay && legacyModalOverlay.classList.contains('visible') && typeof closeModal === 'function') {
-        closeModal();
+      if (legacyModalOverlay && legacyModalOverlay.classList.contains('visible') &&
+          typeof window.closeModal === 'function') {
+        window.closeModal();
         history.replaceState(null, '', window.location.pathname + window.location.search +
           '#wiki=' + encodeURIComponent(item.id));
       }
@@ -637,8 +632,64 @@
       const placeholderDate = lang === 'fr' ? 'JJ/MM/AAAA' : 'MM/DD/YYYY';
       const lastUpdated = formatLocalizedDate(getLocalizedText(item, 'lastUpdated', lang), lang) || placeholderDate;
 
-      function prepareContent(html) {
-        return renderWikiLinks(String(html || ''))
+      function renderInlineContent(content) {
+        if (typeof content === 'string') return renderTableText(content);
+        if (!Array.isArray(content)) {
+          console.warn('Unsupported structured wiki text content.', content);
+          return '';
+        }
+
+        return content.map(segment => {
+          if (typeof segment === 'string') return renderTableText(segment);
+          if (!segment || typeof segment !== 'object' || typeof segment.text !== 'string') {
+            console.warn('Unsupported structured wiki text segment.', segment);
+            return '';
+          }
+
+          let markup = renderTableText(segment.text);
+          if (segment.underline === true) markup = '<u>' + markup + '</u>';
+          if (segment.italic === true) markup = '<em>' + markup + '</em>';
+          if (segment.bold === true) markup = '<strong>' + markup + '</strong>';
+          return markup;
+        }).join('');
+      }
+
+      function renderStructuredContent(blocks) {
+        return blocks.map(block => {
+          if (!block || typeof block !== 'object') {
+            console.warn('Unsupported structured wiki content block.', block);
+            return '';
+          }
+
+          if (block.type === 'paragraph') {
+            const text = Object.prototype.hasOwnProperty.call(block, 'text') ? block.text : '';
+            return '<p class="preview-content-paragraph">' + renderInlineContent(text) + '</p>';
+          }
+
+          if (block.type === 'list') {
+            if (!Array.isArray(block.items)) {
+              console.warn('Structured wiki list must provide an items array.', block);
+              return '';
+            }
+            if (block.style !== undefined && block.style !== 'none') {
+              console.warn('Unsupported structured wiki list style.', block.style);
+              return '';
+            }
+            const listClass = block.style === 'none' ? ' class="no-bullet"' : '';
+            return '<ul' + listClass + '>' + block.items.map(item =>
+              '<li>' + renderInlineContent(item) + '</li>'
+            ).join('') + '</ul>';
+          }
+
+          console.warn('Unsupported structured wiki content block type.', block.type);
+          return '';
+        }).join('');
+      }
+
+      function prepareContent(content) {
+        if (Array.isArray(content)) return renderStructuredContent(content);
+
+        return renderWikiLinks(String(content || ''))
           .replace(/<a class="wiki-link"/g, '<a href="#" class="wiki-link"')
           .replace(/<table\b/gi, '<div class="preview-table-scroll"><table')
           .replace(/<\/table>/gi, '</table></div>');
@@ -763,7 +814,7 @@
         const label = getLocalizedText(row, 'label', lang);
         const value = getLocalizedText(row, 'value', lang);
         if (label && value) {
-          markup += '<div><dt>' + escapeHtml(label) + '</dt><dd>' + escapeHtml(value) + '</dd></div>';
+          markup += '<div><dt>' + escapeHtml(label) + '</dt><dd>' + renderTableText(value) + '</dd></div>';
         }
       });
       markup += '</dl></aside>';
@@ -838,9 +889,6 @@
         event.preventDefault();
         const target = allItems.find(candidate => candidate.id === link.dataset.wikiId);
         if (!target) return;
-        activeWikiV2Dialog = null;
-        dialog.close();
-        dialog.remove();
         openWikiModal(target, lang, imgBase);
       });
       dialog.showModal();
@@ -864,6 +912,12 @@
     }
 
     function openWikiModal(item, lang, imgBase) {
+      if (activeWikiV2Dialog) {
+        const previousDialog = activeWikiV2Dialog;
+        activeWikiV2Dialog = null;
+        if (previousDialog.open) previousDialog.close();
+        previousDialog.remove();
+      }
       if (item.presentation === 'v2') {
         openWikiV2Modal(item, lang, imgBase);
         return;

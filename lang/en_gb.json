@@ -1,5 +1,10 @@
 {
   "sirens.feat2": "Various customisable sound alerts",
   "credits.mojang_text": "Minecraft is a trade mark of Mojang AB. Some textures (e.g. ingots, blocks) used on this site and/or in the mods are derivatives of Minecraft textures (recolourings/variants). This site and these mods are not affiliated with or endorsed by Mojang AB. No original game files are redistributed.",
-  "credits.license_title": "Licence"
+  "credits.license_title": "Licence",
+  "credits.textures_text": "Some textures and images on this wiki are original creations by Phax709. Their use is governed by the licence below. For any integration into another project or specific request outside the scope of this licence, please contact me on Discord or by email at phax709@duck.com.",
+  "credits.sources_title": "Official sources and distribution",
+  "credits.sources_text": "This site (https://phax709.github.io/Phax-mods-wiki/) is the only official and reliable source for Phax709 Studios documentation. The only sites authorised to download the mods are <a href=\"../index.html\">CurseForge</a> and <a href=\"../index.html\">Modrinth</a>. From the homepage, use the button for the mod you want to reach its official page.",
+  "credits.sources_warning": "Any other site that republishes or distributes the mods does so without written authorisation. The security of files and the accuracy of information published there are not guaranteed.",
+  "credits.contact": "Missing attribution or usage question? Contact me on the Discord server or by email at phax709@duck.com."
 }
