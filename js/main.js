@@ -849,6 +849,7 @@ function openModal(title, date, bodyHTML, image) {
 }
 
 window.openModal = openModal;
+window.closeModal = closeModal;
 
 function closeModal() {
   if (!modalOverlay) return;
@@ -1051,10 +1052,26 @@ document.addEventListener('keydown', (e) => {
     return { section, update };
   }
 
+  function resolveNewsContentImages(content, badge) {
+    const template = document.createElement('template');
+    template.innerHTML = content;
+    template.content.querySelectorAll('img[src]').forEach(image => {
+      const source = image.getAttribute('src');
+      if (!source || /^(https?:|data:|blob:|\/\/|\/)/i.test(source)) return;
+
+      const rootRelativeSource = source.replace(/^(?:\.\.\/|\.\/)+/, '');
+      if (rootRelativeSource.startsWith('pages/')) {
+        image.setAttribute('src', resolveImgPath(rootRelativeSource, badge));
+      }
+    });
+    return template.innerHTML;
+  }
+
   function openNewsModal(news, lang) {
     const title = news.title[lang] || news.title.fr;
     const contentLang = news.content[lang] ? lang : 'fr';
     const content = news.content[contentLang] || news.content.fr;
+    const resolvedContent = resolveNewsContentImages(content, news.badge);
     const badgeLabel = news.badge
       ? (typeof i18n !== 'undefined' ? i18n.get('news.badge_' + news.badge) : news.badge)
       : '';
@@ -1064,7 +1081,7 @@ document.addEventListener('keydown', (e) => {
     const image = resolveImgPath(getNewsImage(news, lang), news.badge);
 
     if (!news.remainingTime) {
-      openModal(news.icon + ' ' + title + badgeHTML, news.date, content, image);
+      openModal(news.icon + ' ' + title + badgeHTML, news.date, resolvedContent, image);
       return;
     }
 
@@ -1073,7 +1090,7 @@ document.addEventListener('keydown', (e) => {
     body.appendChild(countdown.section);
 
     const fullContent = document.createElement('div');
-    fullContent.innerHTML = content;
+    fullContent.innerHTML = resolvedContent;
     body.appendChild(fullContent);
 
     openModal(news.icon + ' ' + title + badgeHTML, news.date, body, image);
