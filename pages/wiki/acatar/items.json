@@ -263,31 +263,40 @@
   },
   {
     "id": "item-swedenmusicdisc",
-    "name_fr": "Disque de musique de Sweden",
-    "name_en": "Sweden Music Disc",
-    "desc_fr": "Un disque de musique avec les morceaux les plus iconiques de C418.",
-    "desc_en": "A music disc featuring some of C418's most iconic tracks.",
+    "name": {"fr": "Disque de musique de Sweden", "en": "Sweden Music Disc"},
+    "description": {"fr": "Un disque de musique avec les morceaux les plus iconiques de C418.", "en": "A music disc featuring some of C418's most iconic tracks."},
     "images": ["Swedenmusicdisc.png"],
-
+    "version": "1.20.1 v1.13.0",
+    "created": "2026",
+    "lastUpdated": "2026-12-08",
+    "presentation": "v2",
+    "essential": [
+      {
+        "label": {"fr":"Empilable", "en":"Stackable"},
+        "value": {"fr":"Non, 1 maximum", "en":"No, 1 maximum"}
+      },
+      {
+        "label":{"fr": "Lecture", "en": "Playback"},
+        "value":{"fr": "lu dans un juxeboxet et joue des pistes aléatoires du groupe music.game de Minecraft.", "en": "Played in a jukebox and plays random tracks from Minecraft's music.game group."}
+      },
+      {
+        "label":{"fr":"Obtention", "en":"Obtaining"},
+        "value":{"fr":"En tuant le boss [[creature-extermate|Exteramate]].", "en":"By killing the [[creature-extermate|Extermate]] boss."}
+      }
+    ],
     "details": {
       "sections": [
         {
-          "title_fr": "Utilisation du disque de musique Sweden",
-          "title_en": "Usage of the Sweden Music Disc",
-          "content_fr": "<ul><li>Le disque de musique de Sweden est utilisé pour écouter des morceaux iconiques de C418.</li></ul>",
-          "content_en": "<ul><li>The Sweden Music Disc is used to listen to some of C418's most iconic tracks.</li></ul>"
+          "title":{"fr": "Utilisation du disque de musique Sweden", "en":"Usage of the Sweden Music Disc"},
+          "content":{"fr":[{"type":"paragraph","text":"Le disque de musique de Sweden est utilisé pour écouter des morceaux iconiques de C418."}], "en":[{"type":"paragraph","text":"The Sweden Music Disc is used to listen to some of C418's most iconic tracks."}]}
         },
         {
-          "title_fr": "Obtention du disque de musique Sweden",
-          "title_en": "Obtaining the Sweden Music Disc",
-          "content_fr": "<ul><li>Le disque de musique de Sweden est obtenu en tuant le [[creature-extermate|boss Extermate]].</li></ul>",
-          "content_en": "<ul><li>The Sweden Music Disc is obtained by killing the [[creature-extermate|Extermate boss]].</li></ul>"    
+          "title":{"fr":"Obtention du disque de musique Sweden", "en":"Obtaining the Sweden Music Disc"},
+          "content":{"fr":[{"type":"paragraph","text":"Le disque de musique de Sweden est obtenu en tuant le boss [[creature-extermate|Extermate]]."}], "en":[{"type":"paragraph","text":"The Sweden Music Disc is obtained by killing the [[creature-extermate|Extermate boss]]."}]}   
         },
         {
-          "title_fr": "Note de version",
-          "title_en": "Version Note",
-          "content_fr": "<ul><li>Dans les versions précédentes du mod, le disque de musiques Sweden lit le morceau Sweden, tandis que dans les versions récentes le disque joue des musiques aléatoires contenue dans le repertoire de musique de Minecraft 'music.game'.</li></ul>",
-          "content_en": "<ul><li>In previous versions of the mod, the Sweden Music Disc played the Sweden tracks, while in recent versions it plays random tracks from Minecraft's 'music.game' soundtrack.</li></ul>"    
+          "title":{"fr": "Note de version", "en": "Version Note"},
+          "content":{"fr":[{"type":"paragraph","text":"Dans les versions précédentes du mod, le disque de musiques Sweden lit le morceau Sweden, tandis que dans les versions récentes le disque joue des musiques aléatoires contenue dans le repertoire de musique de Minecraft 'music.game'."}], "en":[{"type":"paragraph", "text":"In previous versions of the mod, the Sweden Music Disc played the Sweden tracks, while in recent versions it plays random tracks from Minecraft's 'music.game' soundtrack."}]}    
         }
       ]
     }
@@ -560,26 +569,54 @@
   },
   {
     "id": "item-midlerigniter",
-    "name_fr": "Briquet du midler",
-    "name_en": "Midler's Igniter",
-    "desc_fr": "Un briquet utilisé pour allumer des feux.",
-    "desc_en": "A lighter used to ignite fires.",
+    "name": {"fr": "Briquet du midler", "en": "Midler's Igniter"},
+    "description": {"fr": "Un briquet pas commun.", "en": "A uncommon lighter."},
     "images": ["Midler_Igniter.png"],
+    "version": "26.1.2 v1.1.0",
+    "created": "2026",
+    "lastUpdated": "2026-12-08",
+    "presentation": "v2",
+    "essential": [
+      {
+        "label": {"fr": "Nombre d'utilisations", "en": "Numbers of uses"},
+        "value": 2
+      },
+      {
+        "label": {"fr": "Obtention", "en": "Obtaining"},
+        "value": {"fr": "Recette de craft", "en": "Crafting recipe"}
+      },
+      {
+        "label": {"fr": "Empilable", "en": "Stackable"},
+        "value": {"fr": "Non", "en": "No"}
+      },
+      {
+        "label": {"fr":"Réparable", "en":"Repairable"},
+        "value": {"fr":"Non", "en":"No"}
+      }
+    ],
 
     "details": {
       "sections": [
         {
-          "title_fr": "Utilisation du briquet du midler",
-          "title_en": "Usage of Midler's Igniter",
-          "content_fr": "<ul><li>Le briquet du midler permet d'allumer le [[structure-midlerportal|portail]] menant vers la dimension du [[nature-midlerdimension|midler]].</li></ul>",
-          "content_en": "<ul><li>Midler's Igniter allows the player to ignite the [[structure-midlerportal|portal]] leading to the [[nature-midlerdimension|midler]] dimension.</li></ul>"
+          "title": {"fr": "Informations pratique", "en": "Practical information"},
+          "content": {"fr":[{"type":"list","items":["Le briquet du midler permet d'allumer le [[structure-midlerportal|portail]] menant vers la dimension du [[nature-midlerdimension|midler]].","Le briquet peut aussi être utilisé sur n'importe quel bloc mais ne fera apparaître en aucun cas un feu, cela fera également diminuer de 1 son nombre d'utilisations alors veiller à ne cliquez que lorsque nécéssaire."]}],"en":[{"type":"list","items":["Midler's Igniter allows the player to ignite the [[structure-midlerportal|portal]] leading to the [[nature-midlerdimension|midler]] dimension.","The lighter can also be used on any block but will not create a fire in any case, it will also decrease its number of uses by 1 so be careful to only click when necessary."]}]}
         },
         {
-          "title_fr": "Obtention du briquet du midler",
-          "title_en": "Obtaining Midler's Igniter",
-          "content_fr": "<ul><li>Il est crafté a partir d'[[item-sharkfin|aileron de requin]], de 2 [[minerai-crystal|crystal d'azure]], d'un briquet et d'un [[item-dye|colorant du ciel]].</li></ul>",
-          "content_en": "<ul><li>Midler's Igniter is crafted using a [[item-sharkfin|sharkfin]], of 2 [[minerai-crystal|azure crystal]], a flint and steel, and a [[item-dye|sky dye]].</li></ul>",
-          "images":["midlerigniter_recipe.png"]
+          "title": {"fr": "Obtention du briquet du midler", "en": "Obtaining Midler's Igniter"},
+          "table":{
+            "columns":[
+              {"key":"ingredients","label":{"fr":"Ingrédients","en":"Ingredients"}, "rowHeader":true},
+              {"key":"image","label":{"fr":"Recette de craft","en":"Crafting recipe"}, "type":"image"},
+              {"key":"notes","label":{"fr":"Notes","en":"Notes"}}
+            ],
+            "rows": [
+              {
+                "ingredients": {"fr":"1 [[item-sharkfin|aileron de requin]], 1 [[minerai-crystal|crystal d'azure]], 1  [[item-dye|colorant du ciel]], 1 [[minerai-arcaneshard|éclat d'arcane]] et 1 briquet.", "en": "1 [[item-sharkfin|sharkfin]], 1 [[minerai-crystal|azure crystal]], 1 [[item-dye|sky dye]], 1 [[minerai-arcaneshard|arcane shard]] and 1 flint and steel."},
+                "image":"midlerigniter_recipe.png",
+                "notes": {"fr":"Pour les versions antérieures à la 1.1.0 de la 26.1.2, le craft nécéssitait 1 aileron de requin supplémentaire à la place de l'éclat d'arcane.", "en": "For versions prior to 1.1.0 of 26.1.2, the recipe required an additional sharkfin instead of the arcane shard."}
+              }
+            ]
+          }
         }
       ]
     }
