@@ -69,6 +69,11 @@
       background: rgb(0 0 0 / 60%);
     }
 
+    .wiki-preview-dialog .preview-section h3 {
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
     .preview-modal-header {
       display: flex;
       flex: 0 0 auto;
@@ -309,8 +314,24 @@
     .preview-essential dd,
     .preview-technical dd {
       margin: 0;
-      font-weight: 600;
       overflow-wrap: anywhere;
+    }
+
+    .preview-essential dd {
+      font-size: 0.85rem;
+      font-weight: 400;
+    }
+
+    .preview-technical dd {
+      font-weight: 600;
+    }
+
+    .preview-essential dd > ul,
+    .preview-essential dd > ol {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-weight: 400;
+      line-height: 1.25;
     }
 
     .preview-technical {
@@ -406,9 +427,25 @@
       padding-left: 1.4rem;
     }
 
-    .preview-rich-content ul.no-bullet {
+    .preview-rich-content ul.no-bullet,
+    .preview-essential ul.no-bullet {
       padding-left: 0;
       list-style: none;
+    }
+
+    .preview-rich-content ul.dash-list,
+    .preview-essential ul.dash-list {
+      margin: 0;
+      padding-left: 1rem;
+      list-style: none;
+    }
+
+    .preview-rich-content ul.dash-list > li::before,
+    .preview-essential ul.dash-list > li::before {
+      content: "–";
+      display: inline-block;
+      width: 1rem;
+      margin-left: -1rem;
     }
 
     .preview-rich-content li + li {
@@ -418,8 +455,15 @@
     .preview-rich-content a,
     .preview-essential a {
       color: var(--accent);
-      font-weight: 600;
       text-decoration: underline;
+    }
+
+    .preview-rich-content a {
+      font-weight: 600;
+    }
+
+    .preview-essential a {
+      font-weight: inherit;
     }
 
     .preview-table-scroll {
