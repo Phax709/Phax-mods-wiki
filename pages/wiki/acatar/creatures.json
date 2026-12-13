@@ -133,112 +133,265 @@
     },
     {
         "id":"creature-colossum",
-        "name_fr":"Colossum",
-        "name_en":"Colossum",
-        "desc_fr":"Un boss qui s'est isolé seul sous terre...",
-        "desc_en":"A boss that isolated itself deep underground...",
+        "name":{"fr":"Colossum","en":"Colossum"},
+        "description":{"fr":"Un boss qui s'est isolé seul sous terre...","en":"A boss that isolated itself deep underground..."},
+        "created":"2026",
+        "lastUpdated":"2026-12-09",
+        "version":"26.1.2 v1.1.1",
         "images":["colossum.png"],
+        "presentation":"v2",
+        "essential":[
+            {
+                "label":{"fr":"Vie","en":"Health"},
+                "value":{"fr":"425 (212,5 cœurs)","en":"425 (212.5 hearts)"}
+            },
+            {
+                "label":{"fr":"Comportement","en":"Behavior"},
+                "value":{"fr":"hostile","en":"hostile"}
+            },
+            {
+                "label":{"fr":"Récompense","en":"Reward"},
+                "value":{"fr":"1 disque de musique Sunchine Voyage, et 100 XP", "en":"1 Sunchine Voyage music disc and 100 XP"}
+            },
+            {
+                "label":{"fr":"Localisation", "en":"Location"},
+                "value":{"fr":"Surface and Midler, dans l'[[structure-colossumarena|Arène du Colossum]]", "en":"Overworld and Midler, in [[structure-colossumarena|Arène du Colossum]]"}
+            }
+        ],
 
         "details": {
             "sections": [
                 {
-                    "title_fr": "Caractéristiques",
-                    "title_en": "Characteristics",
-                    "content_fr": "<ul><li>Type : boss terrestre</li><li>Comportement : hostile</li><li>Vie : 425 soit 212,5 coeurs</li><li>Dégâts : 8</li><li>Résistance : Feu, Tridents, Effet de potion, Wither et Enclumes</li><li>ID : acatar:colossum</li></ul>",
-                    "content_en": "<ul><li>Type: land-based boss</li><li>Behavior: hostile</li><li>Health: 425(212.5 hearts)</li><li>Damage: 8</li><li>Resistance: Fire, Tridents, Potion effects, Wither and Anvils</li><li>ID : acatar:colossum</li></ul>"
+                    "title":{"fr":"Caractéristiques","en":"Characteristics"},
+                    "content":{
+                        "fr":[{"type":"list", "items":["Type : boss terrestre","Comportement : hostile","Vie : 425 soit 212,5 coeurs","Dégâts : 8","Résistance : Feu, Tridents, Effet de potion, Wither et Enclumes"]}],
+                        "en":[{"type":"list", "items":["Type: land-based boss","Behavior: hostile","Health: 425(212.5 hearts)","Damage: 8","Resistance: Fire, Tridents, Potion effects, Wither and Anvils"]}]}
                 },
                 {
-                    "title_fr": "Génération",
-                    "title_en": "Generation",
-                    "content_fr": "<ul><li>Dimension : Surface</li><li>Biomes : Aucun (s'invoque / apparaît uniquement dans une structure)</li><li>Condition d'apparition : Se trouve dans la structure du Colossum</li><li>Particularité : Sa mort permet de compléter les succès « Un disque de musique incroyable ! » et « Et enfin la paix ? ».</li><li>Tailles des groupes : 1</li></ul>",
-                    "content_en": "<ul><li>Dimension: Overworld</li><li>Biomes : None (spawns only in a structure)</li><li>Spawn condition: Found in the Colossum structure</li><li>Particularity: Defeating it completes the achievements \"An incredible music disk !\" and \"And finally peace?\".</li><li>Group sizes: 1</li></ul>"
+                    "title":{"fr":"Génération","en":"Generation"},
+                    "content":{
+                        "fr":[{"type":"list","items":["Dimension : Surface","Biomes : Aucun (s'invoque / apparaît uniquement dans une structure)","Condition d'apparition : Se trouve dans la structure du Colossum","Sa mort permet de compléter les succès « Un disque de musique incroyable ! » et « Et enfin la paix ? ».", "Tailles des groupes : 1"]}],
+                        "en":[{"type":"list","items":["Dimension: Overworld","Biomes : None (spawns only in a structure)","Spawn condition: Found in the Colossum structure","Particularity: Defeating it completes the achievements 'An incredible music disk !' and 'And finally peace?'.","Group sizes: 1"]}]}
                 },
                 {
-                    "title_fr": "Comportement",
-                    "title_en": "Behaviour",
-                    "content_fr": "<ul><li>Attaques : Le Colossum attaque avec des coups puissants et inflige 8 de dégâts.</li><li>Déplacement : Il possède une vitesse de déplacement légèrement augmentée, comme les araignées.</li><li>Peur : Ne possède aucune peur</li><li>Proie / Cible : attaque uniquement le joueur</li><li>Le Colossum vous détecte à partir de 16 blocs et vous laissera tomber si vous laissez 64 blocs d'écarts.</li></ul>",
-                    "content_en": "<ul><li>Attacks: The Colossum attacks with powerful hits and deals 8 damage.</li><li>Movement: It has a slightly increased movement speed, like spiders.</li><li>Fear: Has no fear.</li><li>Prey / Target: Attacks only players</li><li>Detection: Detects players within 16 blocks and loses interest if you move more than 64 blocks away.</li></ul>"
+                    "title":{"fr":"Comportement","en":"Behavior"},
+                    "content":{
+                        "fr":[{"type":"list","items":["Attaques : Le Colossum attaque avec des coups puissants et inflige 8 de dégâts.","Déplacement : Il possède une vitesse de déplacement légèrement augmentée, comme les araignées.","Peur : Ne possède aucune peur","Proie / Cible : attaque uniquement le joueur","Le Colossum vous détecte à partir de 16 blocs et vous laissera tomber si vous laissez 64 blocs d'écarts."]}],
+                        "en":[{"type":"list","items":["Attacks: The Colossum attacks with powerful hits and deals 8 damage.","Movement: It has a slightly increased movement speed, like spiders.","Fear: Has no fear.","Prey / Target: Attacks only players","Detection: Detects players within 16 blocks and loses interest if you move more than 64 blocks away."]}]}
                 },
                 {
-                    "title_fr": "Conseils de combat",
-                    "title_en": "Combat Strategy",
-                    "content_fr": "<ul><li>Équipement recommandé : Il est conseillé de l'affronter avec au minimum un équipement en [[minerai-dioptasium|dioptasium]] enchanté, en [[minerai-nyxite|nyxite]] ou en [[minerai-multicolor|multicolore]], ainsi que des moyens de soin.</li><li>Tactique : Comme la créature se trouve dans une structure étroite et enterrée la plupart du temps, boucher le plus rapidement possible la lave présente dans la salle est la première étape. Bloquer le boss ou vous protéger avec des blocs solides permet de l'empêcher de vous atteindre pour le battre très facilement. La technique du bateau fonctionne également sur lui pour le bloquer (profitez-en avant qu'elle ne soit éventuellement corrigée !).</li></ul>",
-                    "content_en": "<ul><li>Recommended equipment: It is recommended to fight it with at least enchanted [[minerai-dioptasium|dioptasium]], [[minerai-nyxite|nyxite]], or [[minerai-multicolor|multicolor]] equipment, along with healing items.</li><li>Tactics: Since the creature is located in a narrow and buried structure most of the time, blocking off the lava in the room as quickly as possible is the first step. Trapping the boss or protecting yourself with solid blocks will keep it from reaching you, making it very easy to defeat. The boat trick also works to immobilize it (take advantage of it before it potentially gets patched!).</li></ul>"
+                    "title":{"fr":"Conseils de combat","en":"Combat Strategy"},
+                    "content":{
+                        "fr":[{"type":"list","items":["Équipement recommandé : Il est conseillé de l'affronter avec au minimum un équipement en [[minerai-dioptasium|dioptasium]] enchanté, en [[minerai-nyxite|nyxite]] ou en [[minerai-multicolor|multicolore]], ainsi que des moyens de soin.","Tactique : Comme la créature se trouve dans une structure étroite et enterrée la plupart du temps, boucher le plus rapidement possible la lave présente dans la salle est la première étape. Bloquer le boss ou vous protéger avec des blocs solides permet de l'empêcher de vous atteindre pour le battre très facilement."]}],
+                        "en":[{"type":"list","items":["Recommended equipment: It is recommended to fight it with at least enchanted [[minerai-dioptasium|dioptasium]], [[minerai-nyxite|nyxite]], or [[minerai-multicolor|multicolor]] equipment, along with healing items.","Tactics: Since the creature is located in a narrow and buried structure most of the time, blocking off the lava in the room as quickly as possible is the first step. Trapping the boss or protecting yourself with solid blocks will keep it from reaching you, making it very easy to defeat."]}]}
                 },
                 {
-                    "title_fr": "Génération et localisation",
-                    "title_en": "Generation and location",
-                    "content_fr": "<p>Ce boss n'apparaît pas naturellement dans le monde. Il est uniquement présent au centre de l'[[structure-colossumarena|Arène du Colossum]], une structure sous-terraine rare abritant son générateur.</p>",
-                    "content_en": "<p>This boss does not spawn naturally in the world. It is exclusively found inside the [[structure-colossumarena|Colossum Arena]], a rare underground structure containing its spawner.</p>"
+                    "title":{"fr":"Génération et localisation","en":"Generation and location"},
+                    "content":{
+                        "fr":[{"type":"paragraph","text":"Ce boss n'apparaît pas naturellement dans le monde. Il est uniquement présent au centre de l'[[structure-colossumarena|Arène du Colossum]], une structure sous-terraine rare abritant son générateur."}],
+                        "en":[{"type":"paragraph","text":"This boss does not spawn naturally in the world. It is exclusively found inside the [[structure-colossumarena|Colossum Arena]], a rare underground structure containing its spawner."}]}
                 },
                 {
-                    "title_fr": "Butin",
-                    "title_en": "Loot",
-                    "content_fr": "<ul><li>Le Colossum donnera à sa mort le disque de musique Sunshine Voyage.</li><li>Xp : 100 orbes d'xp sont données à sa mort</li></ul>",
-                    "content_en": "<ul><li>The Colossum drops the Sunshine Voyage music disc upon death.</li><li>Xp: 100 XP orbs are dropped upon death</li></ul>"
+                    "title":{"fr":"Butin","en":"Loot"},
+                    "content":{
+                        "fr":[{"type":"list","items":["Le Colossum donnera à sa mort le disque de musique Sunshine Voyage.","Xp : 100 orbes d'xp sont données à sa mort"]}],
+                        "en":[{"type":"list","items":["The Colossum drops the Sunshine Voyage music disc upon death.","Xp: 100 XP orbs are dropped upon death"]}]}
                 },
                 {
-                    "title_fr": "Utilisations",
-                    "title_en": "Usage",
-                    "content_fr":"<ul><li>L'oeuf d'apparition du Colossum n'est pas obtenable en survie.</li></ul>",
-                    "content_en":"<ul><li>The Colossum spawn egg cannot be obtained in Survival mode.</li></ul>"
+                    "title":{"fr":"Utilisations","en":"Usage"},
+                    "content":{
+                        "fr":[{"type":"paragraph","text":"L'oeuf d'apparition du Colossum n'est pas obtenable en survie."}],
+                        "en":[{"type":"paragraph","text":"The Colossum spawn egg cannot be obtained in Survival mode."}]}
                 }
             ]
         }
     },
     {
         "id":"creature-extermate",
-        "name_fr":"Extermate",
-        "name_en":"Extermate",
-        "desc_fr":"Le dernier boss disponible dans le Nether.",
-        "desc_en":"The final boss available in the Nether.",
+        "name":{"fr":"Extermate","en":"Extermate"},
+        "description":{"fr":"Le deuxième boss du mod.", "en":"The mod's second boss."},
+        "created":"2026",
+        "lastUpdated":"2026-12-09",
+        "version":"26.1.2 v1.1.1",
+        "presentation":"v2",
         "images":["extermate.png"],
+        "essential":[
+            {
+                "label":{"fr":"Vie","en":"Health"},
+                "value":{"fr":"800 (400 cœurs)","en":"800 (400 hearts)"}
+            },
+            {
+                "label":{"fr":"Comportement","en":"Behavior"},
+                "value":{"fr":"hostile","en":"hostile"}
+            },
+            {
+                "label":{"fr":"Récompense","en":"Reward"},
+                "value":{"fr":"1 [[item-swedenmusicdisc|disque de musique sweden]], et 250 XP", "en":"1 [[item-swedenmusicdisc|Sweden Music Disc]] and 250 XP"}
+            },
+            {
+                "label":{"fr":"Localisation", "en":"Location"},
+                "value":{"fr":"Nether, dans [[structure-extermatearena|l'arène d'Extermate]]", "en":"Nether, in [[structure-extermatearena|Extermate arena]]"}
+            }
+        ],
 
         "details": {
             "sections": [
                 {
-                    "title_fr": "Caractéristiques",
-                    "title_en": "Characteristics",
-                    "content_fr": "<ul><li>Type : boss terrestre</li><li>Comportement : hostile</li><li>Vie : 1024 soit 512 coeurs</li><li>Dégâts : 25</li><li>Armure : 15 points de protection</li><li>Résistance : Feu, Foudre, Tridents, Flèches, Effets de potion, Souffle de dragon, Dégâts de chute, Cactus, Explosions, Noyade, Enclumes et légère résistance au recul</li><li>ID : acatar:extermate</li></ul>",
-                    "content_en": "<ul><li>Type: land-based boss</li><li>Behavior: hostile</li><li>Health: 1024(512 hearts)</li><li>Damage: 25</li><li>Armor: 15 protection points</li><li>Resistance: Fire, Lightning, Tridents, Arrows, Potion effects, Dragon's breath, Fall damage, Cactus, Explosions, Drowning, Anvils and slight knockback resistance</li><li>ID : acatar:extermate</li></ul>"
+                    "title":{"fr":"Caractéristiques","en":"Characteristics"},
+                    "content":{
+                        "fr":[{"type":"list","items":["Type : boss terrestre","Comportement : hostile","Vie : 800 soit 400 cœurs","Dégâts : 25","Armure : 15 points de protection","Résistance : Feu, Foudre, Tridents, Flèches, Effets de potion, Souffle du dragon, Dégâts de chute, Cactus, Explosions, Noyade, Enclumes et légère résistance au recul"]}],
+                        "en":[{"type":"list","items":["Type: land-based boss","Behavior: hostile","Health: 800(400 hearts)","Damage: 25","Armor: 15 protection points","Resistance: Fire, Lightning, Tridents, Arrows, Potion effects, Dragon's breath, Fall damage, Cactus, Explosions, Drowning, Anvils and slight knockback resistance"]}]}
                 },
                 {
-                    "title_fr": "Génération",
-                    "title_en": "Generation",
-                    "content_fr": "<ul><li>Dimension : Nether</li><li>Biomes : Aucun (s'invoque dans une structure dédiée)</li><li>Condition d'apparition : Généré uniquement dans sa structure du Nether, invocable via le générateur (spawner) de la salle</li><li>Particularité : Sa mort permet de compléter les succès « Enfin le classique ! » et « Jusqu'au bout ! ».</li><li>Tailles des groupes : 1</li></ul>",
-                    "content_en": "<ul><li>Dimension: Nether</li><li>Biomes : None (spawns in a dedicated structure)</li><li>Spawn condition: Spawns only in its Nether structure, can be summoned using the spawner in the structure</li><li>Particularity: Defeating it completes the achievements \"Finally the classic !\" and \"To the end!\".</li><li>Group sizes: 1</li></ul>"
+                    "title":{"fr":"Génération","en":"Generation"},
+                    "content":{
+                        "fr":[{"type":"list","items":["Dimension : le Nether","Biomes : Aucun (s'invoque dans une structure dédiée)","Condition d'apparition : Généré uniquement dans sa structure du Nether, invocable via le générateur (spawner) de la salle","Particularité : Sa mort permet de compléter les succès « Enfin le classique ! » et « Jusqu'au bout ! ».","Tailles des groupes : 1"]}],
+                        "en":[{"type":"list","items":["Dimension: the Nether","Biomes : None (spawns in a dedicated structure)","Spawn condition: Spawns only in its Nether structure, can be summoned using the spawner in the structure","Particularity: Defeating it completes the achievements 'Finally the classic !' and 'To the end!'.","Group sizes: 1"]}]}
                 },
                 {
-                    "title_fr": "Comportement",
-                    "title_en": "Behaviour",
-                    "content_fr": "<ul><li>Attaques : Extermate attaque avec des coups dévastateurs et inflige 25 de dégâts.</li><li>Déplacement : Il possède une vitesse de déplacement très rapide, supérieure à celle des araignées.</li><li>Peur : Ne possède aucune peur</li><li>Proie / Cible : attaque uniquement le joueur</li><li>Extermate vous détecte à partir de 16 blocs et vous laissera tomber si vous laissez 32 blocs d'écarts.</li></ul>",
-                    "content_en": "<ul><li>Attacks: Extermate attacks with devastating hits and deals 25 damage.</li><li>Movement: It has a very fast movement speed, faster than spiders.</li><li>Fear: Has no fear.</li><li>Prey / Target: Attacks only players</li><li>Detection: Detects players within 16 blocks and loses interest if you move more than 32 blocks away.</li></ul>"
+                    "title":{"fr":"Comportement","en":"Behaviour"},
+                    "content":{
+                        "fr":[{"type":"list","items":["Attaques : Extermate attaque avec des coups dévastateurs et inflige 25 de dégâts.","Déplacement : Il possède une vitesse de déplacement très rapide, supérieure à celle des araignées.","Peur : Ne possède aucune peur","Proie / Cible : attaque uniquement le joueur","Extermate vous détecte à partir de 16 blocs et vous laissera tomber si vous laissez 32 blocs d'écarts."]}],
+                        "en":[{"type":"list","items":["Attacks: Extermate attacks with devastating hits and deals 25 damage.","Movement: It has a very fast movement speed, faster than spiders.","Fear: Has no fear.","Prey / Target: Attacks only players","Detection: Detects players within 16 blocks and loses interest if you move more than 32 blocks away."]}]}
                 },
                 {
-                    "title_fr": "Conseils de combat",
-                    "title_en": "Combat Strategy",
-                    "content_fr": "<ul><li>Équipement recommandé : Compte tenu de ses immunités et de ses dégâts, il est fortement recommandé de porter une armure en [[minerai-multicolor|multicolore]] (idéalement enchantée). Le port du [[item-regenerationhelmet|casque de régénération]] enchanté est également conseillé pour faciliter le combat, ainsi que des pommes dorées ou pomme d'or enchantées en grande quantité pour régénérer vos points de vie.</li><li>Tactique : La technique majeure actuelle consiste à le coincer dans un bateau (profitez-en tant que cette mécanique fonctionne encore !). Une alternative efficace consiste à employer la stratégie classique du golem de fer : montez sur une colonne de 3 ou 4 blocs de hauteur pour lui infliger des coups d'épée en toute sécurité.</li></ul>",
-                    "content_en": "<ul><li>Recommended equipment: Given its immunities and high damage output, wearing [[minerai-multicolor|multicolor]] armor (preferably enchanted) is strongly recommended. Equipping an enchanted [[item-regenerationhelmet|regeneration helmet]] helps significantly during the fight, along with bringing plenty of golden apples or enchanted golden apples for health regeneration.</li><li>Tactics: The primary tactic currently is trapping it inside a boat (take advantage of this while it still works!). Another solid alternative is using the classic Iron Golem strategy: build up 3 or 4 blocks high and strike it safely from above.</li></ul>"
+                    "title":{"fr":"Conseils de combat","en":"Combat Strategy"},
+                    "content":{
+                        "fr":[{"type":"list","items":["Équipement recommandé : Compte tenu de ses immunités et de ses dégâts, il est fortement recommandé de porter une armure en [[minerai-multicolor|multicolore]] (idéalement enchantée). Le port du [[item-regenerationhelmet|casque de régénération]] enchanté est également conseillé pour faciliter le combat, ainsi que des pommes dorées ou des pommes dorées enchantées en grande quantité pour régénérer vos points de vie.","Tactique : La technique majeure  consiste à employer la stratégie classique du golem de fer : montez sur une colonne de 3 ou 4 blocs de hauteur pour lui infliger des coups d'épée en toute sécurité."]}],
+                        "en":[{"type":"list","items":["Recommended equipment: Given its immunities and high damage output, wearing [[minerai-multicolor|multicolor]] armor (preferably enchanted) is strongly recommended. Equipping an enchanted [[item-regenerationhelmet|regeneration helmet]] helps significantly during the fight, along with bringing plenty of golden apples or enchanted golden apples for health regeneration.","Tactics: The primary tactic is using the classic Iron Golem strategy: build up 3 or 4 blocks high and strike it safely from above."]}]}
                 },
                 {
-                    "title_fr": "Génération et localisation",
-                    "title_en": "Generation and location",
-                    "content_fr": "<p>L'Extermate ne se génère pas librement dans le Nether. Pour l'affronter, vous devez trouver l'[[structure-extermatearena|Arène de l'Extermate]] et activer le générateur situé au centre de la structure.</p>",
-                    "content_en": "<p>Extermate does not spawn freely in the Nether. To fight it, you must locate the [[structure-extermatearena|Extermate Arena]] and activate the spawner at the center of the structure.</p>"
+                    "title":{"fr":"Génération et localisation","en":"Generation and location"},
+                    "content":{
+                        "fr":[{"type":"paragraph","text":"Extermate ne se génère pas librement dans le Nether. Pour l'affronter, vous devez trouver l'[[structure-extermatearena|Arène de l'Extermate]] et activer le générateur situé au centre de la structure."}],
+                        "en":[{"type":"paragraph","text":"Extermate does not spawn freely in the Nether. To fight it, you must locate the [[structure-extermatearena|Extermate Arena]] and activate the spawner at the center of the structure."}]}
                 },
                 {
-                    "title_fr": "Butin",
-                    "title_en": "Loot",
-                    "content_fr": "<ul><li>Extermate donnera à sa mort le [[item-swedenmusicdisc|disque de musique des musiques originales de C418]].</li><li>Xp : 250 orbes d'xp sont données à sa mort</li></ul>",
-                    "content_en": "<ul><li>Extermate drops the [[item-swedenmusicdisc|C418 original music]] disc upon death.</li><li>Xp: 250 XP orbs are dropped upon death</li></ul>"
+                    "title":{"fr":"Butin","en":"Loot"},
+                    "content":{
+                        "fr":[{"type":"list","items":["Extermate lâchera à sa mort le [[item-swedenmusicdisc|disque de musique des musiques originales de C418]].","Xp : 250 orbes d'expériences sont données à sa mort"]}],
+                        "en":[{"type":"list","items":["Extermate drops the [[item-swedenmusicdisc|C418 original music]] disc upon death.","Xp: 250 XP orbs are dropped upon death"]}]}
                 },
                 {
-                    "title_fr": "Utilisations",
-                    "title_en": "Usage",
-                    "content_fr":"<ul><li>L'oeuf d'apparition d'Extermate n'est pas obtenable en survie.</li></ul>",
-                    "content_en":"<ul><li>The Extermate spawn egg cannot be obtained in Survival mode.</li></ul>"
+                    "title":{"fr":"Utilisations","en":"Usage"},
+                    "content":{
+                        "fr":[{"type":"paragraph","text":"L'œuf d'apparition d'Extermate n'est pas obtenable en survie."}],
+                        "en":[{"type":"paragraph","text":"The Extermate spawn egg cannot be obtained in Survival mode."}]}
                 }
             ]
         }
+    },
+    {
+        "id":"creature-primordial",
+        "images":["primordial.png"],
+        "name":{"fr":"Primordial","en":"Primordial"},
+        "description":{"fr":"Le Boss ultime du mod","en":"The ultimate boss of the mod"},
+        "created":"2026-12-11",
+        "lastUpdated":"2026-12-11",
+        "version":"26.1.2 v1.1.1",
+        "presentation":"v2",
+        "essential":[
+            {
+                "label":{"fr":"Vie","en":"Health"},
+                "value":{"fr":"1024 (512 cœurs)","en":"1024 (512 hearts)"}
+            },
+            {
+                "label":{"fr":"Comportement","en":"Behavior"},
+                "value":{"fr":"hostile","en":"hostile"}
+            },
+            {
+                "label":{"fr":"Récompense","en":"Reward"},
+                "value":{"fr":"Des éclats primordial, 15 000 XP et un disque de musique", "en":"Primordial Shards, 15,000 XP and a music disc"}
+            },
+            {
+                "label":{"fr":"Localisation", "en":"Location"},
+                "value":{"fr":"Dans le [[nature-midlerdimension|Midler]], dans [[structure-primordialarena|l'arène du Primordial]]", "en":"In the [[nature-midlerdimension|Midler]], in the [[structure-primordialarena|Primordial Arena]]"}
+            }
+        ],
+        "details":{
+            "sections":[
+                {
+                    "title":{"fr":"Caractéristiques","en":"Characteristics"},
+                    "content":{
+                        "fr":[{"type":"list","items":["Type : boss terrestre","Comportement : hostile","Vie : 1024 soit 512 cœurs","Dégâts : 5","Armure : 0 points de protection","Résistance : Feu, Foudre, Effets de potion, Souffle du dragon, Dégâts de chute, Wither, Cactus, Explosions, Noyade et Enclumes"]}],
+                        "en":[{"type":"list","items":["Type: terrestrial boss","Behavior: hostile","Health: 1024 (512 hearts)","Damage: 5","Armor: 0 armor points","Resistances: Fire, Lightning, Potion effects, Dragon's Breath, Fall damage, Wither, Cactus, Explosions, Drowning and Anvils"]}]}
+                },
+                {
+                    "title":{"fr":"Génération","en":"Generation"},
+                    "content":{
+                        "fr":[{"type":"list","items":["Dimension : le Midler","Biomes : Aucun (s'invoque dans une structure dédiée)","Condition d'apparition : Généré uniquement dans sa structure, invocable via le générateur (spawner) de la salle","Particularité : Sa mort permet de compléter les succès « Écho des Origines », « Double couronne » et « Maintenant c'est vacances !!! »."]}],
+                        "en":[{"type":"list","items":["Dimension: The Midler","Biomes: None (it spawns in a dedicated structure)","Spawn condition: It spawns only in its Midler structure and can be summoned using the spawner in the room","Special feature: Defeating it completes the achievements “Echo of Origins”, “Double Crown” and “Now It's Vacation!!!”"]}]}
+                },
+                {
+                    "title":{"fr":"Comportement","en":"Behaviour"},
+                    "content":{
+                        "fr":[{"type":"list","items":["Attaques : Le primordial attaque avec peu de dégats, mais possède cependant beaucoup de pouvoir.","Déplacement : Il possède une vitesse de déplacement très rapide, supérieure à celle des araignées.","Peur : Il ne possède aucune peur","Proie / Cible : Attaque uniquement les joueurs","Le Primordial vous détecte à partir de 20 blocs et vous laissera tomber si vous vous éloignez de plus de 64 blocs d'écarts."]}],
+                        "en":[{"type":"list","items":["Attacks: The Primordial deals relatively little damage but has considerable power.","Movement: It moves extremely quickly, faster than spiders.","Fear: It has no fear.","Prey / Target: It attacks players only.","Detection: The Primordial detects players within 20 blocks and stops targeting them if they move more than 64 blocks away."]}]}
+                },
+                {
+                    "title":{"fr":"Déroulement du combat", "en":"Battle Progression"},
+                    "content":{
+                        "fr":[{"type":"paragraph","text":"Le Primordial est un boss assez particulier , il peut faire apparaître des créatures durant le combat séparé par différentes phases et entre-phases."},
+                                {"type":"list","items":["Phase 1 - Le primordial possède alors 337 coeurs et demi sur les 512 qu'il possède, il devient alors invulnérable et sa vie se régénère en continue jusqu'à la phase 2, affichera ce message au-dessus de la barre de vie du joueur 'Le Primordial devient invulnérable et appelle ses premiers renforts !' et invoquera 3 zombies et 3 squelettes. ","Phase 2 - La phase 2 est une phase intermédiaire avant la Phase 3. Le boss est de nouveau vulnérable et peut prendre des dégâts, cette phase intervient 15 secondes après que la phase 1 soit enclencher soit directement après son invocation, peut importe si les zombies et squelettes ont été tués ou pas. Cette phase invoque également 3 Noyés et 3 Wither squelettes.","Phase 3 - Le primordial est de nouveau invulnérable, et possède seulement 169 cœurs. Pendant cette phase, il envoie un message aux différent joueurs se trouvant dans la zone : 'Le Primordial canalise son invulnérabilité et déchaîne ses vagues de destruction !' et invoque également plusieurs créatures : 5 Creeper, 5 Piglin.","Phase 4 - Cette phase intermédiaire se divise en deux parties, la première partie intervient 10 secondes après le declenchement de la phase 3 et invoque cette fois 4 Blazes, 4 Piglins et 4 [[creature-ceruleancreeper|Creeper Céruléen]]. La deuxième partie intervient 10 seconde après la première ou bien 20 secondes après le déclenchement de la Phase 3, il fera invoquer 3 Blazes, 3 Piglins brute, 3 [[creature-ceruleancreeper|Creeper Céruléen]] et 3 [[creature-wavegel|Ondegel]] puis ne redevient vulnérable que pendant cette deuxième partie de la phase 4.","Phase 5 - Cette dernière phase du combat est la plus critique car même si le Primordial n'a que 51 cœurs, il fera apparaître à ces côtés le boss [[creature-extermate|Extermate]], durant cette phase il n'est pas invulnérable et peut donc être attaquer même si vous parvenez à terraser le Primordial, Extermate reste cependant sur place, vous devrez donc soit fuir rapidement ou le terraser de nouveau si vous ne l'avez jamais combattu auparavant. Au début de la Phase 5 , il affiche ce dernier message 'Renforts ultimes : Exterminate entre dans l'arène !'.","Petit bonus : Lorsque le Primordial est invulnérable , il est inutile d'essayer de le frapper car même si vous le frapper, sa vie remonte obligatoirement en fonction de la phase à laquelle vous êtes donc par exemple si vous êtes à la Phase 3 sa vie restera à 169 coeurs jusqu'à ce qu'il ne soit plus invulnérable, concentrez-vous alors sur les créatures restantes."]}],
+                        "en":[{"type":"paragraph","text":"The Primordial is a rather unusual boss: it summons creatures throughout the fight, which is divided into several phases and interim phases."},
+                                {"type":"list","items":["Phase 1 - The Primordial drops to 337.5 hearts out of 512, becomes invulnerable, and continuously regenerates until Phase 2. It displays the message “The Primordial is becoming invulnerable and calling its first reinforcements!” above the player's health bar, then summons 3 Zombies and 3 Skeletons.","Phase 2 - Phase 2 is an interim phase before Phase 3. The boss becomes vulnerable again and can take damage. This phase begins 15 seconds after Phase 1 is triggered, or immediately after the Primordial is summoned, regardless of whether the Zombies and Skeletons have been defeated. It also summons 3 Drowned and 3 Wither Skeletons.","Phase 3 - The Primordial becomes invulnerable again and has only 169 hearts. During this phase, it sends the following message to the different players in the area: “The Primordial is channeling its invulnerability and unleashing waves of destruction!” It also summons 5 Creepers and 5 Piglins.","Phase 4 - This interim phase is divided into two parts. The first part begins 10 seconds after Phase 3 is triggered and summons 4 Blazes, 4 Piglins, and 4 [[creature-ceruleancreeper|Cerulean Creepers]]. The second part begins 10 seconds after the first one, or 20 seconds after Phase 3 is triggered. It summons 3 Blazes, 3 Piglin Brutes, 3 [[creature-ceruleancreeper|Cerulean Creepers]], and 3 [[creature-wavegel|Wavegels]], and the boss becomes vulnerable again only during this second part of Phase 4.","Phase 5 - This final phase is the most critical. Although the Primordial has only 51 hearts, it summons the boss [[creature-extermate|Extermate]] at its side. The Primordial is not invulnerable during this phase and can be attacked. However, even if you defeat the Primordial, Extermate will remain in the arena. You will need to flee quickly or defeat Extermate again if you have never fought it before. At the start of Phase 5, the boss displays the message “Ultimate reinforcements: Extermate enters the arena!”","Bonus: When the Primordial is invulnerable, it is pointless to attack it. Even if you hit it, its health will automatically return to the value dictated by the current phase. For example, during Phase 3, it will remain at 169 hearts until it becomes vulnerable again. In the meantime, focus on the remaining creatures."]}]
+                    }
+                },
+                {
+                    "title":{"fr":"Conseils de combat","en":"Combat Strategy"},
+                    "content":{
+                        "fr":[{"type":"list","items":["Équipement recommandé : Compte tenu de ses immunités et de ses dégâts, il est alors fortement recommandé de porter une armure en [[minerai-multicolor|multicolore]] (idéalement enchantée). Le port du [[item-regenerationhelmet|casque de régénération]] enchanté est également conseillé pour faciliter le combat, ainsi que des pommes dorées ou des pommes dorées enchantées en grande quantité pour régénérer vos points de vie.","Tactique : Le primordial invoque des créatures sur plusieurs vagues, il est alors conseillé de tuer le plus rapidement possible les créatures apparues lors de ces vagues, puis vous concentrez sur le Primordial lui-même. Cependant toutes les techniques peuvent se valoir alors vous pouvez suivre ce conseil ou bien trouvez votre propre strategie en effectuant des essais pour arriver à terrasser le Primordial."]}],
+                        "en":[{"type":"list","items":["Recommended equipment: Because of its immunities and damage output, wearing [[minerai-multicolor|Multicolor]] armor (ideally enchanted) is strongly recommended. Equipping an enchanted [[item-regenerationhelmet|Regeneration Helmet]] can also make the fight easier, along with carrying plenty of Golden Apples or Enchanted Golden Apples to restore health.","Tactics: The Primordial summons creatures in several waves, so eliminate them as quickly as possible before focusing on the boss itself. However, other tactics may work, so you can follow this advice or test your own strategy to find the best way to defeat the Primordial."]}]}
+                },
+                {
+                    "title":{"fr":"Génération et localisation","en":"Generation and location"},
+                    "content":{
+                        "fr":[{"type":"paragraph","text":"Le Primordial ne se génère pas librement dans le monde. Pour l'affronter, vous devez trouver l'[[structure-primordialarena|Arène du Primordial]] se trouvant dans la dimension du [[nature-midlerdimension|Midler]] et activer le générateur situé au centre de la structure."}],
+                        "en":[{"type":"paragraph","text":"The Primordial does not spawn freely in the world. To fight it, you must find the [[structure-primordialarena|Primordial Arena]] in the [[nature-midlerdimension|Midler]] dimension and activate the spawner at the center of the structure."}]}
+                },
+                {
+                    "title":{"fr":"Butin","en":"Loot"},
+                    "content":{
+                        "fr":[{"type":"list","items":["Le primordial lâchera à sa mort « le disque de musique « Boss » ».","Des éclats Primordial, entre 2 et 8","Xp : 15 000 orbes d'expérience sont données à sa mort"]}],
+                        "en":[{"type":"list","items":["The Primordial drops the “Boss” music disc upon death.","Primordial Shards: 2 to 8","XP: 15,000 XP orbs are dropped upon death"]}]}
+                },
+                {
+                    "title":{"fr":"Utilisations","en":"Usage"},
+                    "content":{
+                        "fr":[{"type":"paragraph","text":"L'œuf d'apparition du Primordial n'est pas obtenable en survie."}],
+                        "en":[{"type":"paragraph","text":"The Primordial spawn egg cannot be obtained in Survival mode."}]}
+                }
+            ]
+        }
+    },
+    {
+        "id":"creature-etycola_fox",
+        "images":["etycola_fox.png"],
+        "name":{"fr":"Renard d'etycola", "en":"Etycola Fox"}
+    },
+    {
+        "id":"creature-grizzly",
+        "images":["grizzly.png"],
+        "name":{"fr":"Grizzly","en":"Grizzly"}
+    },
+    {
+        "id":"creature-cow_midler",
+        "images":["cow_midler.png"],
+        "name":{"fr":"Vache du mdiler", "en":"Cow Midler"}
+    },
+    {
+        "id":"creature-celestial_pig",
+        "images":["celestial_pig.png"],
+        "name":{"fr":"Cochon céleste","en":"Celestial Pig"}
+    },
+    {
+        "id":"creature-dreaming_sheep",
+        "images":["sheep_midler.png"],
+        "name":{"fr":"Mouton onirique","en":"Dreaming Sheep"}
+    },
+    {
+        "id":"creature-mist_fowl",
+        "images":["mist_fowl.png"],
+        "name":{"fr":"Poule des brumes","en":"Mist Fowl"}
     }
 ]

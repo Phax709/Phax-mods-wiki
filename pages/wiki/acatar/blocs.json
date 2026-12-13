@@ -487,5 +487,71 @@
         }
       ]
     }
+  },
+  {
+    "id":"bloc-riftobsidian",
+    "name":{"fr":"Obsidienne de faille","en":"Rift Obsidian"},
+    "description":{"fr":"Une variante d'obsidienne spéciale.","en":"A special obsidian variant."},
+    "images":["RiftObsidian.png"],
+    "presentation":"v2",
+    "created":"2026-12-10",
+    "lastUpdated":"2026-12-10",
+    "version":"26.1.2 v1.1.1",
+    "essential":[
+      {
+      "label":{"fr":"Dureté","en":"Hardness"},
+      "value":100
+    },
+    {
+      "label":{"fr":"Résistance","en":"Blast resistance"},
+      "value":1200
+    },
+    {
+      "label":{"fr":"Niveau de minage requis","en":"Mining level required"},
+      "value":{"fr":"Pioche en dimant ou équivalent","en":"Diamond Pickaxe or equivalent"}
+    },
+    {
+      "label":{"fr":"Obtention","en":"Obtaining"},
+      "value":{"fr":"Recette de craft","en":"Crafting recipe"}
+    }
+    ],
+    "details":{
+      "sections":[
+        {
+          "title":{"fr":"Caractéristiques","en":"Characteristics"},
+          "content":{
+            "fr":[{"type":"list","items":["Dureté : 100","Résistance : 1200","Outil : Pioche en Diamant ou équivalent"]}],
+            "en":[{"type":"list","items":["Hardness: 100","Blast resistance: 1200","Tool: Diamond Pickaxe or equivalent"]}]}
+        },
+        {
+          "title":{"fr":"Utilisations et usages","en":"Uses and applications"},
+          "content":{
+            "fr":[{"type":"paragraph","text":"Ce bloc sert uniquement à construire le cadre du [[structure-midlerportal|portail du Midler]]."}],
+            "en":[{"type":"paragraph","text":"This block is only used to build the [[structure-midlerportal|Midler portal]] framework."}]}
+        },
+        {
+          "title":{"fr":"Recette de craft","en":"Crafting recipe"},
+          "table":{
+            "columns":[
+              {
+              "key":"ingredients",
+              "label":{"fr":"Ingrédients", "en":"Ingredients"}
+              },
+              {
+                "key":"image",
+                "label":{"fr":"Recette de craft", "en":"Crafting recipe"},
+                "type":"image"
+              }
+            ],
+            "rows":[
+              {
+                "ingredients":{"fr":"2 [[minerai-carmeltazite|fragment de carmeltazite]] + 2 [[minerai-crystal|cristal d'azure]] et 1 obsidienne", "en": "2 [[minerai-carmeltazite|Carmeltazite Fragments]] + 2 [[minerai-crystal|Azure Crystal]] + 1 obsidian"},
+                "image":"riftobsidian_recipe.png"
+              }
+            ]
+          }
+        }
+      ]
+    }
   }
 ]

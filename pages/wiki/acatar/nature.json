@@ -1,36 +1,38 @@
 [
     {
     "id": "nature-midlerdimension",
-    "name_fr": "Dimension du Midler",
-    "name_en": "Midler Dimension",
-    "desc_fr": "Une dimension mystérieuse regroupant divers biomes et caractéristiques de génération.",
-    "desc_en": "A mysterious dimension featuring various biomes and generation traits.",
+    "name":{"fr":"Dimension du Midler","en":"Midler Dimension"},
+    "description":{"fr":"Une dimension mystérieuse regroupant divers biomes et caractéristiques de génération.","en":"A mysterious dimension featuring various biomes and generation traits."},
+    "created":"2026",
+    "lastUpdated":"2026-12-12",
+    "version":"26.1.2 v1.1.1",
+    "presentation":"v2",
+    "essential":[
+      {
+        "label":{"fr":"Biomes","en":"Biomes"},
+        "value":{"fr":[{"type":"list","style":"dash","items":["Ocean","Clairière Scintillante","Fôret","Océan tiède","Plaines d'Albâtre","Terres cendreuses","Cavernes luxuriantes","Abîmes (Deep Dark)","Cavernes de spéléothèmes"]}],"en":[{"type":"list","style":"dash","items":["Ocean","Glimmering Grove","Forest","Warm Ocean","Alabaster Plains","Ashlands","Lush Caves","Deep Dark","Dripstone Caves"]}]}
+      }
+    ],
     "images": [],
     "details": {
       "sections": [
         {
-          "title_fr": "Accès",
-          "title_en": "Access",
-          "content_fr": "<p>On accède à cette dimension en construisant et en allumant un [[structure-midlerportal|portail du Midler]] à l'aide de pierre de l'End et d'un [[item-midlerigniter|briquet du Midler]].</p>",
-          "content_en": "<p>This dimension is accessed by building and lighting a [[structure-midlerportal|Midler portal]] using End stone and a [[item-midlerigniter|Midler igniter]].</p>"
+          "title":{"fr":"Accès","en":"Access"},
+          "content":{
+            "fr":[{"type":"paragraph","text":"On accède à cette dimension en construisant et en allumant un [[structure-midlerportal|portail du Midler]] à l'aide d'[[bloc-riftobsidian|obsidienne de faille]] et d'un [[item-midlerigniter|briquet du Midler]]."}],
+            "en":[{"type":"paragraph","text":"This dimension is accessed by building and lighting a [[structure-midlerportal|Midler portal]] using [[bloc-riftobsidian|Rift Obsidian]] and a [[item-midlerigniter|Midler igniter]]."}]}
         },
         {
-          "title_fr": "Biomes et génération",
-          "title_en": "Biomes and generation",
-          "content_fr": "<p>La dimension abrite une grande diversité de biomes : <em>Jungle</em>, <em>Hautes terres de l'End (End Highlands)</em>, <em>Forêt cramoisie (Crimson Forest)</em>, <em>Forêt biseautée (Warped Forest)</em>, <em>Deltas de basalte (Basalt Deltas)</em>, <em>Océan</em> et <em>Bosquet de cerisiers (Cherry Grove)</em>.</p><p>Des veines de minerais ainsi que des aquifères s'y génèrent naturellement.</p>",
-          "content_en": "<p>The dimension houses a wide variety of biomes: <em>Jungle</em>, <em>End Highlands</em>, <em>Crimson Forest</em>, <em>Warped Forest</em>, <em>Basalt Deltas</em>, <em>Ocean</em>, and <em>Cherry Grove</em>.</p><p>Ore veins and aquifers generate naturally throughout the dimension.</p>"
+          "title":{"fr":"Biomes et génération","en":"Biomes and generation"},
+          "content":{
+            "fr":[{"type":"list","items":[[{"text":"La dimension abrite une grande diversité de biomes :","bold":true},{"text":" Ocean, Clairière Scintillante, Fôret, Océan tiède, Plaines d'Albâtre, Terres cendreuses, Cavernes luxuriantes, Abîmes (Deep Dark), Cavernes de spéléothèmes"}],[{"text":"Structure naturelle :","bold":true},{"text":" Les géodes d'améthyste et les géodes d'arcane se génèrent dans la dimension."}],"Des aquifères s'y génèrent naturellement."]}],
+            "en":[{"type":"list","items":[[{"text":"The dimension houses a wide variety of biomes:","bold":true},{"text":" Ocean, Glimmering Grove, Forest, Warm Ocean, Alabaster Plains, Ashlands, Lush Caves, Deep Dark, Dripstone Caves"}],[{"text":"Natural Structure:","bold":true},{"text":" Amethyst geodes and arcane geodes generate in the dimension."}],"Aquifers generate naturally throughout the dimension."]}]}
         },
         {
-          "title_fr": "Fonctionnalités et règles",
-          "title_en": "Features and mechanics",
-          "content_fr": "<ul><li><strong>Lits :</strong> Les lits peuvent être utilisés normalement pour dormir sans exploser.</li><li><strong>Ancres de réapparition :</strong> Les ancres de réapparition fonctionnent également dans cette dimension.</li><li><strong>ID :</strong> <code>acatar:midlerdimension</code></li></ul>",
-          "content_en": "<ul><li><strong>Beds:</strong> Beds can be used normally to sleep without exploding.</li><li><strong>Respawn Anchors:</strong> Respawn anchors are fully functional in this dimension.</li><li><strong>ID:</strong> <code>acatar:midlerdimension</code></li></ul>"
-        },
-        {
-          "title_fr": "Avertissement et future mise à jour",
-          "title_en": "Warning and future update",
-          "content_fr": "<p><strong>Attention :</strong> Il est actuellement fortement déconseillé de vous aventurer dans la dimension du Midler. Une refonte majeure de cette dimension est prévue dans une prochaine mise à jour du mod.</p>",
-          "content_en": "<p><strong>Warning:</strong> It is currently strongly advised against entering the Midler dimension. A major revamp of this dimension is scheduled for a future mod update.</p>"
+          "title":{"fr":"Fonctionnalités et règles","en":"Features and mechanics"},
+          "content":{
+            "fr":[{"type":"list","items":[[{"text":"Lits :","bold":true},{"text":" Les lits peuvent être utilisés normalement pour dormir sans exploser."}],[{"text":"Ancres de réapparition :","bold":true},{"text":" Les ancres de réapparition fonctionnent également dans cette dimension."}],[{"text":"Échelle de coordonnées :","bold":true},{"text":" Si vous voulez connaître les coordonnées en sortant de la dimension, il vous suffit de multiplier par 4 les coordonnées pour obtenir celles de la Surface, ou diviser par 4 pour obtenir celles du Midler"}],[{"text":"Piglin :","bold":true},{"text":" Les piglins resteront également en sûreté dans les dimensions, contrairement à la Surface."}],[{"text":"ID :","bold":true},{"text":" acatar:midlerdimension"}]]}],
+            "en":[{"type":"list","items":[[{"text":"Beds:","bold":true},{"text":" Beds can be used normally to sleep without exploding."}],[{"text":"Respawn Anchors:","bold":true},{"text":" Respawn anchors are fully functional in this dimension."}],[{"text":"Coordinate Scale:","bold":true},{"text":" If you want to know the coordinates when exiting the dimension, simply multiply by 4 the coordinates to obtain those of the Surface, or divide by 4 to obtain those of the Midler"}],[{"text":"Piglin:", "bold":true},{"text":" Piglins will also remain safe in dimensions, unlike the Surface."}],[{"text":"ID:","bold":true},{"text":" acatar:midlerdimension"}]]}]}
         }
       ]
     }
@@ -326,6 +328,94 @@
         "title_en": "Usages",
         "content_fr": "<ul><li>Utilisé dans le craft de la [[nature-seawheatseed|graine de blé marin]]</li></ul>",
         "content_en": "<ul><li>Used in crafting [[nature-seawheatseed|sea wheat seeds]]</li></ul>"
+      }
+    ]
+  }
+},
+{
+  "id":"nature-resinousmintshadelog",
+  "name":{"fr":"Bûche de menthombre suintante", "en":"Resinous Mintshade Log"},
+  "description":{"fr":"Une bûche qui saigne ?", "en":"A log that bleeds?"},
+  "images":["ResinousMintshadeLog.png"],
+  "created":"2026-12-09",
+  "lastUpdated":"2026-12-09",
+  "version":"26.1.2 v1.1.1",
+  "presentation":"v2",
+  "essential":[
+    {
+      "label":{"fr":"Dureté","en":"Hardness"},
+      "value":2.6
+    },
+    {
+      "label":{"fr":"Résistance","en":"Blast resistance"},
+      "value":2.467
+    },
+    {
+      "label":{"fr":"Niveau de minage requis","en":"Mining level required"},
+      "value":{"fr":"aucun (peut être miné à la main)","en":"None (can be mined by hand)"}
+    },
+    {
+      "label":{"fr":"Obtention","en":"Obtaining"},
+      "value":{"fr":"5 % de chances de blesser une bûche de menthombre en la cassant.","en":"5% chance of wounding a Mintshade Log when breaking it."}
+    }
+  ],
+
+  "details":{
+    "sections":[
+      {
+        "title":{"fr":"Caractéristiques de la bûche de menthombre suintante","en":"Characteristics of Resinous Mintshade Log"},
+        "content":{"fr":[{"type":"list","items":["Dureté : 2,6","Résistance : 2,467","Niveau de minage requis : aucun (peut être miné à la main)"]}],"en":[{"type":"list","items":["Hardness: 2.6","Blast resistance: 2.467","Mining level required: None (can be mined by hand)"]}]}
+      },
+      {
+        "title":{"fr":"Localisation et obtention","en":"Location and Obtaining"},
+        "content":{
+          "fr":[{"type":"list","items":["Les arbres de menthombre poussent dans le biome de la Clairière Scintillante, dans la [[nature-midlerdimension|dimension du Midler]].","Chaque bûche de menthombre cassée a 5 % de chances d'être blessée, même si elle a été placée par un joueur. Une fois qu'elle saigne, cassez-la à nouveau pour obtenir de 1 à 3 unités d'Ambre résineuse."]}],
+          "en":[{"type":"list","items":["Mintshade trees grow in the Glimmering Grove biome in the [[nature-midlerdimension|Midler Dimension]].","Every Mintshade Log has a 5% chance to be wounded when broken, including logs placed by players. Once it starts bleeding, break it again to obtain from 1 to 3 pieces of Resinous Amber."]}]
+        }
+      }
+    ]
+  }
+},
+{
+  "id":"nature-resinousenderwoodlog",
+  "name":{"fr":"Bûche de bois de l'ender suintante", "en":"Resinous Enderwood Log"},
+  "description":{"fr":"Une bûche qui saigne ?", "en":"A log that bleeds?"},
+  "images":["ResinousEnderwoodLog.png"],
+  "created":"2026-12-09",
+  "lastUpdated":"2026-12-09",
+  "version":"26.1.2 v1.1.1",
+  "presentation":"v2",
+  "essential":[
+    {
+      "label":{"fr":"Dureté","en":"Hardness"},
+      "value":2
+    },
+    {
+      "label":{"fr":"Résistance","en":"Blast resistance"},
+      "value":2
+    },
+    {
+      "label":{"fr":"Niveau de minage requis","en":"Mining level required"},
+      "value":{"fr":"aucun (peut être miné à la main)","en":"None (can be mined by hand)"}
+    },
+    {
+      "label":{"fr":"Obtention","en":"Obtaining"},
+      "value":{"fr":"5 % de chances de blesser une bûche de bois de l'ender en la cassant.","en":"5% chance of wounding an enderwood Log when breaking it."}
+    }
+  ],
+
+  "details":{
+    "sections":[
+      {
+        "title":{"fr":"Caractéristiques de la bûche de bois de l'ender suintante","en":"Characteristics of Resinous Enderwood Log"},
+        "content":{"fr":[{"type":"list","items":["Dureté : 2","Résistance : 2","Niveau de minage requis : aucun (peut être miné à la main)"]}],"en":[{"type":"list","items":["Hardness: 2","Blast resistance: 2","Mining level required: None (can be mined by hand)"]}]}
+      },
+      {
+        "title":{"fr":"Localisation et obtention","en":"Location and Obtaining"},
+        "content":{
+          "fr":[{"type":"list","items":["Les arbres de bois de l'ender poussent dans le biome de la Clairière Scintillante, dans la [[nature-midlerdimension|dimension du Midler]].","Chaque bûche de bois de l'ender cassée a 5 % de chances d'être blessée, même si elle a été placée par un joueur. Une fois qu'elle saigne, cassez-la à nouveau pour obtenir de 1 à 3 unités d'Ambre résineuse."]}],
+          "en":[{"type":"list","items":["Enderwood trees grow in the Glimmering Grove biome in the [[nature-midlerdimension|Midler Dimension]].","Every Enderwood Log has a 5% chance to be wounded when broken, including logs placed by players. Once it starts bleeding, break it again to obtain from 1 to 3 pieces of Resinous Amber."]}]
+        }
       }
     ]
   }
