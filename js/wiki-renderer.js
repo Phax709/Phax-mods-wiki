@@ -391,6 +391,16 @@
       return;
     }
 
+    function getCategoryLabel(category) {
+      const currentLanguage = typeof i18n !== 'undefined' ? i18n.currentLang : lang;
+      const languageKey = currentLanguage === 'pt-br'
+        ? 'pt_br'
+        : currentLanguage === 'gb'
+          ? 'en'
+          : currentLanguage;
+      return category['label_' + languageKey] || category.label_en || category.label_fr || category.id;
+    }
+
     // 2. Load all items from all category files
     const allItems = [];
     const categoryMap = {};
@@ -440,7 +450,7 @@
       const btn = document.createElement('button');
       btn.className = 'wiki-cat-btn' + (cat.id === 'all' ? ' active' : '');
       btn.dataset.catId = cat.id;
-      const label = lang === 'fr' ? cat.label_fr : cat.label_en;
+      const label = getCategoryLabel(cat);
       btn.innerHTML = cat.icon + ' ' + label;
 
       // Show count
@@ -466,7 +476,7 @@
     categories.forEach(cat => {
       const option = document.createElement('option');
       option.value = cat.id;
-      const label = lang === 'fr' ? cat.label_fr : cat.label_en;
+      const label = getCategoryLabel(cat);
       const count = cat.id === 'all' ? allItems.length : (categoryMap[cat.id] ? categoryMap[cat.id].length : 0);
       option.textContent = cat.icon + ' ' + label + ' (' + count + ')';
       catSelect.appendChild(option);
@@ -568,53 +578,235 @@
           '#wiki=' + encodeURIComponent(item.id));
       }
 
-      const strings = lang === 'fr' ? {
-        updated: 'Dernière mise à jour :',
-        copyLink: '🔗 Copier le lien',
-        linkCopied: '✅ Lien copié',
-        linkCopyFailed: 'Impossible de copier le lien.',
-        toc: 'Sommaire',
-        essential: 'Informations essentielles',
-        technical: 'Détails techniques',
-        mod: 'Mod',
-        category: 'Catégorie',
-        version: 'Version du mod',
-        created: 'Créée le',
-        lastUpdated: 'Mise à jour le',
-        unavailable: 'Non renseignée',
-        uses: 'Utilisations',
-        item: 'Objet',
-        ingredients: 'Ingrédients',
-        recipeImage: 'Recette de craft',
-        notes: 'Notes',
-        ingredientsUnavailable: 'Voir les ingrédients dans la grille de craft.',
-        noNotes: '—',
-        ores: 'Minerais',
-        close: 'Fermer'
-      } : {
-        updated: 'Last updated:',
-        copyLink: '🔗 Copy link',
-        linkCopied: '✅ Link copied',
-        linkCopyFailed: 'Unable to copy the link.',
-        toc: 'Contents',
-        essential: 'Essential information',
-        technical: 'Technical details',
-        mod: 'Mod',
-        category: 'Category',
-        version: 'Mod version',
-        created: 'Created',
-        lastUpdated: 'Last updated',
-        unavailable: 'Not provided',
-        uses: 'Uses',
-        item: 'Item',
-        ingredients: 'Ingredients',
-        recipeImage: 'Crafting recipe',
-        notes: 'Notes',
-        ingredientsUnavailable: 'See the crafting grid in the image.',
-        noNotes: '—',
-        ores: 'Ores',
-        close: 'Close'
+      const currentLanguage = typeof i18n !== 'undefined' ? i18n.currentLang : lang;
+      const localizedStrings = {
+        de: {
+          updated: 'Zuletzt aktualisiert:',
+          copyLink: '🔗 Link kopieren',
+          linkCopied: '✅ Link kopiert',
+          linkCopyFailed: 'Der Link konnte nicht kopiert werden.',
+          toc: 'Inhalt',
+          essential: 'Wichtige Informationen',
+          technical: 'Technische Details',
+          mod: 'Mod',
+          category: 'Kategorie',
+          id: 'Wiki-Eintrags-ID',
+          version: 'Mod-Version',
+          created: 'Erstellt',
+          lastUpdated: 'Zuletzt aktualisiert',
+          unavailable: 'Nicht angegeben',
+          uses: 'Verwendungen',
+          item: 'Gegenstand',
+          ingredients: 'Zutaten',
+          recipeImage: 'Crafting-Rezept',
+          notes: 'Hinweise',
+          ingredientsUnavailable: 'Siehe das Crafting-Raster im Bild.',
+          noNotes: '—',
+          ores: 'Erze',
+          close: 'Schließen'
+        },
+        en: {
+          updated: 'Last updated:',
+          copyLink: '🔗 Copy link',
+          linkCopied: '✅ Link copied',
+          linkCopyFailed: 'Unable to copy the link.',
+          toc: 'Contents',
+          essential: 'Essential information',
+          technical: 'Technical details',
+          mod: 'Mod',
+          category: 'Category',
+          id: 'Wiki entry ID',
+          version: 'Mod version',
+          created: 'Created',
+          lastUpdated: 'Last updated',
+          unavailable: 'Not provided',
+          uses: 'Uses',
+          item: 'Item',
+          ingredients: 'Ingredients',
+          recipeImage: 'Crafting recipe',
+          notes: 'Notes',
+          ingredientsUnavailable: 'See the crafting grid in the image.',
+          noNotes: '—',
+          ores: 'Ores',
+          close: 'Close'
+        },
+        es: {
+          updated: 'Última actualización:',
+          copyLink: '🔗 Copiar enlace',
+          linkCopied: '✅ Enlace copiado',
+          linkCopyFailed: 'No se pudo copiar el enlace.',
+          toc: 'Contenido',
+          essential: 'Información esencial',
+          technical: 'Detalles técnicos',
+          mod: 'Mod',
+          category: 'Categoría',
+          id: 'ID de la ficha wiki',
+          version: 'Versión del mod',
+          created: 'Creado',
+          lastUpdated: 'Última actualización',
+          unavailable: 'No especificado',
+          uses: 'Usos',
+          item: 'Objeto',
+          ingredients: 'Ingredientes',
+          recipeImage: 'Receta de fabricación',
+          notes: 'Notas',
+          ingredientsUnavailable: 'Consulta la cuadrícula de fabricación en la imagen.',
+          noNotes: '—',
+          ores: 'Minerales',
+          close: 'Cerrar'
+        },
+        fr: {
+          updated: 'Dernière mise à jour :',
+          copyLink: '🔗 Copier le lien',
+          linkCopied: '✅ Lien copié',
+          linkCopyFailed: 'Impossible de copier le lien.',
+          toc: 'Sommaire',
+          essential: 'Informations essentielles',
+          technical: 'Détails techniques',
+          mod: 'Mod',
+          category: 'Catégorie',
+          id: 'ID de la fiche',
+          version: 'Version du mod',
+          created: 'Créée le',
+          lastUpdated: 'Mise à jour le',
+          unavailable: 'Non renseignée',
+          uses: 'Utilisations',
+          item: 'Objet',
+          ingredients: 'Ingrédients',
+          recipeImage: 'Recette de craft',
+          notes: 'Notes',
+          ingredientsUnavailable: 'Voir les ingrédients dans la grille de craft.',
+          noNotes: '—',
+          ores: 'Minerais',
+          close: 'Fermer'
+        },
+        it: {
+          updated: 'Ultimo aggiornamento:',
+          copyLink: '🔗 Copia link',
+          linkCopied: '✅ Link copiato',
+          linkCopyFailed: 'Impossibile copiare il link.',
+          toc: 'Indice',
+          essential: 'Informazioni essenziali',
+          technical: 'Dettagli tecnici',
+          mod: 'Mod',
+          category: 'Categoria',
+          id: 'ID della voce wiki',
+          version: 'Versione della mod',
+          created: 'Creato',
+          lastUpdated: 'Ultimo aggiornamento',
+          unavailable: 'Non specificato',
+          uses: 'Utilizzi',
+          item: 'Oggetto',
+          ingredients: 'Ingredienti',
+          recipeImage: 'Ricetta di fabbricazione',
+          notes: 'Note',
+          ingredientsUnavailable: 'Consulta la griglia di fabbricazione nell’immagine.',
+          noNotes: '—',
+          ores: 'Minerali',
+          close: 'Chiudi'
+        },
+        ja: {
+          updated: '最終更新日：',
+          copyLink: '🔗 リンクをコピー',
+          linkCopied: '✅ リンクをコピーしました',
+          linkCopyFailed: 'リンクをコピーできませんでした。',
+          toc: '目次',
+          essential: '基本情報',
+          technical: '技術情報',
+          mod: 'Mod',
+          category: 'カテゴリー',
+          id: 'Wiki項目ID',
+          version: 'Modのバージョン',
+          created: '作成日',
+          lastUpdated: '最終更新日',
+          unavailable: '未設定',
+          uses: '用途',
+          item: 'アイテム',
+          ingredients: '材料',
+          recipeImage: 'クラフトレシピ',
+          notes: '備考',
+          ingredientsUnavailable: '材料は画像内のクラフトグリッドを確認してください。',
+          noNotes: '—',
+          ores: '鉱石',
+          close: '閉じる'
+        },
+        ko: {
+          updated: '마지막 업데이트:',
+          copyLink: '🔗 링크 복사',
+          linkCopied: '✅ 링크가 복사되었습니다',
+          linkCopyFailed: '링크를 복사할 수 없습니다.',
+          toc: '목차',
+          essential: '기본 정보',
+          technical: '기술 정보',
+          mod: '모드',
+          category: '분류',
+          id: '위키 항목 ID',
+          version: '모드 버전',
+          created: '생성일',
+          lastUpdated: '마지막 업데이트',
+          unavailable: '정보 없음',
+          uses: '용도',
+          item: '아이템',
+          ingredients: '재료',
+          recipeImage: '제작법',
+          notes: '참고',
+          ingredientsUnavailable: '재료는 이미지의 제작 그리드를 확인하세요.',
+          noNotes: '—',
+          ores: '광석',
+          close: '닫기'
+        },
+        'pt-br': {
+          updated: 'Última atualização:',
+          copyLink: '🔗 Copiar link',
+          linkCopied: '✅ Link copiado',
+          linkCopyFailed: 'Não foi possível copiar o link.',
+          toc: 'Índice',
+          essential: 'Informações essenciais',
+          technical: 'Detalhes técnicos',
+          mod: 'Mod',
+          category: 'Categoria',
+          id: 'ID da página wiki',
+          version: 'Versão do mod',
+          created: 'Criado em',
+          lastUpdated: 'Última atualização',
+          unavailable: 'Não informado',
+          uses: 'Usos',
+          item: 'Item',
+          ingredients: 'Ingredientes',
+          recipeImage: 'Receita de criação',
+          notes: 'Observações',
+          ingredientsUnavailable: 'Consulte a grade de criação na imagem.',
+          noNotes: '—',
+          ores: 'Minérios',
+          close: 'Fechar'
+        },
+        gb: {
+          updated: 'Last updated:',
+          copyLink: '🔗 Copy link',
+          linkCopied: '✅ Link copied',
+          linkCopyFailed: 'Unable to copy the link.',
+          toc: 'Contents',
+          essential: 'Essential information',
+          technical: 'Technical details',
+          mod: 'Mod',
+          category: 'Category',
+          id: 'Wiki entry ID',
+          version: 'Mod version',
+          created: 'Created',
+          lastUpdated: 'Last updated',
+          unavailable: 'Not provided',
+          uses: 'Uses',
+          item: 'Item',
+          ingredients: 'Ingredients',
+          recipeImage: 'Crafting recipe',
+          notes: 'Notes',
+          ingredientsUnavailable: 'See the crafting grid in the image.',
+          noNotes: '—',
+          ores: 'Ores',
+          close: 'Close'
+        }
       };
+      const strings = localizedStrings[currentLanguage] || localizedStrings.en;
       const name = getLocalizedText(item, 'name', lang);
       const description = getLocalizedText(item, 'description', lang);
       const details = item.details || {};
@@ -627,7 +819,7 @@
         ? item.essential.filter(row => row && row.label && row.value)
         : [];
       const category = categories.find(entry => entry.id === item._category);
-      const categoryLabel = getLocalizedText(category, 'label', lang) || item._category || strings.ores;
+      const categoryLabel = category ? getCategoryLabel(category) : item._category || strings.ores;
       const modLabel = modId.charAt(0).toUpperCase() + modId.slice(1);
       const placeholderDate = lang === 'fr' ? 'JJ/MM/AAAA' : 'MM/DD/YYYY';
       const lastUpdated = formatLocalizedDate(getLocalizedText(item, 'lastUpdated', lang), lang) || placeholderDate;
@@ -671,11 +863,13 @@
               console.warn('Structured wiki list must provide an items array.', block);
               return '';
             }
-            if (block.style !== undefined && block.style !== 'none') {
+            if (block.style !== undefined && block.style !== 'none' && block.style !== 'dash') {
               console.warn('Unsupported structured wiki list style.', block.style);
               return '';
             }
-            const listClass = block.style === 'none' ? ' class="no-bullet"' : '';
+            const listClass = block.style === 'none'
+              ? ' class="no-bullet"'
+              : block.style === 'dash' ? ' class="dash-list"' : '';
             return '<ul' + listClass + '>' + block.items.map(item =>
               '<li>' + renderInlineContent(item) + '</li>'
             ).join('') + '</ul>';
@@ -814,7 +1008,8 @@
         const label = getLocalizedText(row, 'label', lang);
         const value = getLocalizedText(row, 'value', lang);
         if (label && value) {
-          markup += '<div><dt>' + escapeHtml(label) + '</dt><dd>' + renderTableText(value) + '</dd></div>';
+          const valueMarkup = Array.isArray(value) ? renderStructuredContent(value) : renderTableText(value);
+          markup += '<div><dt>' + escapeHtml(label) + '</dt><dd>' + valueMarkup + '</dd></div>';
         }
       });
       markup += '</dl></aside>';
@@ -844,6 +1039,7 @@
       markup += '<aside class="preview-technical"><h3>' + strings.technical + '</h3><dl>' +
         '<dt>' + strings.mod + '</dt><dd>' + escapeHtml(modLabel) + '</dd>' +
         '<dt>' + strings.category + '</dt><dd>' + escapeHtml(categoryLabel) + '</dd>' +
+        '<dt>' + strings.id + '</dt><dd>' + escapeHtml(item.id) + '</dd>' +
         '<dt>' + strings.version + '</dt><dd>' + escapeHtml(technicalVersion) + '</dd>' +
         '<dt>' + strings.created + '</dt><dd>' + escapeHtml(created) + '</dd>' +
         '<dt>' + strings.lastUpdated + '</dt><dd>' + escapeHtml(lastUpdated) + '</dd>' +

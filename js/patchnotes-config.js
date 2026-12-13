@@ -5099,6 +5099,119 @@ const patchnotesConfig = {
       }
     },
     {
+      "version":"1.5.0",
+      "date":"2024-02-24",
+      "loader":"Forge",
+      "mcVersion":"1.20.1",
+      "type":"release",
+      "changes":{
+        "fr":[
+          {
+            "type":"add",
+            "heading":"Ajout :",
+            "items":[
+              {"text":"4 nouveaux types de bois :", "childrenListType":"ordered", "children":["Silverwood","Etycola", "Phylotas","Gyro"]},
+              {"text":"2 nouvelles types de roches :", "childrenListType":"ordered", "children":["Phoriste","Azure cristal bricks"]},
+              {"text":"2 nouvelles plantes :", "childrenListType":"ordered", "children":["Indigloria","Cyanelie"]},
+              "Nouvelle créature : Colossum",
+              "Nouveau minerai : le Xenite"
+            ]
+          }
+        ],
+        "en":[
+          {
+            "type":"add",
+            "heading":"Addition:",
+            "items":[
+              {"text":"4 New Wood Types:", "childrenListType":"ordered", "children":["Silverwood","Etycola","Phylotas","Gyro"]},
+              {"text":"2 New rocks types:", "childrenListType":"ordered", "children":["Phoriste","Azure cristal bricks"]},
+              {"text":"2 New Plants:", "childrenListType":"ordered", "children":["Indigloria","Cyanelie"]},
+              "New creatures: Colossum",
+              "New ore: Xenite"
+            ]
+          }
+        ],
+        "it":[
+          {
+            "type":"add",
+            "heading":"Aggiunto:",
+            "items":[
+              {"text":"4 nuovi tipi di legno:", "childrenListType":"ordered", "children":["Silverwood","Etycola","Phylotas","Gyro"]},
+              {"text":"2 nuovi tipi di roccia:", "childrenListType":"ordered", "children":["Phoriste","Azure crystal bricks"]},
+              {"text":"2 nuove piante:", "childrenListType":"ordered", "children":["Indigloria","Cyanelie"]},
+              "Nuova creatura: Colossum",
+              "Nuovo minerale: Xenite"
+            ]
+          }
+        ],
+        "es":[
+          {
+            "type":"add",
+            "heading":"Añadido:",
+            "items":[
+              {"text":"4 nuevos tipos de madera:", "childrenListType":"ordered", "children":["Silverwood","Etycola","Phylotas","Gyro"]},
+              {"text":"2 nuevos tipos de roca:", "childrenListType":"ordered", "children":["Phoriste","Azure crystal bricks"]},
+              {"text":"2 nuevas plantas:", "childrenListType":"ordered", "children":["Indigloria","Cyanelie"]},
+              "Nueva criatura: Colossum",
+              "Nuevo mineral: Xenite"
+            ]
+          }
+        ],
+        "de":[
+          {
+            "type":"add",
+            "heading":"Hinzugefügt:",
+            "items":[
+              {"text":"4 neue Holzarten:", "childrenListType":"ordered", "children":["Silverwood","Etycola","Phylotas","Gyro"]},
+              {"text":"2 neue Gesteinsarten:", "childrenListType":"ordered", "children":["Phoriste","Azure crystal bricks"]},
+              {"text":"2 neue Pflanzen:", "childrenListType":"ordered", "children":["Indigloria","Cyanelie"]},
+              "Neue Kreatur: Colossum",
+              "Neues Erz: Xenite"
+            ]
+          }
+        ],
+        "ja":[
+          {
+            "type":"add",
+            "heading":"追加:",
+            "items":[
+              {"text":"新しい木材タイプを4種類追加:", "childrenListType":"ordered", "children":["Silverwood","Etycola","Phylotas","Gyro"]},
+              {"text":"新しい岩石タイプを2種類追加:", "childrenListType":"ordered", "children":["Phoriste","Azure crystal bricks"]},
+              {"text":"新しい植物を2種類追加:", "childrenListType":"ordered", "children":["Indigloria","Cyanelie"]},
+              "新しいクリーチャー: Colossum",
+              "新しい鉱石: Xenite"
+            ]
+          }
+        ],
+        "ko":[
+          {
+            "type":"add",
+            "heading":"추가:",
+            "items":[
+              {"text":"새로운 목재 유형 4종:", "childrenListType":"ordered", "children":["Silverwood","Etycola","Phylotas","Gyro"]},
+              {"text":"새로운 암석 유형 2종:", "childrenListType":"ordered", "children":["Phoriste","Azure crystal bricks"]},
+              {"text":"새로운 식물 2종:", "childrenListType":"ordered", "children":["Indigloria","Cyanelie"]},
+              "새로운 생물: Colossum",
+              "새로운 광석: Xenite"
+            ]
+          }
+        ],
+        "pt-br":[
+          {
+            "type":"add",
+            "heading":"Adicionado:",
+            "items":[
+              {"text":"4 novos tipos de madeira:", "childrenListType":"ordered", "children":["Silverwood","Etycola","Phylotas","Gyro"]},
+              {"text":"2 novos tipos de rocha:", "childrenListType":"ordered", "children":["Phoriste","Azure crystal bricks"]},
+              {"text":"2 novas plantas:", "childrenListType":"ordered", "children":["Indigloria","Cyanelie"]},
+              "Nova criatura: Colossum",
+              "Novo minério: Xenite"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "version": "1.4.1",
       "date": "2024-01-03",
       "loader": "Forge",

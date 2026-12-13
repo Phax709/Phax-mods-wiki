@@ -253,7 +253,18 @@ async function loadWikiSearchIndex() {
               page: mod.page,
               category: cat.id,
               category_fr: cat.label_fr || cat.id,
-              category_en: cat.label_en || cat.id
+              category_en: cat.label_en || cat.id,
+              category_labels: {
+                de: cat.label_de || cat.label_en || cat.id,
+                en: cat.label_en || cat.id,
+                es: cat.label_es || cat.label_en || cat.id,
+                fr: cat.label_fr || cat.id,
+                it: cat.label_it || cat.label_en || cat.id,
+                ja: cat.label_ja || cat.label_en || cat.id,
+                ko: cat.label_ko || cat.label_en || cat.id,
+                'pt-br': cat.label_pt_br || cat.label_en || cat.id,
+                gb: cat.label_en || cat.id
+              }
             }));
           } catch (e) {
             return [];
@@ -536,7 +547,8 @@ async function initSearchResultsPage() {
       title.textContent = itemName;
       const modLabel = document.createElement('small');
       modLabel.className = 'search-result-mod-badge';
-      modLabel.textContent = item.modName + ' — ' + (lang === 'fr' ? item.category_fr : item.category_en);
+      modLabel.textContent = item.modName + ' — ' +
+        (item.category_labels[i18n.currentLang] || item.category_en || item.category_fr);
       heading.append(title, modLabel);
 
       const description = document.createElement('span');
