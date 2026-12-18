@@ -1,26 +1,53 @@
 [
   {
     "id": "item-sulfur",
-    "name_fr": "Poudre de soufre",
-    "name_en": "Sulfur Powder",
-    "desc_fr": "Un minéral inflammable utilisé dans la fabrication de poudre à canon.",
-    "desc_en": "An inflammable mineral used in the creation of gunpowder.",
+    "name":{"fr":"Poudre de soufre", "en":"Sulfur Powder"},
+    "description":{"fr":"Un minéral inflammable utilisé dans la fabrication de poudre à canon.", "en":"An inflammable mineral used in the creation of gunpowder."},
+    "version":"26.1.2 v1.1.1",
+    "lastUpdated":"2026-12-08",
+    "created":"2026",
+    "presentation":"v2",
     "images": ["Sulfurpowder.png"],
+    "essential":[
+      {
+        "label":{"fr":"Empilable", "en":"Stackable"},
+        "value":{"fr":"Oui, par 64", "en":"Yes, up to 64"}
+      },
+      {
+        "label":{"fr":"Obtention", "en":"Obtaining"},
+        "value":{"fr":"Recette de craft", "en":"Crafting recipe"}
+      }
+    ],
 
     "details": {
       "sections": [
         {
-          "title_fr": "Utilisation de la poudre de soufre",
-          "title_en": "Sulfur Powder Usage",
-          "content_fr": "<ul><li>La poudre de soufre est utilisée dans la fabrication de [[craft-gunpowder|poudre à canon]].</li><li>Elle peut également servir dans la fabrication du [[minerai-hazmium|lingot d'hazmium]].</li></ul>",
-          "content_en": "<ul><li>Sulfur Powder is used in the creation of [[craft-gunpowder|gunpowder]].</li><li>It can also be used in the creation of the [[minerai-hazmium|hazmium ingot]].</li></ul>"
+          "title":{"fr":"Utilisation de la poudre de soufre", "en":"Sulfur Powder Usage"},
+          "content":{"fr":[{"type":"list","items":["La poudre de soufre est utilisée dans la fabrication de [[craft-gunpowder|poudre à canon]].","Elle peut également servir dans la fabrication du [[minerai-hazmium|lingot d'hazmium]]."]}], "en":[{"type":"list","items":["Sulfur Powder is used in the creation of [[craft-gunpowder|gunpowder]].","It can also be used in the creation of the [[minerai-hazmium|hazmium ingot]]."]}]}
         },
         {
-          "title_fr": "Obtention de la poudre de soufre",
-          "title_en": "Obtaining Sulfur Powder",
-          "content_fr": "<ul><li>La poudre de soufre est obtenue à partir de poudre de blaze.</li></ul>",
-          "content_en": "<ul><li>Sulfur Powder is obtained from Blaze Powder.</li></ul>",
-          "images":["sulfurpowder_recipe.png"]
+          "title":{"fr":"Obtention de la poudre de soufre","en":"Obtaining Sulfur Powder"},
+          "table":{
+            "columns":[
+              {
+                "key":"ingredients",
+                "label":{"fr":"Ingrédients", "en":"Ingredients"}
+              },
+              {
+                "key":"image","label":{"fr":"Recette de craft", "en":"Crafting recipe"},"type":"image"
+              },
+              {
+                "key":"notes","label":{"fr":"Notes", "en":"Notes"}
+              }
+            ],
+            "rows":[
+              {
+                "ingredients":{"fr":"1 poudre de blaze","en":"1 blaze powder"},
+                "image":"sulfurpowder_recipe.png",
+                "notes":{"fr":"La fabrication est sans forme, donc la poudre de soufre peut être obtenue dans la table d'inventaire","en":"The craft is formless, so the sulfur powder can be obtained from the inventory table."}
+              }
+            ]
+          }
         }
       ]
     }
@@ -266,7 +293,7 @@
     "name": {"fr": "Disque de musique de Sweden", "en": "Sweden Music Disc"},
     "description": {"fr": "Un disque de musique avec les morceaux les plus iconiques de C418.", "en": "A music disc featuring some of C418's most iconic tracks."},
     "images": ["Swedenmusicdisc.png"],
-    "version": "1.20.1 v1.13.0",
+    "version": "26.1.2 v1.1.1",
     "created": "2026",
     "lastUpdated": "2026-12-08",
     "presentation": "v2",
@@ -303,51 +330,102 @@
   },
   {
     "id": "item-stickofaurasteel",
-    "name_fr": "Bâton d'auriacier",
-    "name_en": "Stick of aurasteel",
-    "desc_fr": "Un bâton plus solide que celui en bois.",
-    "desc_en": "A stick that is stronger than the wooden one.",
+    "name": {"fr":"Bâton d'auriacier", "en":"Stick of aurasteel"},
+    "description":{"fr":"Un bâton plus solide que celui en bois.", "en":"A stick that is stronger than the wooden one."},
+    "version": "26.1.2 v1.1.1",
+    "created": "2026",
+    "lastUpdated": "2026-12-08",
     "images": ["Stickofaurasteel.png"],
+    "presentation": "v2",
+    "essential": [
+      {
+        "label":{"fr":"Empilable", "en":"Stackable"},
+        "value":{"fr":"Oui, par 64", "en":"Yes, up to 64"}
+      },
+      {
+        "label":{"fr":"Obtention", "en":"Obtaining"},
+        "value":{"fr":"Recette de craft", "en":"Crafting recipe"}
+      }
+    ],
 
     "details": {
       "sections": [
         {
-          "title_fr": "Utilisation du bâton d'auriacier",
-          "title_en": "Usage of the Aurasteel Steel Stick",
-          "content_fr": "<ul><li>Le bâton d'auriacier est utilisé dans les craft pour les outils en [[minerai-nyxite|nyxite]].</li></ul>",
-          "content_en": "<ul><li>The stick of aurasteel is used in crafting tools made from [[minerai-nyxite|nyxite]].</li></ul>"
+          "title":{"fr":"Utilisation du bâton d'auriacier","en":"Usage of the Aurasteel Steel Stick"},
+          "content":{"fr":[{"type":"list","items":["Le bâton d'auriacier est utilisé dans les craft pour les outils en [[minerai-nyxite|nyxite]]."]}],"en":[{"type":"list","items":["The stick of aurasteel is used in crafting tools made from [[minerai-nyxite|nyxite]]."]}]}
         },
         {
-          "title_fr": "Obtention du bâton d'auriacier",
-          "title_en": "Obtaining the Aurasteel Steel Stick",
-          "content_fr": "<ul><li>Le bâton d'auriacier est obtenu en combinant un lingot de cuivre et un [[minerai-nickel|lingot de nickel]] .</li></ul>",
-          "content_en": "<ul><li>The stick of aurasteel is obtained by combining a copper ingot with a [[minerai-nickel|nickel ingot]].</li></ul>",
-          "images":["stickofaurasteel_recipe.png"] 
+          "title":{"fr":"Obtention du bâton d'auriacier", "en":"Obtaining the Aurasteel Steel Stick"},
+          "table":{
+            "columns":[
+              {
+              "key":"ingredients",
+              "label":{"fr":"Ingrédients", "en":"Ingredients"}
+              },
+              {
+                "key":"image",
+                "label":{"fr":"Recette de craft", "en":"Crafting recipe"},
+                "type":"image"
+              }
+            ],
+            "rows":[
+              {
+                "ingredients":{"fr":"1 lingot de cuivre + 1 [[minerai-nickel|lingot de nickel]]", "en": "1 copper ingot + 1 [[minerai-nickel|nickel ingot]]"},
+                "image":"stickofaurasteel_recipe.png"
+              }
+            ]
+          } 
         }
       ]
     }
   },
   {
     "id": "item-saplingupgrade",
-    "name_fr": "Amélioration de pousse",
-    "name_en": "Sapling Upgrade",
-    "desc_fr": "Une amélioration pour le bloc de scierie.",
-    "desc_en": "An upgrade for the sawmill block.",
+    "name":{"fr":"Amélioration de pousse", "en":"Sapling Upgrade"},
+    "description":{"fr":"Une amélioration pour le bloc de scierie.", "en":"An upgrade for the sawmill block."},
+    "version":"26.1.2 v1.1.1",
+    "lastUpdated":"2026-12-08",
+    "created":"2026",
     "images": ["Saplingupgrade.png"],
+    "presentation":"v2",
+    "essential":[
+      {
+        "label":{"fr":"Empilable", "en":"Stackable"},
+        "value":{"fr":"Oui, par 64", "en":"Yes, up to 64"}
+      },
+      {
+        "label":{"fr":"Obtention", "en":"Obtaining"},
+        "value":{"fr":"Recette de craft", "en":"Crafting recipe"}
+      }
+    ],
 
     "details": {
       "sections": [
         {
-          "title_fr": "Utilisation de l'amélioration de pousse",
-          "title_en": "Usage of the sapling upgrade",
-          "content_fr": "<ul><li>L'amélioration de pousse est utilisée pour améliorer le [[bloc-sawmillblock|bloc de scierie]].</li></ul>",
-          "content_en": "<ul><li>The sapling upgrade is used to enhance the [[bloc-sawmillblock|sawmill block]].</li></ul>"
+          "title":{"fr":"Utilisation de l'amélioration de pousse", "en":"Usage of the sapling upgrade"},
+          "content":{"fr":[{"type":"list", "items":["L'amélioration de pousse est utilisée pour améliorer le [[bloc-sawmillblock|bloc de scierie]]."]}], "en":[{"type":"list", "items":["The sapling upgrade is used to enhance the [[bloc-sawmillblock|sawmill block]]."]}]}
         },
         {
-          "title_fr": "Obtention de l'amélioration de pousse",
-          "title_en": "Obtaining the sapling upgrade",
-          "content_fr": "<ul><li>L'amélioration de pousse est obtenue en combinant 9 pousses d'arbre du mod ou de minecraft dans une table de craft.</li></ul>",
-          "content_en": "<ul><li>The sapling upgrade is obtained by combining 9 saplings from the mod or Minecraft in a crafting table.</li></ul>" 
+          "title":{"fr":"Obtention de l'amélioration de pousse", "en":"Obtaining the sapling upgrade"},
+          "table":{
+            "columns": [
+              {
+                "key":"ingredients",
+                "label":{"fr":"Ingrédients", "en":"Ingredients"}
+              },
+              {
+                "key":"image",
+                "label":{"fr":"Recette de craft", "en": "Crafting recipe"},
+                "type":"image"
+              }
+            ],
+            "rows":[
+              {
+                "ingredients":{"fr":"9 pousses d'arbres du mod ou de minecraft", "en":"9 tree saplings from the mod or Minecraft"},
+                "image":"sapling_upgrade_recipe.png"
+              }
+            ]
+          } 
         }
       ]
     }
@@ -572,7 +650,7 @@
     "name": {"fr": "Briquet du midler", "en": "Midler's Igniter"},
     "description": {"fr": "Un briquet pas commun.", "en": "A uncommon lighter."},
     "images": ["Midler_Igniter.png"],
-    "version": "26.1.2 v1.1.0",
+    "version": "26.1.2 v1.1.1",
     "created": "2026",
     "lastUpdated": "2026-12-08",
     "presentation": "v2",
@@ -828,5 +906,52 @@
         }
       ]
     }
+  },
+  {
+    "id":"item-primordialshards",
+    "name":{"fr":"Éclat primordial","en":"Primordial Shards"},
+    "description":{"fr":"Un item lâché à la mort du Primordial.", "en":"An item dropped upon the Primordial's death."},
+    "images":["primordial_shards.png"],
+    "presentation":"v2",
+    "created":"2026-12-17",
+    "lastUpdated":"2026-12-17",
+    "version":"26.1.2, 1.1.2",
+    "essential":[
+      {
+        "label": {"fr": "Obtention", "en": "Obtaining"},
+        "value": {"fr": "À la mort du [[creature-primordial|Primordial]]", "en": "Upon the death of the [[creature-primordial|Primordial]]"}
+      },
+      {
+        "label": {"fr": "Empilable", "en": "Stackable"},
+        "value": {"fr": "Oui, par 64", "en": "Yes, up to 64"}
+      }
+    ],
+    "details":{
+      "sections":[
+        {
+          "title":{"fr":"Utilisation","en":"Usage"},
+          "content":{
+            "fr":[{"type":"paragraph","text":"La seule utilisation de l'éclat primordial est dans la table de forge : il sert de modèle de forge pour transformer, avec un lingot de nyxite, une armure en Netherite en armure en [[minerai-nyxite|nyxite]]."}],
+            "en":[{"type":"paragraph","text":"The Primordial Shard's only use is in the Smithing Table, where it serves as a smithing template to upgrade Netherite armor into [[minerai-nyxite|Nyxite]] armor using a Nyxite Ingot."}]
+          }
+        },
+        {
+          "title":{"fr":"Obtention","en":"Obtaining"},
+          "content":{"fr":"À la mort du [[creature-primordial|Primordial]], vous obtenez entre 2 et 8 éclats primordiaux selon une table de butin. La quantité est tirée au sort à chaque élimination selon les probabilités ci-dessous :","en":"Upon the death of the [[creature-primordial|Primordial]], you can obtain between 2 and 8 Primordial Shards through a loot table. The drop amount is rolled each time the boss is defeated based on the probabilities below:"},
+          "table":{
+            "columns":[
+              {"key":"quantity","label":{"fr":"Quantité (min-max)","en":"Quantity (min-max)"}},
+              {"key":"percentage","label":{"fr":"Pourcentage","en":"Percentage"}},
+              {"key":"weight","label":{"fr":"Poids d'entrée","en":"Entry weight"}}
+            ],
+            "rows": [
+              {"quantity": {"fr":"2-3","en":"2-3"},"percentage":{"fr":"35 %","en":"35%"},"weight":"35"},
+              {"quantity": {"fr":"4-5","en":"4-5"},"percentage":{"fr":"45 %","en":"45%"},"weight":"45"},
+              {"quantity": {"fr":"6-7","en":"6-7"},"percentage":{"fr":"15 %","en":"15%"},"weight":"15"},
+              {"quantity": {"fr":"8-8","en":"8-8"},"percentage":{"fr":"5 %","en":"5%"},"weight":"5"}
+            ]
+          }
+        }
+      ]}
   }
 ]

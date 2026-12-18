@@ -287,8 +287,8 @@
         "name":{"fr":"Primordial","en":"Primordial"},
         "description":{"fr":"Le Boss ultime du mod","en":"The ultimate boss of the mod"},
         "created":"2026-12-11",
-        "lastUpdated":"2026-12-11",
-        "version":"26.1.2 v1.1.1",
+        "lastUpdated":"2026-12-17",
+        "version":"26.1.2 v1.1.2",
         "presentation":"v2",
         "essential":[
             {
@@ -352,8 +352,8 @@
                 {
                     "title":{"fr":"Butin","en":"Loot"},
                     "content":{
-                        "fr":[{"type":"list","items":["Le primordial lâchera à sa mort « le disque de musique « Boss » ».","Des éclats Primordial, entre 2 et 8","Xp : 15 000 orbes d'expérience sont données à sa mort"]}],
-                        "en":[{"type":"list","items":["The Primordial drops the “Boss” music disc upon death.","Primordial Shards: 2 to 8","XP: 15,000 XP orbs are dropped upon death"]}]}
+                        "fr":[{"type":"list","items":["Le primordial lâchera à sa mort « le disque de musique « Boss » ».","Des [[item-primordialshards|éclats Primordial]], entre 2 et 8","Xp : 15 000 orbes d'expérience sont données à sa mort"]}],
+                        "en":[{"type":"list","items":["The Primordial drops the “Boss” music disc upon death.","[[item-primordialshards|Primordial Shards]]: 2 to 8","XP: 15,000 XP orbs are dropped upon death"]}]}
                 },
                 {
                     "title":{"fr":"Utilisations","en":"Usage"},
