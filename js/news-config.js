@@ -19,6 +19,40 @@
 //           ajouter image: '...' permet de la remplacer pour cette news.
 
 const newsConfig = [
+  {
+    id: 'site-1-4-0-and-acatar-1-1-2-release',
+    date: '2026-12-18',
+    showUntil: '2026-12-25',
+    icon: '🎉',
+    badge: 'announcement',
+    remainingTime: {
+      target: '2026-12-19T17:00:00+01:00'
+    },
+    title: {
+      fr: 'Le site passe en version 1.4.0 — Acatar 1.1.2 arrive demain !',
+      en: 'The site is now on version 1.4.0 — Acatar 1.1.2 arrives tomorrow!'
+    },
+    content: {
+      fr: `<p>La version <strong>1.4.0 du site</strong> est disponible ! Voici les principales nouveautés :</p>
+           <ul>
+             <li>Les filtres des patchnotes et des actualités permettent plusieurs sélections.</li>
+             <li>Un panneau de paramètres permet de régler le carrousel et les effets du mode hiver, avec des options pour réduire les animations et choisir la densité des flocons.</li>
+             <li>La navigation et les pages ont été améliorées, notamment sur mobile, et le thème Ice Spikes a été retravaillé.</li>
+           </ul>
+           <p>Pour consulter le patch complet du site, rendez-vous sur <a href="https://github.com/Phax709/Phax-mods-wiki" target="_blank" rel="noopener">GitHub</a>.</p>
+           <p><strong>Acatar 1.1.2 pour Minecraft 26.1.2</strong> sera disponible demain, le 19 décembre, à <strong>17 h (heure de Paris)</strong>.</p>
+           <p>Le patch est déjà consultable avant la sortie du mod : <a href="https://phax709.github.io/Phax-mods-wiki/pages/patchnotes.html">voir les notes de mise à jour</a>.</p>`,
+      en: `<p><strong>Website version 1.4.0</strong> is now available! Here are the main highlights:</p>
+           <ul>
+             <li>Patch note and news filters now support multiple selections.</li>
+             <li>A settings panel lets you adjust the carousel and winter effects, including reduced motion and snowflake density options.</li>
+             <li>Navigation and pages have been improved, especially on mobile, and the Ice Spikes theme has been refined.</li>
+           </ul>
+           <p>To view the complete website patch, visit <a href="https://github.com/Phax709/Phax-mods-wiki" target="_blank" rel="noopener">GitHub</a>.</p>
+           <p><strong>Acatar 1.1.2 for Minecraft 26.1.2</strong> will be available tomorrow, December 19, at <strong>5 PM Paris time</strong>.</p>
+           <p>The patch notes are already available to read before the mod release: <a href="https://phax709.github.io/Phax-mods-wiki/pages/patchnotes.html">view the patch notes</a>.</p>`
+    }
+  },
     {
     id: 'acatar-1-1-1-release',
     date: '2026-12-06',
@@ -97,7 +131,7 @@ const newsConfig = [
   {
     id: 'acatar-wilds-of-the-midler-next-week',
     date: '2026-11-18',
-    showUntil: '2026-12-18',
+    showUntil: '2026-12-01',
     icon: '🌿',
     badge: 'announcement',
     title: {

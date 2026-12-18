@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="page-depth" content="0">
-  <title>Page Not Found | Phax709 Studios</title>
+  <title data-i18n="page_title.not_found">Page Not Found | Phax709 Studios</title>
   <meta name="description" content="This Phax709 Studios page cannot be found or may have moved. Return to the homepage to explore Minecraft mods and guides.">
   <meta name="robots" content="noindex, follow">
   <link rel="icon" href="pages/images/ui/Phax-mods-petit.ico" type="image/x-icon">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/events.css">
   <style>
     .error-page {
       display: flex;
@@ -61,7 +62,7 @@
 
   <!-- Header -->
   <header class="header">
-    <button class="menu-btn" id="menuBtn" aria-label="Menu">
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" data-i18n-label="common.menu">
       <span></span>
       <span></span>
       <span></span>
@@ -72,13 +73,14 @@
       <div class="search-results" id="searchResults"></div>
     </div>
     <div class="lang-selector">
-      <button class="lang-btn" id="langToggle" type="button" aria-label="Language" aria-expanded="false">🇺🇸 EN ▾</button>
+      <button class="lang-btn" id="langToggle" type="button" aria-label="Language" data-i18n-label="common.language" aria-expanded="false">🇺🇸 EN ▾</button>
       <div class="lang-dropdown" id="langDropdown"></div>
     </div>
     <div class="theme-selector">
       <button class="theme-btn" id="themeBtn" title="Thème">🌙</button>
       <div class="theme-dropdown" id="themeDropdown"></div>
     </div>
+    <button class="theme-btn site-settings-btn" id="siteSettingsBtn" type="button" aria-label="Ouvrir les paramètres" title="Paramètres" data-i18n-label="settings.open">⚙️</button>
   </header>
 
   <div class="overlay" id="overlay"></div>
@@ -117,7 +119,7 @@
   <!-- Modal -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal-box">
-      <button class="modal-close" id="modalClose">&times;</button>
+      <button class="modal-close" id="modalClose" data-i18n-label="common.close">&times;</button>
       <h2 id="modalTitle"></h2>
       <span class="modal-date" id="modalDate"></span>
       <div class="modal-body" id="modalBody"></div>
@@ -127,6 +129,7 @@
   <script src="js/mods-registry.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="js/site-events.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
