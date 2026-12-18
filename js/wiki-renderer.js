@@ -357,6 +357,20 @@
   let activeWikiHashHandler = null;
   let activeWikiV2Dialog = null;
 
+  document.addEventListener('click', event => {
+    document.querySelectorAll('.wiki-cat-dropdown[open]').forEach(dropdown => {
+      if (!dropdown.contains(event.target)) dropdown.open = false;
+    });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('.wiki-cat-dropdown[open]').forEach(dropdown => {
+      dropdown.open = false;
+      const summary = dropdown.querySelector('summary');
+      if (summary) summary.focus();
+    });
+  });
+
   async function initWiki(modId) {
     const container = document.getElementById('wikiContainer');
     if (!container) return;
@@ -446,46 +460,64 @@
     // Category buttons (PC)
     const catList = document.createElement('div');
     catList.className = 'wiki-categories';
+    const catDropdown = document.createElement('details');
+    catDropdown.className = 'patch-filter-dropdown wiki-cat-dropdown';
+    const catSummary = document.createElement('summary');
+    catSummary.className = 'patch-filter';
+    const catOptions = document.createElement('div');
+    catOptions.className = 'patch-filter-dropdown-options';
+    catOptions.setAttribute('role', 'group');
+
+    function selectCategory(categoryId) {
+      activeCategory = categoryId;
+      catList.querySelectorAll('.wiki-cat-btn').forEach(button => {
+        button.classList.toggle('active', button.dataset.catId === categoryId);
+      });
+      const options = Array.from(catOptions.querySelectorAll('button[data-value]'));
+      const selectedOption = options.find(button => button.dataset.value === categoryId);
+      options.forEach(button => {
+        button.setAttribute('aria-pressed', button.dataset.value === categoryId ? 'true' : 'false');
+      });
+      if (selectedOption) catSummary.textContent = selectedOption.textContent;
+      catDropdown.open = false;
+      renderGrid();
+    }
+
     categories.forEach(cat => {
+      const label = getCategoryLabel(cat);
+      const count = cat.id === 'all' ? allItems.length : (categoryMap[cat.id] ? categoryMap[cat.id].length : 0);
+
       const btn = document.createElement('button');
       btn.className = 'wiki-cat-btn' + (cat.id === 'all' ? ' active' : '');
       btn.dataset.catId = cat.id;
-      const label = getCategoryLabel(cat);
       btn.innerHTML = cat.icon + ' ' + label;
 
-      // Show count
-      if (cat.id === 'all') {
-        btn.innerHTML += ' <span class="wiki-cat-count">' + allItems.length + '</span>';
-      } else if (categoryMap[cat.id]) {
-        btn.innerHTML += ' <span class="wiki-cat-count">' + categoryMap[cat.id].length + '</span>';
+      if (cat.id === 'all' || categoryMap[cat.id]) {
+        btn.innerHTML += ' <span class="wiki-cat-count">' + count + '</span>';
       }
 
       btn.addEventListener('click', () => {
-        activeCategory = cat.id;
-        catList.querySelectorAll('.wiki-cat-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderGrid();
+        selectCategory(cat.id);
       });
       catList.appendChild(btn);
-    });
-    sidebar.appendChild(catList);
 
-    // Category select (mobile)
-    const catSelect = document.createElement('select');
-    catSelect.className = 'wiki-cat-select';
-    categories.forEach(cat => {
-      const option = document.createElement('option');
-      option.value = cat.id;
-      const label = getCategoryLabel(cat);
-      const count = cat.id === 'all' ? allItems.length : (categoryMap[cat.id] ? categoryMap[cat.id].length : 0);
+      const option = document.createElement('button');
+      option.type = 'button';
+      option.className = 'patch-single-select-option';
+      option.dataset.value = cat.id;
       option.textContent = cat.icon + ' ' + label + ' (' + count + ')';
-      catSelect.appendChild(option);
+      option.setAttribute('aria-pressed', cat.id === activeCategory ? 'true' : 'false');
+      catOptions.appendChild(option);
     });
-    catSelect.addEventListener('change', () => {
-      activeCategory = catSelect.value;
-      renderGrid();
+
+    catSummary.textContent = catOptions.querySelector('button[data-value="all"]').textContent;
+    catDropdown.append(catSummary, catOptions);
+    catOptions.addEventListener('click', event => {
+      const option = event.target.closest('button[data-value]');
+      if (option) selectCategory(option.dataset.value);
     });
-    sidebar.appendChild(catSelect);
+
+    sidebar.append(catList, catDropdown);
     container.appendChild(sidebar);
 
     // Main content area

@@ -97,7 +97,7 @@ const newsConfig = [
   {
     id: 'acatar-wilds-of-the-midler-next-week',
     date: '2026-11-18',
-    showUntil: '2026-12-18',
+    showUntil: '2026-12-01',
     icon: '🌿',
     badge: 'announcement',
     title: {
