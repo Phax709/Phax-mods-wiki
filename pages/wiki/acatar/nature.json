@@ -65,30 +65,103 @@
 
   {
     "id": "nature-orangeberry",
-    "name_fr": "Baie orange",
-    "name_en": "Orange berry",
-    "desc_fr": "Une petite baie comestible poussant sur un buisson très fragile.",
-    "desc_en": "A small edible berry growing on a very fragile bush.",
+    "name":{"fr":"Baie orange","en":"Orange berry"},
+    "description":{"fr":"Une petite baie comestible poussant sur un buisson.","en":"A small edible berry growing on a bush."},
+    "created":"2026",
+    "lastUpdated":"2026-12-17",
+    "version":"26.1.2 v1.1.2",
+    "presentation":"v2",
     "images": ["Orangeberry.png"],
+    "essential":[
+      {
+        "label":{"fr":"Empilable","en":"Stackable"},
+        "value":{"fr":"Oui, par 64","en":"Yes, up to 64"}
+      },
+      {
+        "label":{"fr":"Obtention","en":"Obtaining"},
+        "value":{"fr":"Dans la nature","en":"In nature"}
+      },
+      {
+        "label":{"fr":"Nutrition","en":"Nutrition"},
+        "value":{"fr":"2 points (1 gigot)","en":"2 points (1 drumstick)"}
+      },
+      {
+        "label":{"fr":"Saturation","en":"Saturation"},
+        "value":{"fr":"0,3 point","en":"0.3 points"}
+      }
+    ],
     "details": {
       "sections": [
         {
-          "title_fr": "Valeurs nutritionnelles",
-          "title_en": "Nutritional Values",
-          "content_fr": "<ul><li><strong>Nutrition :</strong> 2 points (1 gigot)</li><li><strong>Saturation :</strong> 0,3 point</li><li><strong>Temps de consommation :</strong> 1,6 seconde</li></ul>",
-          "content_en": "<ul><li><strong>Nutrition:</strong> 2 points (1 drumstick)</li><li><strong>Saturation:</strong> 0.3 points</li><li><strong>Consumption time:</strong> 1.6 seconds</li></ul>"
+          "title":{"fr":"Valeurs nutritionnelles","en":"Nutritional Values"},
+          "content":{
+            "fr":[{"type":"list","items":["Nutrition : 2 points (1 gigot)","Saturation : 0,3 point","Temps de consommation : 1,6 seconde"]}],
+            "en":[{"type":"list","items":["Nutrition: 2 points (1 drumstick)","Saturation: 0.3 points","Consumption time: 1.6 seconds"]}]}
         },
         {
-          "title_fr": "Agriculture et comportement",
-          "title_en": "Farming and behavior",
-          "content_fr": "<p>La baie orange peut être plantée au sol pour faire pousser un buisson à baies. Une fois à maturité, la récolte donne entre <strong>1 et 6 baies orange</strong>.</p><p><strong>Particularité :</strong> Ce buisson est extrêmement fragile et ne supporte qu'une seule fructification. Lors de la récolte, le buisson est intégralement détruit et doit être replanté.</p>",
-          "content_en": "<p>Orange berries can be planted on the ground to grow a berry bush. Once mature, harvesting yields between <strong>1 and 6 orange berries</strong>.</p><p><strong>Particularity:</strong> This bush is extremely fragile and only supports a single fruiting cycle. Upon harvest, the bush is completely destroyed and must be replanted.</p>"
+          "title":{"fr":"Agriculture et comportement","en":"Farming and behavior"},
+          "content":{
+            "fr":[{"type":"list","items":["La baie orange peut être plantée au sol pour faire pousser un buisson à baies.","Une fois à maturité, la récolte donne entre 1 et 4 baies oranges : vous avez 25 % de chances d'obtenir 4 baies, 25 % d'en obtenir 3, 40 % d'en obtenir 2, et enfin 10 % d'en obtenir seulement 1. Lorsque le buisson est récolté, il revient à l'âge 1 puis repousse jusqu'à l'âge 3 en boucle.","Le buisson ralenti et inflige des dégâts à toute entité qui le traverse."]}],
+            "en":[{"type":"list","items":["Orange berries can be planted on the ground to grow a berry bush.","Once fully grown, harvesting yields between 1 and 4 Orange Berries: you have a 25% chance to get 4 berries, 25% to get 3, 40% to get 2, and 10% to get only 1. When harvested, the bush reverts to age 1 and grows back up to age 3 in a loop.","The bush slows down and deals damage to any entity moving through it."]}]}
         },
         {
-          "title_fr": "Obtention et future mise à jour",
-          "title_en": "Obtaining and future update",
-          "content_fr": "<p>Pour le moment, le buisson ne se génère pas naturellement dans le monde.</p><p><strong>Refonte à venir :</strong> Une future mise à jour ajoutera la génération naturelle de ces buissons dans plusieurs biomes spécifiques. Les conditions d'obtention exactes seront directement mises à jour sur cette page du wiki.</p>",
-          "content_en": "<p>Currently, the bush does not generate naturally in the world.</p><p><strong>Upcoming revamp:</strong> A future update will introduce natural spawning for these bushes across specific biomes. Detailed obtaining methods will be updated directly on this wiki page.</p>"
+          "title":{"fr":"Obtention","en":"Obtaining"},
+          "content":{
+            "fr":[{"type":"paragraph","text":"Le buisson orange se génère dans le biome Clairière scintillante de la [[nature-midlerdimension|dimension du Midler]]. Il apparaît par groupe et peut se générer à différents stades de croissance (âges)."}],
+            "en":[{"type":"paragraph","text":"The orange bush generates in the Sparkling Glade (ou Shimmering Glade / adapte avec le nom anglais exact de ton biome) biome of the [[dimension-midler|Midler dimension]]. It spawns in groups and can generate at different growth stages."}]}
+        }
+      ]
+    }
+  },
+  {
+    "id":"nature-orangeberrypie",
+    "name":{"fr":"Tarte à la baie orange","en":"Orange berry pie"},
+    "description":{"fr":"Une délicieuse source de nourriture","en":"A delicious source of food"},
+    "created":"2026-12-17",
+    "lastUpdated":"2026-12-17",
+    "version":"26.1.2 v1.1.2",
+    "presentation":"v2",
+    "images":["orangeberry_pie.png"],
+    "essential":[
+      {
+        "label":{"fr":"Empilable","en":"Stackable"},
+        "value":{"fr":"Oui, par 64","en":"Yes, up to 64"}
+      },
+      {
+        "label":{"fr":"Obtention","en":"Obtaining"},
+        "value":{"fr":"Recette de craft","en":"Crafting recipe"}
+      },
+      {
+        "label":{"fr":"Nutrition","en":"Nutrition"},
+        "value":{"fr":"10 points (5 gigots)","en":"10 points (5 drumsticks)"}
+      },
+      {
+        "label":{"fr":"Saturation","en":"Saturation"},
+        "value":{"fr":"6 points","en":"6 points"}
+      }
+    ],
+    "details":{
+      "sections":[
+        {
+          "title":{"fr":"Valeurs nutritionnelles","en":"Nutritional Values"},
+          "content":{
+            "fr":[{"type":"list","items":["Nutrition : 10 points (5 gigots)","Saturation : 6 points","Temps de consommation : 1,6 seconde"]}],
+            "en":[{"type":"list","items":["Nutrinio: 10 points (5 drumsticks)","Saturation: 6 points","Consumption time: 1.6 seconds"]}]}
+        },
+        {
+          "title": {"fr": "Recette de craft", "en": "Crafting recipe"},
+          "table":{
+            "columns":[
+              {"key":"ingredients","label":{"fr":"Ingrédients","en":"Ingredients"}, "rowHeader":true},
+              {"key":"image","label":{"fr":"Recette de craft","en":"Crafting recipe"}, "type":"image"}
+            ],
+            "rows": [
+              {
+                "ingredients": {"fr":"1 blé + 1 sucre + 1  [[item-dye|baie orange]] + 1 oeuf (peut n'importe lequel).", "en": "1 Wheat + 1 Sugar + 1 [[baie-orange|Orange Berry]] + 1 Egg (any kind)"},
+                "image":"orangeberrypie_recipe.png"
+              }
+            ]
+          }
         }
       ]
     }
@@ -338,8 +411,8 @@
   "description":{"fr":"Une bûche qui saigne ?", "en":"A log that bleeds?"},
   "images":["ResinousMintshadeLog.png"],
   "created":"2026-12-09",
-  "lastUpdated":"2026-12-09",
-  "version":"26.1.2 v1.1.1",
+  "lastUpdated":"2026-12-18",
+  "version":"26.1.2 v1.1.2",
   "presentation":"v2",
   "essential":[
     {
@@ -356,7 +429,7 @@
     },
     {
       "label":{"fr":"Obtention","en":"Obtaining"},
-      "value":{"fr":"5 % de chances de blesser une bûche de menthombre en la cassant.","en":"5% chance of wounding a Mintshade Log when breaking it."}
+      "value":{"fr":"35 % de chances de blesser une bûche de menthombre en la cassant.","en":"35% chance of wounding a Mintshade Log when breaking it."}
     }
   ],
 
@@ -369,8 +442,8 @@
       {
         "title":{"fr":"Localisation et obtention","en":"Location and Obtaining"},
         "content":{
-          "fr":[{"type":"list","items":["Les arbres de menthombre poussent dans le biome de la Clairière Scintillante, dans la [[nature-midlerdimension|dimension du Midler]].","Chaque bûche de menthombre cassée a 5 % de chances d'être blessée, même si elle a été placée par un joueur. Une fois qu'elle saigne, cassez-la à nouveau pour obtenir de 1 à 3 unités d'Ambre résineuse."]}],
-          "en":[{"type":"list","items":["Mintshade trees grow in the Glimmering Grove biome in the [[nature-midlerdimension|Midler Dimension]].","Every Mintshade Log has a 5% chance to be wounded when broken, including logs placed by players. Once it starts bleeding, break it again to obtain from 1 to 3 pieces of Resinous Amber."]}]
+          "fr":[{"type":"list","items":["Les arbres de menthombre poussent dans le biome de la Clairière Scintillante, dans la [[nature-midlerdimension|dimension du Midler]].","Chaque bûche de menthombre cassée a 35 % de chances d'être blessée, même si elle a été placée par un joueur. Une fois qu'elle saigne, cassez-la à nouveau pour obtenir de 1 à 3 unités d'Ambre résineuse."]}],
+          "en":[{"type":"list","items":["Mintshade trees grow in the Glimmering Grove biome in the [[nature-midlerdimension|Midler Dimension]].","Every Mintshade Log has a 35% chance to be wounded when broken, including logs placed by players. Once it starts bleeding, break it again to obtain from 1 to 3 pieces of Resinous Amber."]}]
         }
       }
     ]
@@ -382,8 +455,8 @@
   "description":{"fr":"Une bûche qui saigne ?", "en":"A log that bleeds?"},
   "images":["ResinousEnderwoodLog.png"],
   "created":"2026-12-09",
-  "lastUpdated":"2026-12-09",
-  "version":"26.1.2 v1.1.1",
+  "lastUpdated":"2026-12-17",
+  "version":"26.1.2 v1.1.2",
   "presentation":"v2",
   "essential":[
     {
@@ -400,7 +473,7 @@
     },
     {
       "label":{"fr":"Obtention","en":"Obtaining"},
-      "value":{"fr":"5 % de chances de blesser une bûche de bois de l'ender en la cassant.","en":"5% chance of wounding an enderwood Log when breaking it."}
+      "value":{"fr":"35 % de chances de blesser une bûche de bois de l'ender en la cassant.","en":"35% chance of wounding an enderwood Log when breaking it."}
     }
   ],
 
@@ -413,8 +486,8 @@
       {
         "title":{"fr":"Localisation et obtention","en":"Location and Obtaining"},
         "content":{
-          "fr":[{"type":"list","items":["Les arbres de bois de l'ender poussent dans le biome de la Clairière Scintillante, dans la [[nature-midlerdimension|dimension du Midler]].","Chaque bûche de bois de l'ender cassée a 5 % de chances d'être blessée, même si elle a été placée par un joueur. Une fois qu'elle saigne, cassez-la à nouveau pour obtenir de 1 à 3 unités d'Ambre résineuse."]}],
-          "en":[{"type":"list","items":["Enderwood trees grow in the Glimmering Grove biome in the [[nature-midlerdimension|Midler Dimension]].","Every Enderwood Log has a 5% chance to be wounded when broken, including logs placed by players. Once it starts bleeding, break it again to obtain from 1 to 3 pieces of Resinous Amber."]}]
+          "fr":[{"type":"list","items":["Les arbres de bois de l'ender poussent dans le biome de la Clairière Scintillante, dans la [[nature-midlerdimension|dimension du Midler]].","Chaque bûche de bois de l'ender cassée a 35 % de chances d'être blessée, même si elle a été placée par un joueur. Une fois qu'elle saigne, cassez-la à nouveau pour obtenir de 1 à 3 unités d'Ambre résineuse."]}],
+          "en":[{"type":"list","items":["Enderwood trees grow in the Glimmering Grove biome in the [[nature-midlerdimension|Midler Dimension]].","Every Enderwood Log has a 35% chance to be wounded when broken, including logs placed by players. Once it starts bleeding, break it again to obtain from 1 to 3 pieces of Resinous Amber."]}]
         }
       }
     ]

@@ -6,8 +6,8 @@
 //   - version  : numéro de version (ex: "1.0.0")
 //   - title    : (optionnel) titre localisé, ex. { fr: "...", en: "...", it: "..." }
 //   - date     : date de sortie (YYYY-MM-DD)
-//   - loader   : "Forge", "NeoForge", "Fabric", "Forge + NeoForge", "Fabric + NeoForge", ou "All"
-//   - mcVersion: version Minecraft (ex: "1.20.1")
+//   - loaders  : liste des loaders (ex: ["Forge", "NeoForge"])
+//   - mcVersions: liste des versions Minecraft (ex: ["1.20.1", "1.21.1"])
 //   - type     : "release", "beta", ou "alpha"
 //   - changes  : contenu structure par langue
 //
@@ -43,10 +43,43 @@
 const patchnotesConfig = {
   acatar: [
     {
+      "version": "1.1.2",
+      "date":"2026-12-17",
+      "loaders":["Neoforge"],
+      "mcVersions":["26.1.2"],
+      "type":"release",
+      "changes":{
+        "fr":[
+          {
+            "type":"fix",
+            "heading":"Modifications & Corrections :",
+            "items":[
+              "Correction d'une faute d'orthographe dans la réplique de la phase 4 du combat contre le Primordial (FR et EN).",
+              "Le taux de butin de l'ambre résineux est augmenté à 35 % au lieu de 5 %.",
+              "Correction de la traduction française pour l'ambre résineux et ses variantes de blocs.",
+              "Inclusion d'un fichier de licence clair et précis à la racine du JAR du mod."
+            ]
+          }
+        ],
+        "en":[
+          {
+            "type":"fix",
+            "heading":"Changes & Fixes:",
+            "items":[
+              "Fixed a spelling mistake in the dialogue line during phase 4 of the Primordial fight (FR and EN).",
+              "The drop rate of Resinous Amber has been increased to 35%, up from 5%.",
+              "Fixed the French translation for Resinous Amber and its block variants.",
+              "Included a clear and explicit license file at the root of the mod JAR."
+            ]
+          }
+        ]
+      }
+    },
+    {
       "version": "1.1.1",
       "date": "2026-12-06",
-      "loader": "NeoForge",
-      "mcVersion": "26.1.2",
+      "loaders": ["NeoForge"],
+      "mcVersions": ["26.1.2"],
       "type": "release",
       "changes": {
         "fr": [
@@ -248,8 +281,8 @@ const patchnotesConfig = {
         "pt-br": "Terras Selvagens do Midler"
       },
       "date": "2026-11-27",
-      "loader": "NeoForge",
-      "mcVersion": "26.1.2",
+      "loaders": ["NeoForge"],
+      "mcVersions": ["26.1.2"],
       "type": "release",
       "changes": {
         "fr": [
@@ -483,8 +516,8 @@ const patchnotesConfig = {
     {
       "version": "1.0.3",
       "date": "2026-09-16",
-      "loader": "NeoForge",
-      "mcVersion": "26.1.2",
+      "loaders": ["NeoForge"],
+      "mcVersions": ["26.1.2"],
       "type": "release",
       "changes": {
         "fr": [
@@ -516,8 +549,8 @@ const patchnotesConfig = {
     {
       "version": "1.0.2",
       "date": "2026-09-15",
-      "loader": "NeoForge",
-      "mcVersion": "26.1.2",
+      "loaders": ["NeoForge"],
+      "mcVersions": ["26.1.2"],
       "type": "release",
       "changes": {
         "fr": [
@@ -551,8 +584,8 @@ const patchnotesConfig = {
     {
       "version": "1.4.3",
       "date": "2026-09-14",
-      "loader": "Neoforge",
-      "mcVersion": "1.21.1",
+      "loaders": ["NeoForge"],
+      "mcVersions": ["1.21.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -590,8 +623,8 @@ const patchnotesConfig = {
     {
       "version": "1.0.1",
       "date": "2026-09-14",
-      "loader": "Neoforge",
-      "mcVersion": "26.1.2",
+      "loaders": ["NeoForge"],
+      "mcVersions": ["26.1.2"],
       "type": "release",
       "changes": {
         "fr": [
@@ -629,8 +662,8 @@ const patchnotesConfig = {
     {
       "version": "1.0.0",
       "date": "2026-09-13",
-      "loader": "NeoForge",
-      "mcVersion": "26.1.2",
+      "loaders": ["NeoForge"],
+      "mcVersions": ["26.1.2"],
       "type": "release",
       "changes": {
         "fr": [
@@ -966,8 +999,8 @@ const patchnotesConfig = {
     {
       "version": "1.4.2",
       "date": "2026-08-26",
-      "loader": "NeoForge",
-      "mcVersion": "1.21.1",
+      "loaders": ["NeoForge"],
+      "mcVersions": ["1.21.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -1271,8 +1304,8 @@ const patchnotesConfig = {
     {
       "version": "1.0.0",
       "date": "2026-07-07",
-      "loader": "NeoForge",
-      "mcVersion": "1.21.8",
+      "loaders": ["NeoForge"],
+      "mcVersions": ["1.21.8"],
       "type": "release",
       "changes": {
         "fr": [
@@ -1306,8 +1339,8 @@ const patchnotesConfig = {
     {
       "version": "1.4.1",
       "date": "2025-12-29",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.21.1",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.21.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -1359,8 +1392,8 @@ const patchnotesConfig = {
         "pt-br": "Atualização do Espírito Sakura"
       },
       "date": "2025-10-20",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.21.1",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.21.1"],
       "type": "alpha",
       "changes": {
         "fr": [
@@ -1552,8 +1585,8 @@ const patchnotesConfig = {
         "pt-br": "Atualização do Espírito Sakura"
       },
       "date": "2025-10-20",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.21.4",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.21.4"],
       "type": "release",
       "changes": {
         "fr": [
@@ -1699,8 +1732,8 @@ const patchnotesConfig = {
     {
       "version": "1.2.0",
       "date": "2025-06-30",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.21.4",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.21.4"],
       "type": "beta",
       "changes": {
         "fr": [
@@ -1804,8 +1837,8 @@ const patchnotesConfig = {
     {
       "version": "1.3.0",
       "date": "2025-06-30",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.21.1",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.21.1"],
       "type": "beta",
       "changes": {
         "fr": [
@@ -1909,8 +1942,8 @@ const patchnotesConfig = {
     {
       "version": "1.1.0",
       "date": "2025-04-14",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.21.4",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.21.4"],
       "type": "release",
       "changes": {
         "fr": [
@@ -1978,8 +2011,8 @@ const patchnotesConfig = {
     {
       "version": "1.2.1",
       "date": "2025-04-14",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.21.1",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.21.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -2047,8 +2080,8 @@ const patchnotesConfig = {
     {
       "version": "1.0.0",
       "date": "2025-04-08",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.21.4",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.21.4"],
       "type": "release",
       "changes": {
         "fr": [
@@ -2134,8 +2167,8 @@ const patchnotesConfig = {
     {
       "version": "1.2.0",
       "date": "2025-04-08",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.21.1",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.21.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -2221,8 +2254,8 @@ const patchnotesConfig = {
     {
       "version": "1.1.1",
       "date": "2025-03-08",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.21.1",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.21.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -2352,8 +2385,8 @@ const patchnotesConfig = {
     {
       "version": "1.1.0",
       "date": "2025-02-13",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.21.1",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.21.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -2675,8 +2708,8 @@ const patchnotesConfig = {
     {
       "version": "1.0.0",
       "date": "2025-01-03",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.21.1",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.21.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -2752,8 +2785,8 @@ const patchnotesConfig = {
     {
       "version": "1.16.0",
       "date": "2024-12-20",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -2857,8 +2890,8 @@ const patchnotesConfig = {
     {
       "version": "1.5.0",
       "date": "2024-09-27",
-      "loader": "NeoForge",
-      "mcVersion": "1.20.6",
+      "loaders": ["NeoForge"],
+      "mcVersions": ["1.20.6"],
       "type": "release",
       "changes": {
         "fr": [
@@ -2946,8 +2979,8 @@ const patchnotesConfig = {
     {
       "version": "1.15.0",
       "date": "2024-09-27",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -3035,8 +3068,8 @@ const patchnotesConfig = {
     {
       "version": "1.14.0",
       "date": "2024-09-11",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -3122,8 +3155,8 @@ const patchnotesConfig = {
     {
       "version": "1.4.0",
       "date": "2024-09-11",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.20.6",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.20.6"],
       "type": "release",
       "changes": {
         "fr": [
@@ -3209,8 +3242,8 @@ const patchnotesConfig = {
     {
       "version": "1.3.1",
       "date": "2024-08-26",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.20.6",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.20.6"],
       "type": "release",
       "changes": {
         "fr": [
@@ -3294,8 +3327,8 @@ const patchnotesConfig = {
     {
       "version": "1.13.1",
       "date": "2024-08-26",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -3379,8 +3412,8 @@ const patchnotesConfig = {
     {
       "version": "1.3.0",
       "date": "2024-08-23",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.20.6",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.20.6"],
       "type": "release",
       "changes": {
         "fr": [
@@ -3520,8 +3553,8 @@ const patchnotesConfig = {
     {
       "version": "1.13.0",
       "date": "2024-08-23",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -3661,8 +3694,8 @@ const patchnotesConfig = {
     {
       "version": "1.2.0",
       "date": "2024-08-17",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.20.6",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.20.6"],
       "type": "release",
       "changes": {
         "fr": [
@@ -3748,8 +3781,8 @@ const patchnotesConfig = {
     {
       "version": "1.12.0",
       "date": "2024-08-17",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -3835,8 +3868,8 @@ const patchnotesConfig = {
     {
       "version": "1.1.0",
       "date": "2024-08-12",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.20.6",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.20.6"],
       "type": "release",
       "changes": {
         "fr": [
@@ -3912,8 +3945,8 @@ const patchnotesConfig = {
     {
       "version": "1.11.0",
       "date": "2024-08-12",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -3989,8 +4022,8 @@ const patchnotesConfig = {
     {
       "version": "1.0.0",
       "date": "2024-08-06",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.20.6",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.20.6"],
       "type": "release",
       "changes": {
         "fr": [
@@ -4022,8 +4055,8 @@ const patchnotesConfig = {
     {
       "version": "1.0.0",
       "date": "2024-06-18",
-      "loader": "Forge, NeoForge",
-      "mcVersion": "1.20.4",
+      "loaders": ["Forge","NeoForge"],
+      "mcVersions": ["1.20.4"],
       "type": "release",
       "changes": {
         "fr": [
@@ -4087,8 +4120,8 @@ const patchnotesConfig = {
     {
       "version": "1.10.0",
       "date": "2024-06-15",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -4232,8 +4265,8 @@ const patchnotesConfig = {
     {
       "version": "1.9.2",
       "date": "2024-06-08",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -4313,8 +4346,8 @@ const patchnotesConfig = {
     {
       "version": "1.9.1",
       "date": "2024-05-20",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -4386,8 +4419,8 @@ const patchnotesConfig = {
     {
       "version": "1.9.0",
       "date": "2024-05-17",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -4465,8 +4498,8 @@ const patchnotesConfig = {
     {
       "version": "1.8.0",
       "date": "2024-05-02",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -4574,8 +4607,8 @@ const patchnotesConfig = {
     {
       "version": "1.7.1",
       "date": "2024-04-21",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -4713,8 +4746,8 @@ const patchnotesConfig = {
     {
       "version": "1.7.0",
       "date": "2024-04-17",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -4884,8 +4917,8 @@ const patchnotesConfig = {
     {
       "version": "1.6.0",
       "date": "2024-03-04",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -5101,8 +5134,8 @@ const patchnotesConfig = {
     {
       "version":"1.5.0",
       "date":"2024-02-24",
-      "loader":"Forge",
-      "mcVersion":"1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type":"release",
       "changes":{
         "fr":[
@@ -5214,8 +5247,8 @@ const patchnotesConfig = {
     {
       "version": "1.4.1",
       "date": "2024-01-03",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -5301,8 +5334,8 @@ const patchnotesConfig = {
     {
       "version": "1.4.0",
       "date": "2023-12-31",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -5418,8 +5451,8 @@ const patchnotesConfig = {
     {
       "version": "1.3.0",
       "date": "2023-11-11",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -5495,8 +5528,8 @@ const patchnotesConfig = {
     {
       "version": "1.2.0",
       "date": "2023-10-10",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -5586,8 +5619,8 @@ const patchnotesConfig = {
     {
       "version": "1.1.1",
       "date": "2023-09-18",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -5657,8 +5690,8 @@ const patchnotesConfig = {
     {
       "version": "1.1.0",
       "date": "2023-09-16",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -5738,8 +5771,8 @@ const patchnotesConfig = {
     {
       "version": "1.0.0",
       "date": "2023-08-30",
-      "loader": "Forge",
-      "mcVersion": "1.20.1",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.20.1"],
       "type": "release",
       "changes": {
         "fr": [
@@ -5815,8 +5848,8 @@ const patchnotesConfig = {
     {
       "version": "1.0.1",
       "date": "2023-07-21",
-      "loader": "Forge",
-      "mcVersion": "1.19.4",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.19.4"],
       "type": "release",
       "changes": {
         "fr": [
@@ -5880,8 +5913,8 @@ const patchnotesConfig = {
     {
       "version": "1.2.0",
       "date": "2023-07-21",
-      "loader": "Forge",
-      "mcVersion": "1.19.2",
+      "loaders": ["Forge"],
+      "mcVersions": ["1.19.2"],
       "type": "release",
       "changes": {
         "fr": [
@@ -5963,8 +5996,8 @@ const patchnotesConfig = {
     {
       version: '1.0.0',
       date: '2026-02-26',
-      loader: 'NeoForge',
-      mcVersion: '1.21.4',
+      loaders: ['NeoForge'],
+      mcVersions: ['1.21.4'],
       type: 'release',
       changes: {
         fr: [{ type: 'add', heading: 'Ajout :', items: ['Ajout du support 1.21.4'] }],
@@ -5980,8 +6013,8 @@ const patchnotesConfig = {
     {
       version: '1.0.0',
       date: '2024-10-25',
-      loader: 'Forge, NeoForge',
-      mcVersion: '1.21.1',
+      loaders: ['Forge', 'NeoForge'],
+      mcVersions: ['1.21.1'],
       type: 'release',
       changes: {
         fr: [{ type: 'add', heading: 'Ajout :', items: ['Ajout du support 1.21.1'] }],
@@ -5997,8 +6030,8 @@ const patchnotesConfig = {
     {
       version: '1.0.0',
       date: '2024-10-22',
-      loader: 'Forge, NeoForge',
-      mcVersion: '1.20.6',
+      loaders: ['Forge', 'NeoForge'],
+      mcVersions: ['1.20.6'],
       type: 'release',
       changes: {
         fr: [
@@ -6214,8 +6247,8 @@ const patchnotesConfig = {
     {
       version: '1.2.0',
       date: '2024-10-22',
-      loader: 'Forge',
-      mcVersion: '1.20.1',
+      loaders: ['Forge'],
+      mcVersions: ['1.20.1'],
       type: 'release',
       changes: {
         fr: [
@@ -6431,8 +6464,8 @@ const patchnotesConfig = {
     {
       version: '1.1.1',
       date: '2024-08-26',
-      loader: 'Forge',
-      mcVersion: '1.20.1',
+      loaders: ['Forge'],
+      mcVersions: ['1.20.1'],
       type: 'release',
       changes: {
         fr: [
@@ -6486,8 +6519,8 @@ const patchnotesConfig = {
     {
       version: '1.1.0',
       date: '2024-08-22',
-      loader: 'Forge',
-      mcVersion: '1.20.1',
+      loaders: ['Forge'],
+      mcVersions: ['1.20.1'],
       type: 'release',
       changes: {
         fr: [{
@@ -6517,8 +6550,8 @@ const patchnotesConfig = {
     {
       version: '1.0.0',
       date: '2024-08-14',
-      loader: 'Forge',
-      mcVersion: '1.20.1',
+      loaders: ['Forge'],
+      mcVersions: ['1.20.1'],
       type: 'alpha',
       changes: {
         fr: [{
@@ -6552,8 +6585,8 @@ const patchnotesConfig = {
     {
       version: '1.0.2',
       date: '2026-01-07',
-      loader: 'Forge',
-      mcVersion: '1.20.1',
+      loaders: ['Forge'],
+      mcVersions: ['1.20.1'],
       type: 'release',
       changes: {
         fr: [{ type: 'fix', heading: 'Modification :', items: ['Correction de la texture magenta de la sirène en position « off », qui ne s’affichait pas correctement.'] }],
@@ -6569,8 +6602,8 @@ const patchnotesConfig = {
     {
       version: '1.0.1',
       date: '2025-12-27',
-      loader: 'Forge',
-      mcVersion: '1.20.1',
+      loaders: ['Forge'],
+      mcVersions: ['1.20.1'],
       type: 'release',
       changes: {
         fr: [{
@@ -6642,8 +6675,8 @@ const patchnotesConfig = {
     {
       version: '1.0.0',
       date: '2025-12-26',
-      loader: 'Forge',
-      mcVersion: '1.20.1',
+      loaders: ['Forge'],
+      mcVersions: ['1.20.1'],
       type: 'release',
       changes: {
         fr: [
@@ -6917,8 +6950,8 @@ const patchnotesConfig = {
     {
       version: '1.0.0',
       date: '2026-02-26',
-      loader: 'NeoForge',
-      mcVersion: '1.21.4',
+      loaders: ['NeoForge'],
+      mcVersions: ['1.21.4'],
       type: 'release',
       changes: {
         fr: [
@@ -7014,8 +7047,8 @@ const patchnotesConfig = {
     {
       version: '1.0.0',
       date: '2026-10-12',
-      loader: 'NeoForge',
-      mcVersion: '1.21.1',
+      loaders: ['NeoForge'],
+      mcVersions: ['1.21.1'],
       type: 'release',
       changes: {
         fr: [{ type: 'add', heading: 'Ajout :', items: ['Ajout de la prise en charge de Minecraft 1.21.1 uniquement.'] }],
@@ -7031,8 +7064,8 @@ const patchnotesConfig = {
     {
       version: '1.0.0',
       date: '2026-10-12',
-      loader: 'NeoForge',
-      mcVersion: '1.21.8',
+      loaders: ['NeoForge'],
+      mcVersions: ['1.21.8'],
       type: 'release',
       changes: {
         fr: [{ type: 'add', heading: 'Ajout :', items: ['Ajout de la prise en charge de Minecraft 1.21.8 uniquement.'] }],
@@ -7048,8 +7081,8 @@ const patchnotesConfig = {
     {
       version: '1.0.0',
       date: '2026-10-12',
-      loader: 'NeoForge',
-      mcVersion: '26.1.2',
+      loaders: ['NeoForge'],
+      mcVersions: ['26.1.2'],
       type: 'release',
       changes: {
         fr: [{ type: 'add', heading: 'Ajout :', items: ['Ajout de la prise en charge de Minecraft 26.1.2 uniquement.'] }],

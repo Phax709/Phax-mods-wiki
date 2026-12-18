@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="page-depth" content="1">
-  <title>Minecraft Mod Changelogs &amp; Release Notes | Phax709 Studios</title>
+  <title data-i18n="page_title.patchnotes">Minecraft Mod Changelogs &amp; Release Notes | Phax709 Studios</title>
   <meta name="description" content="Browse release notes for Phax709's Minecraft mods, including changes, supported game versions, and mod loaders.">
   <link rel="canonical" href="https://phax709.github.io/Phax-mods-wiki/pages/patchnotes.html">
   <meta property="og:type" content="website">
@@ -25,11 +25,12 @@
   <meta name="twitter:image:alt" content="Logo Phax Mods de Phax709 Studios">
   <link rel="icon" href="images/ui/Phax-mods-petit.ico" type="image/x-icon">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/events.css">
 </head>
 <body>
 
   <header class="header">
-    <button class="menu-btn" id="menuBtn" aria-label="Menu">
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" data-i18n-label="common.menu">
       <span></span><span></span><span></span>
     </button>
     <a href="../index.html" class="header-logo"><img src="images/ui/Phax mods detail.png" alt="Logo" class="header-logo-img"> Phax709 Studios</a>
@@ -38,13 +39,14 @@
       <div class="search-results" id="searchResults"></div>
     </div>
     <div class="lang-selector">
-      <button class="lang-btn" id="langToggle" type="button" aria-label="Language" aria-expanded="false">🇺🇸 EN ▾</button>
+      <button class="lang-btn" id="langToggle" type="button" aria-label="Language" data-i18n-label="common.language" aria-expanded="false">🇺🇸 EN ▾</button>
       <div class="lang-dropdown" id="langDropdown"></div>
     </div>
     <div class="theme-selector">
       <button class="theme-btn" id="themeBtn" title="Thème">🌙</button>
       <div class="theme-dropdown" id="themeDropdown"></div>
     </div>
+    <button class="theme-btn site-settings-btn" id="siteSettingsBtn" type="button" aria-label="Ouvrir les paramètres" title="Paramètres" data-i18n-label="settings.open">⚙️</button>
   </header>
 
   <nav class="sidebar" id="sidebar">
@@ -75,25 +77,31 @@
     <div class="patchnotes-filters">
       <input type="text" id="patchSearch" class="patch-search" placeholder="Rechercher dans les notes de mise à jour..." data-i18n-placeholder="patchnotes.search_placeholder" autocomplete="off">
       <div class="patch-filter-row">
-        <select id="filterMod" class="patch-filter">
-          <option value="all" data-i18n="patchnotes.filter_all_mods">Tous les mods</option>
-          <option value="acatar">Acatar</option>
-          <option value="chaosium">Chaosium</option>
-          <option value="phax-sirens">Phax Sirens</option>
-          <option value="potion-time-plus">Potion Time+</option>
-        </select>
-        <select id="filterMcVersion" class="patch-filter">
-          <option value="all" data-i18n="patchnotes.filter_all_versions">Toutes les versions</option>
-        </select>
-        <select id="filterLoader" class="patch-filter">
-          <option value="all" data-i18n="patchnotes.filter_all_loaders">Tous les loaders</option>
-          <option value="Forge">Forge</option>
-          <option value="NeoForge">NeoForge</option>
-        </select>
-        <select id="patchSortOrder" class="patch-filter">
-          <option value="desc" data-i18n="patchnotes.sort_newest">Plus récentes d'abord</option>
-          <option value="asc" data-i18n="patchnotes.sort_oldest">Plus anciennes d'abord</option>
-        </select>
+        <details id="filterMod" class="patch-filter-dropdown">
+          <summary id="filterModLabel" class="patch-filter">Tous les mods</summary>
+          <div id="filterModOptions" class="patch-filter-dropdown-options" role="group" data-i18n-label="patchnotes.filter_all_mods" aria-label="Tous les mods">
+            <button type="button" class="patch-single-select-option" data-value="all" data-i18n="patchnotes.filter_all_mods" aria-pressed="true">Tous les mods</button>
+            <button type="button" class="patch-single-select-option" data-value="acatar" aria-pressed="false">Acatar</button>
+            <button type="button" class="patch-single-select-option" data-value="chaosium" aria-pressed="false">Chaosium</button>
+            <button type="button" class="patch-single-select-option" data-value="phax-sirens" aria-pressed="false">Phax Sirens</button>
+            <button type="button" class="patch-single-select-option" data-value="potion-time-plus" aria-pressed="false">Potion Time+</button>
+          </div>
+        </details>
+        <details id="filterMcVersion" class="patch-filter-dropdown">
+          <summary id="filterMcVersionLabel" class="patch-filter">Toutes les versions MC</summary>
+          <div id="filterMcVersionOptions" class="patch-filter-dropdown-options" role="group" data-i18n-label="patchnotes.filter_all_versions" aria-label="Toutes les versions"></div>
+        </details>
+        <details id="filterLoader" class="patch-filter-dropdown">
+          <summary id="filterLoaderLabel" class="patch-filter">Tous les loaders</summary>
+          <div id="filterLoaderOptions" class="patch-filter-dropdown-options" role="group" data-i18n-label="patchnotes.filter_all_loaders" aria-label="Tous les loaders"></div>
+        </details>
+        <details id="patchSortOrder" class="patch-filter-dropdown">
+          <summary id="patchSortOrderLabel" class="patch-filter">Plus récentes d'abord</summary>
+          <div id="patchSortOrderOptions" class="patch-filter-dropdown-options" role="group" data-i18n-label="patchnotes.sort_newest" aria-label="Ordre de tri">
+            <button type="button" class="patch-single-select-option" data-value="desc" data-i18n="patchnotes.sort_newest" aria-pressed="true">Plus récentes d'abord</button>
+            <button type="button" class="patch-single-select-option" data-value="asc" data-i18n="patchnotes.sort_oldest" aria-pressed="false">Plus anciennes d'abord</button>
+          </div>
+        </details>
       </div>
     </div>
     <hr class="section-divider">
@@ -103,7 +111,7 @@
   <!-- Modal -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal-box">
-      <button class="modal-close" id="modalClose">&times;</button>
+      <button class="modal-close" id="modalClose" data-i18n-label="common.close">&times;</button>
       <h2 id="modalTitle"></h2>
       <span class="modal-date" id="modalDate"></span>
       <div class="modal-body" id="modalBody"></div>
@@ -114,6 +122,7 @@
   <script src="../js/patchnotes-config.js"></script>
   <script src="../js/theme.js"></script>
   <script src="../js/i18n.js"></script>
+  <script src="../js/site-events.js"></script>
   <script src="../js/main.js"></script>
 </body>
 </html>

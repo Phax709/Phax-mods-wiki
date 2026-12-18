@@ -1,4 +1,7 @@
 i18n.ready.then(() => {
+// Update this value when preparing a site release.
+const SITE_VERSION = '1.4.0';
+
 // ===== Sidebar toggle (mobile) =====
 const menuBtn = document.getElementById('menuBtn');
 const sidebar = document.getElementById('sidebar');
@@ -56,6 +59,25 @@ document.querySelectorAll('.sidebar-toggle').forEach(btn => {
       sidebarModsSub.appendChild(li);
     });
   }
+})();
+
+// ===== Sidebar site version =====
+(function addSidebarSiteVersion() {
+  const sidebar = document.getElementById('sidebar');
+  if (!sidebar) return;
+
+  const versionBox = document.createElement('div');
+  versionBox.className = 'sidebar-version';
+  const label = document.createElement('span');
+  label.textContent = i18n.get('sidebar.site_version');
+  const version = document.createElement('strong');
+  version.textContent = 'v' + SITE_VERSION;
+  versionBox.append(label, version);
+  sidebar.appendChild(versionBox);
+
+  document.addEventListener('langChanged', () => {
+    label.textContent = i18n.get('sidebar.site_version');
+  });
 })();
 
 // ===== Dynamic homepage cards =====
@@ -1116,10 +1138,27 @@ document.addEventListener('keydown', (e) => {
   // Homepage: slider
   const homeContainer = document.getElementById('homeNewsContainer');
   let homeSliderInterval = null;
+  let restartHomeSliderTimer = null;
+  let showLatestHomeNews = null;
+
+  window.addEventListener('siteSettingChanged', event => {
+    if (event.detail && event.detail.key === 'reduceMotion' &&
+        window.siteSettings && window.siteSettings.isReducedMotionEnabled() &&
+        showLatestHomeNews) {
+      showLatestHomeNews();
+    }
+    if (event.detail &&
+        (event.detail.key === 'newsIntervalSeconds' || event.detail.key === 'reduceMotion') &&
+        restartHomeSliderTimer) {
+      restartHomeSliderTimer();
+    }
+  });
 
   function renderHomeNews() {
     if (!homeContainer) return;
     if (homeSliderInterval) { clearInterval(homeSliderInterval); homeSliderInterval = null; }
+    restartHomeSliderTimer = null;
+    showLatestHomeNews = null;
     const lang = (typeof i18n !== 'undefined') ? i18n.contentLang : 'fr';
     const active = newsConfig.filter(n => n.showUntil >= today);
     if (active.length === 0) {
@@ -1127,7 +1166,11 @@ document.addEventListener('keydown', (e) => {
       homeContainer.innerHTML = '<p style="color:var(--text-muted)">' + noNews + '</p>';
       return;
     }
-    let currentSlide = 0;
+    const latestNewsIndex = active.reduce((latestIndex, news, index) =>
+      news.date > active[latestIndex].date ? index : latestIndex, 0);
+    let currentSlide = window.siteSettings && window.siteSettings.isReducedMotionEnabled()
+      ? latestNewsIndex
+      : 0;
 
     let sliderHTML = '<div class="news-slider-wrapper"><div class="news-slider" id="newsSlider">';
     active.forEach((n, i) => {
@@ -1155,7 +1198,7 @@ document.addEventListener('keydown', (e) => {
     sliderHTML += '<button class="news-slider-btn" id="sliderPrev">&#8249;</button>';
     sliderHTML += '<div class="news-slider-dots" id="sliderDots">';
     active.forEach((_, i) => {
-      sliderHTML += '<button class="news-slider-dot' + (i === 0 ? ' active' : '') + '" data-slide="' + i + '"></button>';
+      sliderHTML += '<button class="news-slider-dot' + (i === currentSlide ? ' active' : '') + '" data-slide="' + i + '"></button>';
     });
     sliderHTML += '</div>';
     sliderHTML += '<button class="news-slider-btn" id="sliderNext">&#8250;</button>';
@@ -1174,9 +1217,33 @@ document.addEventListener('keydown', (e) => {
       dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
     }
 
-    document.getElementById('sliderPrev').addEventListener('click', () => goToSlide(currentSlide - 1));
-    document.getElementById('sliderNext').addEventListener('click', () => goToSlide(currentSlide + 1));
-    dots.forEach(d => d.addEventListener('click', () => goToSlide(parseInt(d.dataset.slide))));
+    showLatestHomeNews = function () {
+      goToSlide(latestNewsIndex);
+    };
+    goToSlide(currentSlide);
+
+    restartHomeSliderTimer = function () {
+      if (homeSliderInterval) clearInterval(homeSliderInterval);
+      homeSliderInterval = null;
+      if (window.siteSettings && window.siteSettings.isReducedMotionEnabled()) return;
+      const delay = window.siteSettings
+        ? window.siteSettings.getNewsIntervalMilliseconds()
+        : 5000;
+      homeSliderInterval = setInterval(() => goToSlide(currentSlide + 1), delay);
+    };
+
+    document.getElementById('sliderPrev').addEventListener('click', () => {
+      goToSlide(currentSlide - 1);
+      restartHomeSliderTimer();
+    });
+    document.getElementById('sliderNext').addEventListener('click', () => {
+      goToSlide(currentSlide + 1);
+      restartHomeSliderTimer();
+    });
+    dots.forEach(d => d.addEventListener('click', () => {
+      goToSlide(parseInt(d.dataset.slide));
+      restartHomeSliderTimer();
+    }));
 
     homeContainer.querySelectorAll('.news-slide').forEach(slide => {
       slide.addEventListener('click', () => {
@@ -1186,7 +1253,7 @@ document.addEventListener('keydown', (e) => {
       });
     });
 
-    homeSliderInterval = setInterval(() => goToSlide(currentSlide + 1), 5000);
+    restartHomeSliderTimer();
   }
 
   renderHomeNews();
@@ -1196,12 +1263,55 @@ document.addEventListener('keydown', (e) => {
   const newsContainer = document.getElementById('newsContainer');
   const newsSortOrder = document.getElementById('newsSortOrder');
   const newsFilterBadge = document.getElementById('newsFilterBadge');
+  const newsSortOrderOptions = document.getElementById('newsSortOrderOptions');
+  const newsFilterBadgeOptions = document.getElementById('newsFilterBadgeOptions');
+
+  function initializeNewsSingleSelect(details, options, summary, initialValue, onChange) {
+    if (!options) return { getValue: () => initialValue };
+
+    const choices = Array.from(options.querySelectorAll('button[data-value]'));
+    let selectedValue = initialValue;
+
+    function updateSummary() {
+      const selectedChoice = choices.find(choice => choice.dataset.value === selectedValue);
+      if (summary && selectedChoice) summary.textContent = selectedChoice.textContent;
+      choices.forEach(choice => {
+        choice.setAttribute('aria-pressed', choice.dataset.value === selectedValue ? 'true' : 'false');
+      });
+    }
+
+    options.addEventListener('click', event => {
+      const choice = event.target.closest('button[data-value]');
+      if (!choice) return;
+      selectedValue = choice.dataset.value;
+      updateSummary();
+      if (details) details.open = false;
+      if (summary) summary.focus();
+      onChange();
+    });
+
+    if (details) {
+      document.addEventListener('click', event => {
+        if (!details.contains(event.target)) details.open = false;
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && details.open) {
+          details.open = false;
+          if (summary) summary.focus();
+        }
+      });
+    }
+
+    document.addEventListener('langChanged', updateSummary);
+    updateSummary();
+    return { getValue: () => selectedValue };
+  }
 
   function renderNewsPage() {
     if (!newsContainer) return;
     const currentLang = (typeof i18n !== 'undefined') ? i18n.contentLang : 'fr';
-    const sortOrder = newsSortOrder ? newsSortOrder.value : 'desc';
-    const badgeFilter = newsFilterBadge ? newsFilterBadge.value : 'all';
+    const sortOrder = sortOrderFilter.getValue();
+    const badgeFilter = badgeFilterFilter.getValue();
 
     let filtered = [...newsConfig];
     if (badgeFilter !== 'all') {
@@ -1264,10 +1374,15 @@ document.addEventListener('keydown', (e) => {
     });
   }
 
+  const sortOrderFilter = initializeNewsSingleSelect(
+    newsSortOrder, newsSortOrderOptions, document.getElementById('newsSortOrderLabel'), 'desc', renderNewsPage
+  );
+  const badgeFilterFilter = initializeNewsSingleSelect(
+    newsFilterBadge, newsFilterBadgeOptions, document.getElementById('newsFilterBadgeLabel'), 'all', renderNewsPage
+  );
+
   renderNewsPage();
-  if (newsSortOrder) newsSortOrder.addEventListener('change', renderNewsPage);
   document.addEventListener('langChanged', renderNewsPage);
-  if (newsFilterBadge) newsFilterBadge.addEventListener('change', renderNewsPage);
 })();
 
 // ===== Patchnotes rendering =====
@@ -1278,7 +1393,11 @@ document.addEventListener('keydown', (e) => {
 
   const filterMod = document.getElementById('filterMod');
   const filterMcVersion = document.getElementById('filterMcVersion');
+  const filterMcVersionOptions = document.getElementById('filterMcVersionOptions');
+  const filterMcVersionLabel = document.getElementById('filterMcVersionLabel');
   const filterLoader = document.getElementById('filterLoader');
+  const filterLoaderOptions = document.getElementById('filterLoaderOptions');
+  const filterLoaderLabel = document.getElementById('filterLoaderLabel');
   const patchSearch = document.getElementById('patchSearch');
   const patchSortOrder = document.getElementById('patchSortOrder');
 
@@ -1286,46 +1405,164 @@ document.addEventListener('keydown', (e) => {
   const modNames = {};
   modsRegistry.forEach(mod => { modNames[mod.id] = mod.emoji + ' ' + mod.name; });
 
-  // Populate MC version filter dynamically
-  if (filterMcVersion) {
-    const versions = new Set();
-    for (const patches of Object.values(patchnotesConfig)) {
-      patches.forEach(p => versions.add(p.mcVersion));
-    }
-    Array.from(versions).sort().reverse().forEach(v => {
-      const opt = document.createElement('option');
-      opt.value = v;
-      opt.textContent = v;
-      filterMcVersion.appendChild(opt);
+  function initializePatchnoteMultiSelect(details, options, summary, values, allLabelKey, fallbackLabel) {
+    if (!options) return { getSelectedValues: () => [] };
+
+    const allOption = document.createElement('label');
+    allOption.className = 'patch-multiselect-option';
+    const allCheckbox = document.createElement('input');
+    allCheckbox.type = 'checkbox';
+    allCheckbox.value = 'all';
+    allCheckbox.checked = true;
+    const allText = document.createTextNode(
+      (typeof i18n !== 'undefined') ? i18n.get(allLabelKey) : fallbackLabel
+    );
+    allOption.append(allCheckbox, allText);
+    options.appendChild(allOption);
+
+    values.forEach(value => {
+      const option = document.createElement('label');
+      option.className = 'patch-multiselect-option';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.value = value;
+      option.append(checkbox, document.createTextNode(value));
+      options.appendChild(option);
     });
+
+    function getSelectedValues() {
+      return Array.from(options.querySelectorAll('input[type="checkbox"]:checked'))
+        .map(checkbox => checkbox.value)
+        .filter(value => value !== 'all');
+    }
+
+    function updateSummary() {
+      if (!summary) return;
+      const selectedValues = getSelectedValues();
+      summary.textContent = selectedValues.length > 0
+        ? selectedValues.slice(0, 2).join(', ') + (selectedValues.length > 2 ? ', …' : '')
+        : (typeof i18n !== 'undefined') ? i18n.get(allLabelKey) : fallbackLabel;
+    }
+
+    options.addEventListener('change', event => {
+      const changedCheckbox = event.target;
+      if (changedCheckbox.value === 'all') {
+        if (changedCheckbox.checked) {
+          options.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.checked = checkbox.value === 'all';
+          });
+        } else {
+          changedCheckbox.checked = true;
+        }
+      } else if (changedCheckbox.checked) {
+        allCheckbox.checked = false;
+      } else if (getSelectedValues().length === 0) {
+        allCheckbox.checked = true;
+      }
+
+      updateSummary();
+      render();
+    });
+
+    if (details) {
+      document.addEventListener('click', event => {
+        if (!details.contains(event.target)) details.open = false;
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && details.open) {
+          details.open = false;
+          if (summary) summary.focus();
+        }
+      });
+    }
+
+    document.addEventListener('langChanged', () => {
+      allText.textContent = (typeof i18n !== 'undefined') ? i18n.get(allLabelKey) : fallbackLabel;
+      updateSummary();
+    });
+
+    updateSummary();
+    return { getSelectedValues };
   }
 
-  // Populate loader filter dynamically
-  if (filterLoader) {
-    const loaders = new Set();
-    for (const patches of Object.values(patchnotesConfig)) {
-      patches.forEach(p => loaders.add(p.loader));
+  function initializePatchnoteSingleSelect(details, options, summary, onChange) {
+    if (!options) return { getValue: () => '' };
+
+    const choices = Array.from(options.querySelectorAll('button[data-value]'));
+    const initiallySelectedChoice = choices.find(choice => choice.getAttribute('aria-pressed') === 'true') || choices[0];
+    let selectedValue = initiallySelectedChoice ? initiallySelectedChoice.dataset.value : '';
+
+    function updateSummary() {
+      if (!summary) return;
+      const selectedChoice = choices.find(choice => choice.dataset.value === selectedValue);
+      if (selectedChoice) summary.textContent = selectedChoice.textContent;
+      choices.forEach(choice => {
+        choice.setAttribute('aria-pressed', choice.dataset.value === selectedValue ? 'true' : 'false');
+      });
     }
-    // Only add loaders not already in the select
-    const existing = new Set(Array.from(filterLoader.options).map(o => o.value));
-    Array.from(loaders).sort().forEach(l => {
-      if (!existing.has(l)) {
-        const opt = document.createElement('option');
-        opt.value = l;
-        opt.textContent = l;
-        filterLoader.appendChild(opt);
-      }
+
+    options.addEventListener('click', event => {
+      const choice = event.target.closest('button[data-value]');
+      if (!choice) return;
+      selectedValue = choice.dataset.value;
+      updateSummary();
+      if (details) details.open = false;
+      if (summary) summary.focus();
+      onChange();
     });
+
+    if (details) {
+      document.addEventListener('click', event => {
+        if (!details.contains(event.target)) details.open = false;
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && details.open) {
+          details.open = false;
+          if (summary) summary.focus();
+        }
+      });
+    }
+
+    document.addEventListener('langChanged', updateSummary);
+    updateSummary();
+    return { getValue: () => selectedValue };
   }
+
+  // Populate MC version filter dynamically
+  const mcVersions = new Set();
+  for (const patches of Object.values(patchnotesConfig)) {
+    patches.forEach(p => p.mcVersions.forEach(version => mcVersions.add(version)));
+  }
+  const sortedMcVersions = Array.from(mcVersions).sort().reverse();
+  const mcVersionFilter = initializePatchnoteMultiSelect(
+    filterMcVersion, filterMcVersionOptions, filterMcVersionLabel,
+    sortedMcVersions, 'patchnotes.filter_all_versions', 'All versions'
+  );
+
+  // Populate loader filter dynamically
+  const loaders = new Set();
+  for (const patches of Object.values(patchnotesConfig)) {
+    patches.forEach(p => p.loaders.forEach(loader => loaders.add(loader)));
+  }
+  const loaderFilter = initializePatchnoteMultiSelect(
+    filterLoader, filterLoaderOptions, filterLoaderLabel,
+    Array.from(loaders).sort(), 'patchnotes.filter_all_loaders', 'All loaders'
+  );
+  const modFilter = initializePatchnoteSingleSelect(
+    filterMod, document.getElementById('filterModOptions'), document.getElementById('filterModLabel'), render
+  );
+  const sortOrderFilter = initializePatchnoteSingleSelect(
+    patchSortOrder, document.getElementById('patchSortOrderOptions'), document.getElementById('patchSortOrderLabel'), render
+  );
 
   // Flatten all patches into a single list with modId
   function getAllPatches() {
     const all = [];
     for (const [modId, patches] of Object.entries(patchnotesConfig)) {
-      patches.forEach(p => all.push({ modId, ...p }));
+      patches.forEach((p, patchIndex) => all.push({ modId, patchIndex, ...p }));
     }
     // Sort by date descending by default, or ascending
-    const sortOrder = patchSortOrder ? patchSortOrder.value : 'desc';
+    const sortOrder = sortOrderFilter.getValue();
     if (sortOrder === 'asc') {
       all.sort((a, b) => a.date.localeCompare(b.date));
     } else {
@@ -1410,22 +1647,22 @@ document.addEventListener('keydown', (e) => {
 
   function render() {
     const currentLang = (typeof i18n !== 'undefined') ? i18n.currentLang : 'fr';
-    const modFilter = filterMod ? filterMod.value : 'all';
-    const mcFilter = filterMcVersion ? filterMcVersion.value : 'all';
-    const loaderFilter = filterLoader ? filterLoader.value : 'all';
+    const selectedMod = modFilter.getValue();
+    const selectedMcVersions = mcVersionFilter.getSelectedValues();
+    const selectedLoaders = loaderFilter.getSelectedValues();
     const query = patchSearch ? patchSearch.value.trim().toLowerCase() : '';
 
     const allPatches = getAllPatches();
 
     const filtered = allPatches.filter(p => {
-      if (modFilter !== 'all' && modFilter !== p.modId) return false;
-      if (mcFilter !== 'all' && p.mcVersion !== mcFilter) return false;
-      if (loaderFilter !== 'all' && p.loader !== loaderFilter) return false;
+      if (selectedMod !== 'all' && selectedMod !== p.modId) return false;
+      if (selectedMcVersions.length > 0 && !p.mcVersions.some(version => selectedMcVersions.includes(version))) return false;
+      if (selectedLoaders.length > 0 && !p.loaders.some(loader => selectedLoaders.includes(loader))) return false;
       if (query) {
         const changes = getPatchChangeText(getPatchChanges(p, currentLang)).toLowerCase();
         const modName = (modNames[p.modId] || p.modId).toLowerCase();
         const patchTitle = getPatchTitle(p, currentLang).toLowerCase();
-        const searchable = (modName + ' ' + patchTitle + ' ' + p.version + ' ' + p.mcVersion + ' ' + p.loader + ' ' + changes).toLowerCase();
+        const searchable = (modName + ' ' + patchTitle + ' ' + p.version + ' ' + p.mcVersions.join(' ') + ' ' + p.loaders.join(' ') + ' ' + changes).toLowerCase();
         if (!searchable.includes(query)) return false;
       }
       return true;
@@ -1441,14 +1678,18 @@ document.addEventListener('keydown', (e) => {
     filtered.forEach(p => {
       const modName = modNames[p.modId] || p.modId;
       const patchTitle = getPatchTitle(p, currentLang);
-      html += '<div class="patch-entry" data-patch-mod="' + p.modId + '" data-patch-version="' + p.version + '" data-patch-type="' + (p.type || 'release') + '" data-patch-mc="' + p.mcVersion + '">';
+      html += '<div class="patch-entry" data-patch-mod="' + p.modId + '" data-patch-index="' + p.patchIndex + '" data-patch-version="' + p.version + '" data-patch-type="' + (p.type || 'release') + '">';
       html += '<div class="patch-entry-header">';
       html += '<span class="patch-mod-name">' + modName + (patchTitle ? ' : ' + escapeHTML(patchTitle) : '') + '</span>';
       html += '<span class="patch-version">v' + p.version + '</span>';
       var badgeType = p.type || 'release';
       html += '<span class="patch-type-badge patch-type-' + badgeType + '">' + badgeType.toUpperCase() + '</span>';
-      html += '<span class="patch-tag">MC ' + p.mcVersion + '</span>';
-      html += '<span class="patch-tag">' + p.loader + '</span>';
+      p.mcVersions.forEach(version => {
+        html += '<span class="patch-tag">MC ' + escapeHTML(version) + '</span>';
+      });
+      p.loaders.forEach(loader => {
+        html += '<span class="patch-tag">' + escapeHTML(loader) + '</span>';
+      });
       html += '<span class="patch-date">' + p.date + '</span>';
       html += '</div>';
       html += '</div>';
@@ -1460,12 +1701,12 @@ document.addEventListener('keydown', (e) => {
     container.querySelectorAll('.patch-entry').forEach(el => {
       el.addEventListener('click', () => {
         const modId = el.dataset.patchMod;
+        const patchIndex = Number(el.dataset.patchIndex);
         const version = el.dataset.patchVersion;
         const type = el.dataset.patchType;
-        const mc = el.dataset.patchMc;
         const patches = patchnotesConfig[modId] || [];
-        const patch = patches.find(p => p.version === version && (p.type || 'release') === type && p.mcVersion === mc);
-        if (!patch) return;
+        const patch = patches[patchIndex];
+        if (!patch || patch.version !== version || (patch.type || 'release') !== type) return;
         const modName = modNames[modId] || modId;
         const changes = getPatchChanges(patch, currentLang);
         const patchTitle = getPatchTitle(patch, currentLang);
@@ -1477,14 +1718,21 @@ document.addEventListener('keydown', (e) => {
         const typeTag = document.createElement('span');
         typeTag.className = 'patch-type-badge patch-type-' + mBadgeType;
         typeTag.textContent = mBadgeType.toUpperCase();
-        const mcTag = document.createElement('span');
-        mcTag.className = 'patch-tag';
-        mcTag.style.marginRight = '6px';
-        mcTag.textContent = 'MC ' + patch.mcVersion;
-        const loaderTag = document.createElement('span');
-        loaderTag.className = 'patch-tag';
-        loaderTag.textContent = patch.loader;
-        tags.append(typeTag, mcTag, loaderTag);
+        tags.appendChild(typeTag);
+        patch.mcVersions.forEach(version => {
+          const mcTag = document.createElement('span');
+          mcTag.className = 'patch-tag';
+          mcTag.style.marginRight = '6px';
+          mcTag.textContent = 'MC ' + version;
+          tags.appendChild(mcTag);
+        });
+        patch.loaders.forEach(loader => {
+          const loaderTag = document.createElement('span');
+          loaderTag.className = 'patch-tag';
+          loaderTag.style.marginRight = '6px';
+          loaderTag.textContent = loader;
+          tags.appendChild(loaderTag);
+        });
         body.appendChild(tags);
 
         if (changes.length === 0) {
@@ -1504,10 +1752,6 @@ document.addEventListener('keydown', (e) => {
 
   render();
 
-  if (filterMod) filterMod.addEventListener('change', render);
-  if (filterMcVersion) filterMcVersion.addEventListener('change', render);
-  if (filterLoader) filterLoader.addEventListener('change', render);
-  if (patchSortOrder) patchSortOrder.addEventListener('change', render);
   if (patchSearch) patchSearch.addEventListener('input', render);
   document.addEventListener('langChanged', render);
 })();
