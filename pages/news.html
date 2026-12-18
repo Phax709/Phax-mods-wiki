@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="page-depth" content="1">
-  <title>Minecraft Mod News &amp; Updates | Phax709 Studios</title>
+  <title data-i18n="page_title.news">Minecraft Mod News &amp; Updates | Phax709 Studios</title>
   <meta name="description" content="Follow news from Phax709 Studios Minecraft mods, including announcements, new features, updates, and community events.">
   <link rel="canonical" href="https://phax709.github.io/Phax-mods-wiki/pages/news.html">
   <meta property="og:type" content="website">
@@ -25,11 +25,12 @@
   <meta name="twitter:image:alt" content="Logo Phax Mods de Phax709 Studios">
   <link rel="icon" href="images/ui/Phax-mods-petit.ico" type="image/x-icon">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/events.css">
 </head>
 <body>
 
   <header class="header">
-    <button class="menu-btn" id="menuBtn" aria-label="Menu">
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" data-i18n-label="common.menu">
       <span></span><span></span><span></span>
     </button>
     <a href="../index.html" class="header-logo"><img src="images/ui/Phax mods detail.png" alt="Logo" class="header-logo-img"> Phax709 Studios</a>
@@ -38,13 +39,14 @@
       <div class="search-results" id="searchResults"></div>
     </div>
     <div class="lang-selector">
-      <button class="lang-btn" id="langToggle" type="button" aria-label="Language" aria-expanded="false">🇺🇸 EN ▾</button>
+      <button class="lang-btn" id="langToggle" type="button" aria-label="Language" data-i18n-label="common.language" aria-expanded="false">🇺🇸 EN ▾</button>
       <div class="lang-dropdown" id="langDropdown"></div>
     </div>
     <div class="theme-selector">
       <button class="theme-btn" id="themeBtn" title="Thème">🌙</button>
       <div class="theme-dropdown" id="themeDropdown"></div>
     </div>
+    <button class="theme-btn site-settings-btn" id="siteSettingsBtn" type="button" aria-label="Ouvrir les paramètres" title="Paramètres" data-i18n-label="settings.open">⚙️</button>
   </header>
 
   <nav class="sidebar" id="sidebar">
@@ -71,19 +73,25 @@
   <main class="content">
     <h1 data-i18n="news.title">📰 News</h1>
     <div class="news-filters">
-      <select id="newsFilterBadge" class="patch-filter">
-        <option value="all" data-i18n="news.filter_all_types">Tous les types</option>
-        <option value="announcement" data-i18n="news.filter_announcement">📢 Annonce</option>
-        <option value="update" data-i18n="news.filter_update">🔄 Mise à jour</option>
-        <option value="maintenance" data-i18n="news.filter_maintenance">🔧 Maintenance</option>
-        <option value="urgent" data-i18n="news.filter_urgent">⚠️ Urgent</option>
-        <option value="event" data-i18n="news.filter_event">🎉 Événement</option>
-        <option value="info" data-i18n="news.filter_info">ℹ️ Info</option>
-      </select>
-      <select id="newsSortOrder" class="patch-filter">
-        <option value="desc" data-i18n="news.sort_newest">Plus récentes d'abord</option>
-        <option value="asc" data-i18n="news.sort_oldest">Plus anciennes d'abord</option>
-      </select>
+      <details id="newsFilterBadge" class="patch-filter-dropdown">
+        <summary id="newsFilterBadgeLabel" class="patch-filter">Tous les types</summary>
+        <div id="newsFilterBadgeOptions" class="patch-filter-dropdown-options" role="group" data-i18n-label="news.filter_all_types" aria-label="Tous les types">
+          <button type="button" class="patch-single-select-option" data-value="all" data-i18n="news.filter_all_types" aria-pressed="true">Tous les types</button>
+          <button type="button" class="patch-single-select-option" data-value="announcement" data-i18n="news.filter_announcement" aria-pressed="false">📢 Annonce</button>
+          <button type="button" class="patch-single-select-option" data-value="update" data-i18n="news.filter_update" aria-pressed="false">🔄 Mise à jour</button>
+          <button type="button" class="patch-single-select-option" data-value="maintenance" data-i18n="news.filter_maintenance" aria-pressed="false">🔧 Maintenance</button>
+          <button type="button" class="patch-single-select-option" data-value="urgent" data-i18n="news.filter_urgent" aria-pressed="false">⚠️ Urgent</button>
+          <button type="button" class="patch-single-select-option" data-value="event" data-i18n="news.filter_event" aria-pressed="false">🎉 Événement</button>
+          <button type="button" class="patch-single-select-option" data-value="info" data-i18n="news.filter_info" aria-pressed="false">ℹ️ Info</button>
+        </div>
+      </details>
+      <details id="newsSortOrder" class="patch-filter-dropdown">
+        <summary id="newsSortOrderLabel" class="patch-filter">Plus récentes d'abord</summary>
+        <div id="newsSortOrderOptions" class="patch-filter-dropdown-options" role="group" data-i18n-label="news.sort_newest" aria-label="Ordre de tri">
+          <button type="button" class="patch-single-select-option" data-value="desc" data-i18n="news.sort_newest" aria-pressed="true">Plus récentes d'abord</button>
+          <button type="button" class="patch-single-select-option" data-value="asc" data-i18n="news.sort_oldest" aria-pressed="false">Plus anciennes d'abord</button>
+        </div>
+      </details>
     </div>
     <hr class="section-divider">
     <div id="newsContainer"></div>
@@ -92,7 +100,7 @@
   <!-- Modal -->
   <div class="modal-overlay" id="modalOverlay">
     <div class="modal-box">
-      <button class="modal-close" id="modalClose">&times;</button>
+      <button class="modal-close" id="modalClose" data-i18n-label="common.close">&times;</button>
       <h2 id="modalTitle"></h2>
       <span class="modal-date" id="modalDate"></span>
       <div class="modal-body" id="modalBody"></div>
@@ -103,6 +111,7 @@
   <script src="../js/news-config.js"></script>
   <script src="../js/theme.js"></script>
   <script src="../js/i18n.js"></script>
+  <script src="../js/site-events.js"></script>
   <script src="../js/main.js"></script>
 </body>
 </html>
