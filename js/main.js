@@ -1,6 +1,6 @@
 i18n.ready.then(() => {
 // Update this value when preparing a site release.
-const SITE_VERSION = '1.4.0';
+const SITE_VERSION = '1.4.1';
 
 // ===== Sidebar toggle (mobile) =====
 const menuBtn = document.getElementById('menuBtn');
