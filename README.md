@@ -34,4 +34,4 @@ The language selector offers nine locales. Detailed mod and wiki content is curr
 
 ## License
 
-The project is licensed under [CC BY-NC-ND 4.0](LICENSE). See the website's [Credits](https://phax709.github.io/Phax-mods-wiki/pages/credits.html) page for attributions.
+Website-specific content is licensed under CC BY-NC-ND 4.0. Mods and their JAR files have separate All Rights Reserved terms; see the website's [Credits](https://phax709.github.io/Phax-mods-wiki/pages/credits.html) page for details. The root `LICENSE.txt` is intended for inclusion in a mod JAR and does not license this website repository.
